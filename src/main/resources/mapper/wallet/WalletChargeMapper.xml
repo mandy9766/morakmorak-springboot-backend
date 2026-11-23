@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.wallet.repository.WalletChargeMapper">
+
+	<resultMap id="WalletChargeResultMap" type="com.ssafy.nanum.wallet.domain.WalletCharge">
+		<id property="chargeId" column="charge_id"/>
+		<result property="memberId" column="member_id"/>
+		<result property="amount" column="amount"/>
+		<result property="status" column="status"/>
+		<result property="pgProvider" column="pg_provider"/>
+		<result property="pgOrderId" column="pg_order_id"/>
+		<result property="pgPaymentKey" column="pg_payment_key"/>
+		<result property="customerKey" column="customer_key"/>
+		<result property="idempotencyKey" column="idempotency_key"/>
+		<result property="failureCode" column="failure_code"/>
+		<result property="failureMessage" column="failure_message"/>
+		<result property="requestedAt" column="requested_at"/>
+		<result property="approvedAt" column="approved_at"/>
+		<result property="failedAt" column="failed_at"/>
+		<result property="canceledAt" column="canceled_at"/>
+		<result property="refundedAt" column="refunded_at"/>
+		<result property="lastCheckedAt" column="last_checked_at"/>
+		<result property="unknownAt" column="unknown_at"/>
+		<result property="expiredAt" column="expired_at"/>
+		<result property="createdAt" column="created_at"/>
+		<result property="updatedAt" column="updated_at"/>
+	</resultMap>
+
+	<sql id="WalletChargeColumns">
+		charge_id,
+		member_id,
+		amount,
+		status,
+		pg_provider,
+		pg_order_id,
+		pg_payment_key,
+		customer_key,
+		idempotency_key,
+		failure_code,
+		failure_message,
+		requested_at,
+		approved_at,
+		failed_at,
+		canceled_at,
+		refunded_at,
+		last_checked_at,
+		unknown_at,
+		expired_at,
+		created_at,
+		updated_at
+	</sql>
+
+	<insert id="insert" parameterType="com.ssafy.nanum.wallet.domain.WalletCharge"
+			useGeneratedKeys="true" keyProperty="chargeId">
+		INSERT INTO wallet_charge (
+			member_id,
+			amount,
+			status,
+			pg_provider,
+			pg_order_id,
+			customer_key
+		) VALUES (
+			#{memberId},
+			#{amount},
+			#{status},
+			#{pgProvider},
+			#{pgOrderId},
+			#{customerKey}
+		)
+	</insert>
+
+	<select id="findByOrderId" resultMap="WalletChargeResultMap">
+		SELECT
+		<include refid="WalletChargeColumns"/>
+		FROM wallet_charge
+		WHERE pg_order_id = #{orderId}
+	</select>
+
+	<select id="findByOrderIdForUpdate" resultMap="WalletChargeResultMap">
+		SELECT
+		<include refid="WalletChargeColumns"/>
+		FROM wallet_charge
+		WHERE pg_order_id = #{orderId}
+		FOR UPDATE
+	</select>
+
+	<update id="markApprovedIfReady">
+		UPDATE wallet_charge
+		SET status = 'APPROVED',
+			pg_payment_key = #{paymentKey},
+			approved_at = CURRENT_TIMESTAMP
+		WHERE pg_order_id = #{orderId}
+			AND status = 'READY'
+	</update>
+
+	<update id="markConfirmingIfReady">
+		UPDATE wallet_charge
+		SET status = 'CONFIRMING',
+			pg_payment_key = #{paymentKey},
+			idempotency_key = #{idempotencyKey}
+		WHERE pg_order_id = #{orderId}
+			AND status = 'READY'
+	</update>
+
+	<update id="markApprovedIfRecoverable">
+		UPDATE wallet_charge
+		SET status = 'APPROVED',
+			pg_payment_key = #{paymentKey},
+			approved_at = CURRENT_TIMESTAMP,
+			last_checked_at = CURRENT_TIMESTAMP
+		WHERE pg_order_id = #{orderId}
+			AND status IN ('READY', 'CONFIRMING', 'UNKNOWN')
+	</update>
+
+	<update id="markFailedIfReady">
+		UPDATE wallet_charge
+		SET status = 'FAILED',
+			failure_code = #{failureCode},
+			failure_message = #{failureMessage},
+			failed_at = CURRENT_TIMESTAMP
+		WHERE pg_order_id = #{orderId}
+			AND status = 'READY'
+	</update>
+
+	<update id="markFailedIfRecoverable">
+		UPDATE wallet_charge
+		SET status = 'FAILED',
+			failure_code = #{failureCode},
+			failure_message = #{failureMessage},
+			failed_at = CURRENT_TIMESTAMP,
+			last_checked_at = CURRENT_TIMESTAMP
+		WHERE pg_order_id = #{orderId}
+			AND status IN ('READY', 'CONFIRMING', 'UNKNOWN')
+	</update>
+
+	<update id="markUnknownIfRecoverable">
+		UPDATE wallet_charge
+		SET status = 'UNKNOWN',
+			failure_code = #{failureCode},
+			failure_message = #{failureMessage},
+			unknown_at = CURRENT_TIMESTAMP,
+			last_checked_at = CURRENT_TIMESTAMP
+		WHERE pg_order_id = #{orderId}
+			AND status IN ('READY', 'CONFIRMING', 'UNKNOWN')
+	</update>
+
+	<update id="markExpiredIfRecoverable">
+		UPDATE wallet_charge
+		SET status = 'EXPIRED',
+			expired_at = CURRENT_TIMESTAMP,
+			last_checked_at = CURRENT_TIMESTAMP
+		WHERE pg_order_id = #{orderId}
+			AND status IN ('READY', 'CONFIRMING', 'UNKNOWN')
+	</update>
+
+	<update id="markChecked">
+		UPDATE wallet_charge
+		SET last_checked_at = CURRENT_TIMESTAMP
+		WHERE pg_order_id = #{orderId}
+	</update>
+
+	<select id="listRecoverableBefore" resultMap="WalletChargeResultMap">
+		SELECT
+		<include refid="WalletChargeColumns"/>
+		FROM wallet_charge
+		WHERE status IN ('READY', 'CONFIRMING', 'UNKNOWN')
+			AND updated_at &lt; #{before}
+		ORDER BY updated_at ASC, charge_id ASC
+		LIMIT #{limit}
+	</select>
+
+</mapper>

@@ -1,0 +1,11 @@
+{
+  "suite": "com.ssafy.nanum.auction.benchmark.AuctionBidPoolDiagnosticTest",
+  "tests": "1",
+  "failures": "0",
+  "errors": "0",
+  "timestamp": "2026-10-28T03:58:43.277Z",
+  "durationSeconds": "161.185",
+  "dataDirectory": "../bid-pool-20261028-125905",
+  "loggingLevel": "com.zaxxer.hikari=DEBUG",
+  "hikariVersion": "7.0.2"
+}

@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.auction.infrastructure.AuctionMapper">
+
+	<resultMap id="AuctionResultMap" type="com.ssafy.nanum.auction.domain.Auction">
+		<id property="auctionId" column="auction_id"/>
+		<result property="postId" column="post_id"/>
+		<result property="startPrice" column="start_price"/>
+		<result property="currentPrice" column="current_price"/>
+		<result property="buyNowPrice" column="buy_now_price"/>
+		<result property="bidUnit" column="bid_unit"/>
+		<result property="startAt" column="start_at"/>
+		<result property="endAt" column="end_at"/>
+		<result property="closedAt" column="closed_at"/>
+		<result property="status" column="status"/>
+		<result property="winningBidId" column="winning_bid_id"/>
+		<result property="bidCount" column="bid_count"/>
+		<result property="createdAt" column="created_at"/>
+		<result property="updatedAt" column="updated_at"/>
+	</resultMap>
+
+	<insert id="insert" parameterType="com.ssafy.nanum.auction.domain.Auction"
+			useGeneratedKeys="true" keyProperty="auctionId">
+		INSERT INTO auction (
+			post_id,
+			start_price,
+			current_price,
+			buy_now_price,
+			bid_unit,
+			end_at,
+			status,
+			bid_count
+		) VALUES (
+			#{postId},
+			#{startPrice},
+			#{currentPrice},
+			#{buyNowPrice},
+			#{bidUnit},
+			#{endAt},
+			#{status},
+			#{bidCount}
+		)
+	</insert>
+
+	<select id="findByPostId" parameterType="long" resultMap="AuctionResultMap">
+		SELECT
+			auction_id,
+			post_id,
+			start_price,
+			current_price,
+			buy_now_price,
+			bid_unit,
+			start_at,
+			end_at,
+			closed_at,
+			status,
+			winning_bid_id,
+			bid_count,
+			created_at,
+			updated_at
+		FROM auction
+		WHERE post_id = #{postId}
+	</select>
+
+	<select id="findByIdForUpdate" parameterType="long" resultMap="AuctionResultMap">
+		SELECT
+			auction_id,
+			post_id,
+			start_price,
+			current_price,
+			buy_now_price,
+			bid_unit,
+			start_at,
+			end_at,
+			closed_at,
+			status,
+			winning_bid_id,
+			bid_count,
+			created_at,
+			updated_at
+		FROM auction
+		WHERE auction_id = #{auctionId}
+		FOR UPDATE
+	</select>
+
+	<select id="findById" parameterType="long" resultMap="AuctionResultMap">
+		SELECT
+			auction_id,
+			post_id,
+			start_price,
+			current_price,
+			buy_now_price,
+			bid_unit,
+			start_at,
+			end_at,
+			closed_at,
+			status,
+			winning_bid_id,
+			bid_count,
+			created_at,
+			updated_at
+		FROM auction
+		WHERE auction_id = #{auctionId}
+	</select>
+
+	<select id="listByPostIds" resultMap="AuctionResultMap">
+		SELECT
+			auction_id,
+			post_id,
+			start_price,
+			current_price,
+			buy_now_price,
+			bid_unit,
+			start_at,
+			end_at,
+			closed_at,
+			status,
+			winning_bid_id,
+			bid_count,
+			created_at,
+			updated_at
+		FROM auction
+		WHERE post_id IN
+		<foreach collection="postIds" item="postId" open="(" separator="," close=")">
+			#{postId}
+		</foreach>
+	</select>
+
+	<select id="findOpenEndedBefore" resultType="long">
+		SELECT auction_id
+		FROM auction
+		WHERE status = 'OPEN'
+		  AND end_at &lt;= #{now}
+		ORDER BY end_at ASC, auction_id ASC
+	</select>
+
+	<update id="updateAfterBid" parameterType="com.ssafy.nanum.auction.domain.Auction">
+		UPDATE auction
+		SET current_price = #{currentPrice},
+			winning_bid_id = #{winningBidId},
+			bid_count = #{bidCount},
+			end_at = #{endAt},
+			status = #{status},
+			closed_at = #{closedAt}
+		WHERE auction_id = #{auctionId}
+	</update>
+
+	<update id="close" parameterType="com.ssafy.nanum.auction.domain.Auction">
+		UPDATE auction
+		SET current_price = #{currentPrice},
+			winning_bid_id = #{winningBidId},
+			status = #{status},
+			closed_at = #{closedAt}
+		WHERE auction_id = #{auctionId}
+	</update>
+
+	<update id="updateStatus" parameterType="com.ssafy.nanum.auction.domain.Auction">
+		UPDATE auction
+		SET status = #{status},
+			closed_at = #{closedAt}
+		WHERE auction_id = #{auctionId}
+	</update>
+
+</mapper>

@@ -1,0 +1,4634 @@
+[ {
+  "at" : "2026-10-28T03:26:37.404764500Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:26:37.380356900Z",
+    "elapsedMs" : 90,
+    "active" : 0,
+    "idle" : 10,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "16",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54404",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54412",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "11",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54424",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "11",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54434",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "11",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54450",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "11",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54454",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "11",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54456",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "11",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54458",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "11",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54474",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "11",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54480",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "11",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "20",
+    "User" : "root",
+    "Host" : "172.17.0.1:53142",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:26:37.904558400Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:26:37.889359900Z",
+    "elapsedMs" : 599,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 20
+  },
+  "auctionWaitingLocks" : [ {
+    "ENGINE_TRANSACTION_ID" : "4732",
+    "THREAD_ID" : "58",
+    "PROCESSLIST_ID" : "11",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "4733",
+    "THREAD_ID" : "58",
+    "PROCESSLIST_ID" : "11",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "4734",
+    "THREAD_ID" : "58",
+    "PROCESSLIST_ID" : "11",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "4735",
+    "THREAD_ID" : "58",
+    "PROCESSLIST_ID" : "11",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "4736",
+    "THREAD_ID" : "58",
+    "PROCESSLIST_ID" : "11",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "4737",
+    "THREAD_ID" : "58",
+    "PROCESSLIST_ID" : "11",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "4749",
+    "THREAD_ID" : "65",
+    "PROCESSLIST_ID" : "15",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "4767",
+    "THREAD_ID" : "58",
+    "PROCESSLIST_ID" : "11",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  } ],
+  "waitEdges" : [ {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4732",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4731",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4733",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4731",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4733",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4732",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4734",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4731",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4734",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4732",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4734",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4733",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4735",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4731",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4735",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4732",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4735",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4733",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4735",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4734",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4736",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4731",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4736",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4732",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4736",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4733",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4736",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4734",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4736",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4735",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4737",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4731",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4737",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4732",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4737",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4733",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4737",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4734",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4737",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4735",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4737",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4736",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4749",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4731",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4749",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4732",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4749",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4733",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4749",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4734",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4749",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4735",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4749",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4736",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4749",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4737",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4767",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4731",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4767",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4732",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4767",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4733",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4767",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4734",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4767",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4735",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4767",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4736",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4767",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4737",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4767",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4749",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  } ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "16",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54404",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54412",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54424",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54434",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54450",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54454",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54456",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54458",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54474",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54480",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "20",
+    "User" : "root",
+    "Host" : "172.17.0.1:53142",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:26:38.405745Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:26:38.378594400Z",
+    "elapsedMs" : 1088,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 20
+  },
+  "auctionWaitingLocks" : [ {
+    "ENGINE_TRANSACTION_ID" : "4979",
+    "THREAD_ID" : "58",
+    "PROCESSLIST_ID" : "11",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "4986",
+    "THREAD_ID" : "65",
+    "PROCESSLIST_ID" : "15",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5004",
+    "THREAD_ID" : "57",
+    "PROCESSLIST_ID" : "10",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5014",
+    "THREAD_ID" : "66",
+    "PROCESSLIST_ID" : "16",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5025",
+    "THREAD_ID" : "64",
+    "PROCESSLIST_ID" : "14",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5027",
+    "THREAD_ID" : "67",
+    "PROCESSLIST_ID" : "17",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5039",
+    "THREAD_ID" : "56",
+    "PROCESSLIST_ID" : "9",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5041",
+    "THREAD_ID" : "63",
+    "PROCESSLIST_ID" : "13",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  } ],
+  "waitEdges" : [ {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4979",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4976",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4986",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4976",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "4986",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4979",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5004",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4976",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5004",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4979",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5004",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4986",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5014",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4976",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5014",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4979",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5014",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4986",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5014",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5004",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5025",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4976",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5025",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4979",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5025",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4986",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5025",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5004",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5025",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5014",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5027",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4976",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5027",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4979",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5027",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4986",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5027",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5004",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5027",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5014",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5027",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5025",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5039",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4976",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5039",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4979",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5039",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4986",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5039",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5004",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5039",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5014",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5039",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5025",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5039",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5027",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5041",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4976",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5041",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4979",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5041",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "4986",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5041",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5004",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5041",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5014",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5041",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5025",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5041",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5027",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5041",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5039",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  } ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "17",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54404",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54412",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54424",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54434",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "updating",
+    "Info" : "UPDATE bid\n\t\tSET status = 'OUTBID'\n\t\tWHERE bid_id = 8\n\t\t  AND status = 'WINNING'"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54450",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54454",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54456",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54458",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54474",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54480",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "INSERT INTO notification (\n\t\t\tmember_id,\n\t\t\ttype,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\ttarget_post_id,\n\t\t\ttarget_trade_id,\n\t\t\ttarget_chat_room_id,\n\t\t\ttarget_url,\n\t\t\tis_read\n\t\t) VALUES (\n\t\t\t3,\n\t\t\t'BID_OUTBID',\n\t\t\t'입찰이 밀렸어요.',\n\t\t\t'더 높은 입찰이 등록되어 입찰금이 환불 처리되었어요.',\n\t\t\t1,\n\t\t\tnull,\n\t\t\tnull,\n\t\t\t'/posts/1',\n\t\t\t0\n\t\t)"
+  }, {
+    "Id" : "20",
+    "User" : "root",
+    "Host" : "172.17.0.1:53142",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:26:38.911564300Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:26:38.880645100Z",
+    "elapsedMs" : 1590,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 21
+  },
+  "auctionWaitingLocks" : [ {
+    "ENGINE_TRANSACTION_ID" : "5236",
+    "THREAD_ID" : "59",
+    "PROCESSLIST_ID" : "12",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5251",
+    "THREAD_ID" : "58",
+    "PROCESSLIST_ID" : "11",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5266",
+    "THREAD_ID" : "57",
+    "PROCESSLIST_ID" : "10",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5269",
+    "THREAD_ID" : "65",
+    "PROCESSLIST_ID" : "15",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5287",
+    "THREAD_ID" : "66",
+    "PROCESSLIST_ID" : "16",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5308",
+    "THREAD_ID" : "64",
+    "PROCESSLIST_ID" : "14",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5330",
+    "THREAD_ID" : "67",
+    "PROCESSLIST_ID" : "17",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5354",
+    "THREAD_ID" : "56",
+    "PROCESSLIST_ID" : "9",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  } ],
+  "waitEdges" : [ {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5236",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5220",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5251",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5220",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5251",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5236",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5266",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5220",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5266",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5236",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5266",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5251",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5269",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5220",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5269",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5236",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5269",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5251",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5269",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5266",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5287",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5220",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5287",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5236",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5287",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5251",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5287",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5266",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5287",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5269",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5308",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5220",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5308",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5236",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5308",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5251",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5308",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5266",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5308",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5269",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5308",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5287",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5330",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5220",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5330",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5236",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5330",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5251",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5330",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5266",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5330",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5269",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5330",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5287",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5330",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5308",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5354",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5220",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5354",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5236",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5354",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5251",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5354",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5266",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5354",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5269",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5354",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5287",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5354",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5308",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5354",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5330",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  } ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "17",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54404",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54412",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54424",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54434",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54450",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54454",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54456",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54458",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54474",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54480",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "20",
+    "User" : "root",
+    "Host" : "172.17.0.1:53142",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:26:39.412848300Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:26:39.387680100Z",
+    "elapsedMs" : 2097,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 20
+  },
+  "auctionWaitingLocks" : [ {
+    "ENGINE_TRANSACTION_ID" : "5648",
+    "THREAD_ID" : "64",
+    "PROCESSLIST_ID" : "14",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5661",
+    "THREAD_ID" : "67",
+    "PROCESSLIST_ID" : "17",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5688",
+    "THREAD_ID" : "56",
+    "PROCESSLIST_ID" : "9",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5713",
+    "THREAD_ID" : "68",
+    "PROCESSLIST_ID" : "18",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5738",
+    "THREAD_ID" : "63",
+    "PROCESSLIST_ID" : "13",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5762",
+    "THREAD_ID" : "59",
+    "PROCESSLIST_ID" : "12",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5776",
+    "THREAD_ID" : "58",
+    "PROCESSLIST_ID" : "11",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5786",
+    "THREAD_ID" : "57",
+    "PROCESSLIST_ID" : "10",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "5793",
+    "THREAD_ID" : "65",
+    "PROCESSLIST_ID" : "15",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  } ],
+  "waitEdges" : [ {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5648",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5627",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5661",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5627",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5661",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5648",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5688",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5627",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5688",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5648",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5688",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5661",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5713",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5627",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5713",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5648",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5713",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5661",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5713",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5688",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5738",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5627",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5738",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5648",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5738",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5661",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5738",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5688",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5738",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5713",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5762",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5627",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5762",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5648",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5762",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5661",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5762",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5688",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5762",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5713",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5762",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5738",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5776",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5627",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5776",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5648",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5776",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5661",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5776",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5688",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5776",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5713",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5776",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5738",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5776",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5762",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5786",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5627",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5786",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5648",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5786",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5661",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5786",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5688",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5786",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5713",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5786",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5738",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5786",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5762",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5786",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5776",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5793",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5627",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5793",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5648",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5793",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5661",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5793",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5688",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5793",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5713",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5793",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5738",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5793",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5762",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5793",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5776",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "5793",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "5786",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  } ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "18",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54404",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54412",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54424",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54434",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54450",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54454",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54456",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54458",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54474",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54480",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "20",
+    "User" : "root",
+    "Host" : "172.17.0.1:53142",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:26:39.906776700Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:26:39.878221800Z",
+    "elapsedMs" : 2587,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 22
+  },
+  "auctionWaitingLocks" : [ {
+    "ENGINE_TRANSACTION_ID" : "6068",
+    "THREAD_ID" : "59",
+    "PROCESSLIST_ID" : "12",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6086",
+    "THREAD_ID" : "63",
+    "PROCESSLIST_ID" : "13",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6107",
+    "THREAD_ID" : "57",
+    "PROCESSLIST_ID" : "10",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6128",
+    "THREAD_ID" : "58",
+    "PROCESSLIST_ID" : "11",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6134",
+    "THREAD_ID" : "65",
+    "PROCESSLIST_ID" : "15",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6145",
+    "THREAD_ID" : "66",
+    "PROCESSLIST_ID" : "16",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6165",
+    "THREAD_ID" : "64",
+    "PROCESSLIST_ID" : "14",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6179",
+    "THREAD_ID" : "67",
+    "PROCESSLIST_ID" : "17",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  } ],
+  "waitEdges" : [ {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6068",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6035",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6086",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6035",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6086",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6068",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6107",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6035",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6107",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6068",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6107",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6086",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6128",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6035",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6128",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6068",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6128",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6086",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6128",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6107",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6134",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6035",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6134",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6068",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6134",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6086",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6134",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6107",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6134",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6128",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6145",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6035",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6145",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6068",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6145",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6086",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6145",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6107",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6145",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6128",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6145",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6134",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6165",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6035",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6165",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6068",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6165",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6086",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6165",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6107",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6165",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6128",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6165",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6134",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6165",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6145",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6179",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6035",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6179",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6068",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6179",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6086",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6179",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6107",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6179",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6128",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6179",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6134",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6179",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6145",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6179",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6165",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  } ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "18",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54404",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54412",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54424",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54434",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54450",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54454",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54456",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54458",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54474",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54480",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SELECT @@session.transaction_read_only"
+  }, {
+    "Id" : "20",
+    "User" : "root",
+    "Host" : "172.17.0.1:53142",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:26:40.406112300Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:26:40.406112300Z",
+    "elapsedMs" : 3116,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 21
+  },
+  "auctionWaitingLocks" : [ {
+    "ENGINE_TRANSACTION_ID" : "6487",
+    "THREAD_ID" : "65",
+    "PROCESSLIST_ID" : "15",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6499",
+    "THREAD_ID" : "66",
+    "PROCESSLIST_ID" : "16",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6504",
+    "THREAD_ID" : "64",
+    "PROCESSLIST_ID" : "14",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6523",
+    "THREAD_ID" : "67",
+    "PROCESSLIST_ID" : "17",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6541",
+    "THREAD_ID" : "56",
+    "PROCESSLIST_ID" : "9",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6552",
+    "THREAD_ID" : "68",
+    "PROCESSLIST_ID" : "18",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6569",
+    "THREAD_ID" : "59",
+    "PROCESSLIST_ID" : "12",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6584",
+    "THREAD_ID" : "63",
+    "PROCESSLIST_ID" : "13",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6601",
+    "THREAD_ID" : "58",
+    "PROCESSLIST_ID" : "11",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  } ],
+  "waitEdges" : [ {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6487",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6466",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6499",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6466",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6499",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6487",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6504",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6466",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6504",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6487",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6504",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6499",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6523",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6466",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6523",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6487",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6523",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6499",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6523",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6504",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6541",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6466",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6541",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6487",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6541",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6499",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6541",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6504",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6541",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6523",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6552",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6466",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6552",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6487",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6552",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6499",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6552",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6504",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6552",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6523",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6552",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6541",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6569",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6466",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6569",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6487",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6569",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6499",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6569",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6504",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6569",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6523",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6569",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6541",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6569",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6552",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6584",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6466",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6584",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6487",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6584",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6499",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6584",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6504",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6584",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6523",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6584",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6541",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6584",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6552",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6584",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6569",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6601",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6466",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6601",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6487",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6601",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6499",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6601",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6504",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6601",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6523",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6601",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6541",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6601",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6552",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6601",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6569",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6601",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6584",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  } ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "19",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54404",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54412",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54424",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54434",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54450",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54454",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54456",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54458",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54474",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54480",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "20",
+    "User" : "root",
+    "Host" : "172.17.0.1:53142",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:26:40.904802200Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:26:40.904802200Z",
+    "elapsedMs" : 3614,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 22
+  },
+  "auctionWaitingLocks" : [ {
+    "ENGINE_TRANSACTION_ID" : "6863",
+    "THREAD_ID" : "64",
+    "PROCESSLIST_ID" : "14",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6881",
+    "THREAD_ID" : "56",
+    "PROCESSLIST_ID" : "9",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6898",
+    "THREAD_ID" : "68",
+    "PROCESSLIST_ID" : "18",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6911",
+    "THREAD_ID" : "59",
+    "PROCESSLIST_ID" : "12",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6926",
+    "THREAD_ID" : "63",
+    "PROCESSLIST_ID" : "13",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6942",
+    "THREAD_ID" : "58",
+    "PROCESSLIST_ID" : "11",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6963",
+    "THREAD_ID" : "57",
+    "PROCESSLIST_ID" : "10",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "6975",
+    "THREAD_ID" : "66",
+    "PROCESSLIST_ID" : "16",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  } ],
+  "waitEdges" : [ {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6863",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6858",
+    "REQUESTING_THREAD_ID" : "64",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6881",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6858",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6881",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6863",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6898",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6858",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6898",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6863",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6898",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6881",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6911",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6858",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6911",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6863",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6911",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6881",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6911",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6898",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6926",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6858",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6926",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6863",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6926",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6881",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6926",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6898",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6926",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6911",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6942",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6858",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6942",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6863",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6942",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6881",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6942",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6898",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6942",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6911",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6942",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6926",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6963",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6858",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6963",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6863",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6963",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6881",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6963",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6898",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6963",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6911",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6963",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6926",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6963",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6942",
+    "REQUESTING_THREAD_ID" : "57",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6975",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6858",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6975",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6863",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6975",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6881",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6975",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6898",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6975",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6911",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6975",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6926",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6975",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6942",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6975",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6963",
+    "REQUESTING_THREAD_ID" : "66",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6992",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6858",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "67",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6992",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6863",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6992",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6881",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6992",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6898",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6992",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6911",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6992",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6926",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6992",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6942",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6992",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6963",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "57",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "6992",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "6975",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "66",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : "1",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  } ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "19",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54404",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54412",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54424",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54434",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54450",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54454",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54456",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54458",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54474",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54480",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "20",
+    "User" : "root",
+    "Host" : "172.17.0.1:53142",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:26:41.404379600Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:26:41.403270600Z",
+    "elapsedMs" : 4113,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 14
+  },
+  "auctionWaitingLocks" : [ {
+    "ENGINE_TRANSACTION_ID" : "7304",
+    "THREAD_ID" : "58",
+    "PROCESSLIST_ID" : "11",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "7320",
+    "THREAD_ID" : "59",
+    "PROCESSLIST_ID" : "12",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "7336",
+    "THREAD_ID" : "65",
+    "PROCESSLIST_ID" : "15",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "7356",
+    "THREAD_ID" : "63",
+    "PROCESSLIST_ID" : "13",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "7373",
+    "THREAD_ID" : "56",
+    "PROCESSLIST_ID" : "9",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "7410",
+    "THREAD_ID" : "68",
+    "PROCESSLIST_ID" : "18",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  }, {
+    "ENGINE_TRANSACTION_ID" : "7425",
+    "THREAD_ID" : "67",
+    "PROCESSLIST_ID" : "17",
+    "OBJECT_NAME" : "auction",
+    "INDEX_NAME" : "PRIMARY",
+    "LOCK_TYPE" : "RECORD",
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING",
+    "LOCK_DATA" : "1"
+  } ],
+  "waitEdges" : [ {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7304",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7288",
+    "REQUESTING_THREAD_ID" : "58",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7320",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7288",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7320",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7304",
+    "REQUESTING_THREAD_ID" : "59",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7336",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7288",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7336",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7304",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7336",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7320",
+    "REQUESTING_THREAD_ID" : "65",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7356",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7288",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7356",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7304",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7356",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7320",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7356",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7336",
+    "REQUESTING_THREAD_ID" : "63",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7373",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7288",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7373",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7304",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7373",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7320",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7373",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7336",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7373",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7356",
+    "REQUESTING_THREAD_ID" : "56",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7410",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7288",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7410",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7304",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7410",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7320",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7410",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7336",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7410",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7356",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7410",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7373",
+    "REQUESTING_THREAD_ID" : "68",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7425",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7288",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "64",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7425",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7304",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "58",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7425",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7320",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "59",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7425",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7336",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "65",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7425",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7356",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "63",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7425",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7373",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "56",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  }, {
+    "REQUESTING_ENGINE_TRANSACTION_ID" : "7425",
+    "BLOCKING_ENGINE_TRANSACTION_ID" : "7410",
+    "REQUESTING_THREAD_ID" : "67",
+    "BLOCKING_THREAD_ID" : "68",
+    "OBJECT_NAME" : "auction",
+    "LOCK_DATA" : null,
+    "LOCK_MODE" : "X,REC_NOT_GAP",
+    "LOCK_STATUS" : "WAITING"
+  } ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "20",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54404",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54412",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54424",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54434",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54450",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54454",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54456",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54458",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "waiting for handler commit",
+    "Info" : "SET autocommit=1"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54474",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54480",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE auction_id = 1\n\t\tFOR UPDATE"
+  }, {
+    "Id" : "20",
+    "User" : "root",
+    "Host" : "172.17.0.1:53142",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:26:41.914306100Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:26:41.903558600Z",
+    "elapsedMs" : 4613,
+    "active" : 2,
+    "idle" : 8,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "20",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54404",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54412",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54424",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54434",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54450",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54454",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54456",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "INSERT INTO point_ledger (\n\t\t\tmember_id,\n\t\t\ttype,\n\t\t\tamount,\n\t\t\tref_key,\n\t\t\tref_type,\n\t\t\tref_id\n\t\t) VALUES (\n\t\t\t14,\n\t\t\t'HOLD',\n\t\t\t24000,\n\t\t\t'BID-169-HOLD',\n\t\t\t'BID',\n\t\t\t169\n\t\t)"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54458",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54474",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:54480",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "20",
+    "User" : "root",
+    "Host" : "172.17.0.1:53142",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+} ]

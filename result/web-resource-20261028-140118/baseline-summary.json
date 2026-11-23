@@ -1,0 +1,25 @@
+{
+  "mode": "baseline",
+  "startedAt": "2026-10-28T05:03:59.131Z",
+  "finishedAt": "2026-10-28T05:06:04.308Z",
+  "vus": 200,
+  "automatedListReaders": 0,
+  "seconds": 120,
+  "completionMs": 125126.5719,
+  "all": {
+    "count": 6411,
+    "p50Ms": 4197.6463,
+    "p95Ms": 5745.8111999999965,
+    "p99Ms": 6126.222200000004
+  },
+  "successful": {
+    "count": 4852,
+    "p50Ms": 4352.844400000002,
+    "p95Ms": 5803.458099999989,
+    "p99Ms": 6133.717300000004
+  },
+  "statuses": {
+    "400:BID_PRICE_INVALID": 1559,
+    "200:OK": 4852
+  }
+}

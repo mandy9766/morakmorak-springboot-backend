@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.chat.repository.ChatRoomReadMapper">
+
+	<select id="findLastReadMessageId" resultType="long">
+		SELECT last_read_message_id
+		FROM chat_room_read
+		WHERE chat_room_id = #{chatRoomId}
+			AND member_id = #{memberId}
+	</select>
+
+	<insert id="upsert">
+		INSERT INTO chat_room_read (
+			chat_room_id,
+			member_id,
+			last_read_message_id,
+			last_read_at
+		) VALUES (
+			#{chatRoomId},
+			#{memberId},
+			#{lastReadMessageId},
+			CURRENT_TIMESTAMP
+		)
+		ON DUPLICATE KEY UPDATE
+			last_read_message_id = GREATEST(COALESCE(last_read_message_id, 0), VALUES(last_read_message_id)),
+			last_read_at = CURRENT_TIMESTAMP,
+			updated_at = CURRENT_TIMESTAMP
+	</insert>
+
+</mapper>

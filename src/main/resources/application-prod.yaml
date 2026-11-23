@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+server:
+  port: ${SERVER_PORT:8081}
+
+jwt:
+  secret: ${JWT_SECRET}
+  access-validity: ${JWT_ACCESS_VALIDITY:PT30M}
+  refresh-validity: ${JWT_REFRESH_VALIDITY:P14D}
+
+app:
+  storage:
+    type: ${APP_STORAGE_TYPE}
+    local-base-dir: ${APP_STORAGE_LOCAL_BASE_DIR:./uploads}
+    public-base-url: ${APP_STORAGE_PUBLIC_BASE_URL}
+  pg:
+    provider: ${APP_PG_PROVIDER:toss}
+    secret-key: ${APP_PG_SECRET_KEY}
+    client-key: ${APP_PG_CLIENT_KEY}
+    base-url: ${APP_PG_BASE_URL:https://api.tosspayments.com}

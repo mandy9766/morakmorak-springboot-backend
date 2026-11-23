@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ssafy.nanum.auction.AuctionBidIntegrationTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-10-28T03:32:57.642Z" hostname="DESKTOP-MR7IIH9" time="23.623">
+  <properties/>
+  <testcase name="listBidsReturnsLatestFirst()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="1.709"/>
+  <testcase name="bidAfterAuctionClosedBySchedulerIsRejectedAsNotOpen()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="0.218"/>
+  <testcase name="completeAuctionTradeSettlesPaymentCompletesPostAuctionChatAndNotifiesParticipants()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="0.409"/>
+  <testcase name="requestBidRejectsInsufficientBalance()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="0.186"/>
+  <testcase name="buyNowCreatesWonBidHeldWalletTradeChatRoomAndReleasesPreviousWinner()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="0.436"/>
+  <testcase name="closingSoonBidExtendsAuctionEndAtPersistsAndNotifiesBidders()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="0.239"/>
+  <testcase name="requestBidCreatesHeldWalletAndOutbidReleasesPreviousWallet()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="0.372"/>
+  <testcase name="cancelAuctionTradeRefundsPaymentCancelsPostAuctionChatAndNotifiesParticipants()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="0.285"/>
+  <testcase name="concurrentBidConfirmKeepsSingleWinningAndOutbidConsistency()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="0.764"/>
+  <testcase name="closeEndedAuctionWithoutBidMarksFailed()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="0.099"/>
+  <testcase name="rejectedClosingSoonBidDoesNotExtendAuctionEndAt()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="0.178"/>
+  <testcase name="buyNowRequestRejectsAuctionWithoutBuyNowPrice()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="0.17"/>
+  <testcase name="myBidsTreatFailedAuctionAsLostEvenWhenBidStatusIsStaleWon()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="0.206"/>
+  <testcase name="requestBidRejectsSellerAndInvalidPrice()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="0.177"/>
+  <testcase name="closeEndedAuctionWithWinningBidCreatesTradeChatRoomAndKeepsHeldWallet()" classname="com.ssafy.nanum.auction.AuctionBidIntegrationTest" time="0.276"/>
+  <system-out><![CDATA[12:32:57.824 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.ssafy.nanum.auction.AuctionBidIntegrationTest]: AuctionBidIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+12:32:57.960 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.ssafy.nanum.NanumApplication for test class com.ssafy.nanum.auction.AuctionBidIntegrationTest
+12:32:58.055 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.ssafy.nanum.auction.AuctionBidIntegrationTest]: AuctionBidIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+12:32:58.059 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.ssafy.nanum.NanumApplication for test class com.ssafy.nanum.auction.AuctionBidIntegrationTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-10-28T12:32:58.527+09:00  INFO 44908 --- [nanum] [    Test worker] c.s.n.auction.AuctionBidIntegrationTest  : Starting AuctionBidIntegrationTest using Java 17.0.19 with PID 44908 (started by SSAFY in C:\Users\SSAFY\Desktop\morka\morak\nanum)
+2026-10-28T12:32:58.529+09:00  INFO 44908 --- [nanum] [    Test worker] c.s.n.auction.AuctionBidIntegrationTest  : The following 1 profile is active: "test"
+2026-10-28T12:32:59.836+09:00  INFO 44908 --- [nanum] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-10-28T12:32:59.845+09:00  INFO 44908 --- [nanum] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-10-28T12:32:59.921+09:00  INFO 44908 --- [nanum] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 50 ms. Found 0 Redis repository interfaces.
+2026-10-28T12:33:01.127+09:00  INFO 44908 --- [nanum] [    Test worker] org.testcontainers.images.PullPolicy     : Image pull policy will be performed by: DefaultPullPolicy()
+2026-10-28T12:33:01.131+09:00  INFO 44908 --- [nanum] [    Test worker] o.t.utility.ImageNameSubstitutor         : Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+2026-10-28T12:33:02.076+09:00  INFO 44908 --- [nanum] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-10-28T12:33:02.103+09:00  INFO 44908 --- [nanum] [    Test worker] org.testcontainers.DockerClientFactory   : Testcontainers version: 2.0.5
+2026-10-28T12:33:02.345+09:00  INFO 44908 --- [nanum] [    Test worker] o.t.d.DockerClientProviderStrategy       : Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+2026-10-28T12:33:02.758+09:00  INFO 44908 --- [nanum] [    Test worker] o.t.d.DockerClientProviderStrategy       : Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+2026-10-28T12:33:02.759+09:00  INFO 44908 --- [nanum] [    Test worker] org.testcontainers.DockerClientFactory   : Docker host IP address is localhost
+2026-10-28T12:33:02.776+09:00  INFO 44908 --- [nanum] [    Test worker] org.testcontainers.DockerClientFactory   : Connected to docker: 
+  Server Version: 29.9.1
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 31842 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+2026-10-28T12:33:03.031+09:00  INFO 44908 --- [nanum] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Creating container for image: testcontainers/ryuk:0.14.0
+2026-10-28T12:33:03.116+09:00  INFO 44908 --- [nanum] [    Test worker] o.t.utility.RegistryAuthLocator          : Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+2026-10-28T12:33:03.279+09:00  INFO 44908 --- [nanum] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 is starting: fcea2251baaa7449324dba8451e8aabf371c2e586dff70d8e36a368de13189dd
+2026-10-28T12:33:03.601+09:00  INFO 44908 --- [nanum] [    Test worker] tc.testcontainers/ryuk:0.14.0            : Container testcontainers/ryuk:0.14.0 started in PT0.5705488S
+2026-10-28T12:33:03.607+09:00  INFO 44908 --- [nanum] [    Test worker] o.t.utility.RyukResourceReaper           : Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+2026-10-28T12:33:03.607+09:00  INFO 44908 --- [nanum] [    Test worker] org.testcontainers.DockerClientFactory   : Checking the system...
+2026-10-28T12:33:03.608+09:00  INFO 44908 --- [nanum] [    Test worker] org.testcontainers.DockerClientFactory   : ✔︎ Docker server version should be at least 1.6.0
+2026-10-28T12:33:03.610+09:00  INFO 44908 --- [nanum] [    Test worker] tc.mysql:8.4                             : Creating container for image: mysql:8.4
+2026-10-28T12:33:03.727+09:00  INFO 44908 --- [nanum] [    Test worker] tc.mysql:8.4                             : Container mysql:8.4 is starting: 9a4ed12841994dcbc4214c323802eeda6bda323ff9018c2af5a24e7ad2587874
+2026-10-28T12:33:03.918+09:00  INFO 44908 --- [nanum] [    Test worker] tc.mysql:8.4                             : Waiting for database connection to become available at jdbc:mysql://localhost:49885/test using query 'SELECT 1'
+2026-10-28T12:33:10.196+09:00  INFO 44908 --- [nanum] [    Test worker] tc.mysql:8.4                             : Container mysql:8.4 started in PT6.585447S
+2026-10-28T12:33:10.196+09:00  INFO 44908 --- [nanum] [    Test worker] tc.mysql:8.4                             : Container is started (JDBC URL: jdbc:mysql://localhost:49885/test)
+2026-10-28T12:33:10.216+09:00  INFO 44908 --- [nanum] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.testcontainers.jdbc.ConnectionWrapper@440e2406
+2026-10-28T12:33:10.217+09:00  INFO 44908 --- [nanum] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-10-28T12:33:10.249+09:00  INFO 44908 --- [nanum] [    Test worker] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://localhost:49885/test?useSSL=false&allowPublicKeyRetrieval=true (MySQL 8.4)
+2026-10-28T12:33:10.290+09:00  WARN 44908 --- [nanum] [    Test worker] o.f.c.internal.database.base.Database    : Using MySQL 8.4 which is newer than the version Flyway has been verified with. The latest verified version of MySQL is 8.1.
+2026-10-28T12:33:10.332+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `test`.`flyway_schema_history` does not exist yet
+2026-10-28T12:33:10.337+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbValidate     : Successfully validated 14 migrations (execution time 00:00.032s)
+2026-10-28T12:33:10.353+09:00  INFO 44908 --- [nanum] [    Test worker] org.flywaydb.core.Flyway                 : All configured schemas are empty; baseline operation skipped. A baseline or migration script with a lower version than the baseline version may execute if available. Check the Schemas parameter if this is not intended.
+2026-10-28T12:33:10.358+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `test`.`flyway_schema_history` ...
+2026-10-28T12:33:10.412+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Current version of schema `test`: << Empty Schema >>
+2026-10-28T12:33:10.434+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "1 - init schema"
+2026-10-28T12:33:10.647+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "2 - seed admin"
+2026-10-28T12:33:10.673+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "3 - create shedlock"
+2026-10-28T12:33:10.702+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "4 - add mypage list indexes"
+2026-10-28T12:33:10.756+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "5 - add wallet"
+2026-10-28T12:33:10.786+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "6 - add point ledger"
+2026-10-28T12:33:10.825+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "7 - add wallet charge"
+2026-10-28T12:33:10.857+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "8 - harden wallet charge"
+2026-10-28T12:33:11.000+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "9 - add auction extended notification type"
+2026-10-28T12:33:11.049+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "10 - backfill wallet"
+2026-10-28T12:33:11.082+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "11 - add donation candidate message"
+2026-10-28T12:33:11.120+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "12 - extend notification types"
+2026-10-28T12:33:11.166+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "13 - add chat room last message id"
+2026-10-28T12:33:11.223+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Migrating schema `test` to version "14 - add location chat message"
+2026-10-28T12:33:11.278+09:00  INFO 44908 --- [nanum] [    Test worker] o.f.core.internal.command.DbMigrate      : Successfully applied 14 migrations to schema `test`, now at version v14 (execution time 00:00.529s)
+2026-10-28T12:33:11.996+09:00  INFO 44908 --- [nanum] [    Test worker] org.redisson.Version                     : Redisson 3.50.0
+2026-10-28T12:33:12.475+09:00  INFO 44908 --- [nanum] [isson-netty-1-4] o.redisson.connection.ConnectionsHolder  : 1 connections initialized for 127.0.0.1/127.0.0.1:49673
+2026-10-28T12:33:12.562+09:00  INFO 44908 --- [nanum] [sson-netty-1-19] o.redisson.connection.ConnectionsHolder  : 24 connections initialized for 127.0.0.1/127.0.0.1:49673
+2026-10-28T12:33:13.182+09:00  WARN 44908 --- [nanum] [    Test worker] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 3c79bb72-cdf2-4e20-8d20-49bc1e577d4c
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-10-28T12:33:13.202+09:00  INFO 44908 --- [nanum] [    Test worker] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-10-28T12:33:15.167+09:00  INFO 44908 --- [nanum] [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-10-28T12:33:15.167+09:00  INFO 44908 --- [nanum] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-10-28T12:33:15.172+09:00  INFO 44908 --- [nanum] [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 5 ms
+2026-10-28T12:33:15.414+09:00  INFO 44908 --- [nanum] [    Test worker] o.s.m.s.b.SimpleBrokerMessageHandler     : Starting...
+2026-10-28T12:33:15.416+09:00  INFO 44908 --- [nanum] [    Test worker] o.s.m.s.b.SimpleBrokerMessageHandler     : BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@1c0697c9]]
+2026-10-28T12:33:15.417+09:00  INFO 44908 --- [nanum] [    Test worker] o.s.m.s.b.SimpleBrokerMessageHandler     : Started.
+2026-10-28T12:33:15.457+09:00  INFO 44908 --- [nanum] [    Test worker] c.s.n.auction.AuctionBidIntegrationTest  : Started AuctionBidIntegrationTest in 17.313 seconds (process running for 18.976)
+2026-10-28T12:33:15.466+09:00  WARN 44908 --- [nanum] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-10-28T12:33:15.466+09:00  WARN 44908 --- [nanum] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

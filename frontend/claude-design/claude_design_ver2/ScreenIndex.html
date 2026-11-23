@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>경매나눔 — 화면 목록 (S27~S53)</title>
+  <link rel="stylesheet" href="assets/colors_and_type.css" />
+  <style>
+    body { background: var(--color-canvas-soft); padding: 32px 24px 60px; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+    .hd { margin-bottom: 28px; }
+    .hd h1 { font-family: var(--font-display); font-weight: 900; font-size: 38px; letter-spacing: -0.02em; color: var(--color-ink); margin: 0 0 8px; }
+    .hd p { font-size: 14px; color: var(--color-body); margin: 0; }
+    .group { margin-bottom: 28px; }
+    .group__head {
+      display: flex; align-items: baseline; gap: 10px; padding: 0 4px 12px;
+    }
+    .group__title { font-size: 16px; font-weight: 700; color: var(--color-ink); letter-spacing: -0.005em; }
+    .group__count { font-size: 12px; color: var(--color-mute); font-weight: 500; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .card {
+      display: block;
+      background: var(--color-canvas);
+      border: 1px solid #e6e4e0;
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 120ms ease, transform 80ms ease;
+    }
+    .card:hover { border-color: var(--color-ink); }
+    .card:active { transform: translateY(1px); }
+    .card__id {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px; font-weight: 700;
+      background: var(--color-ink); color: var(--color-canvas);
+      padding: 2px 6px; border-radius: 4px;
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+    .card__id--mobile { background: var(--color-primary); color: var(--color-on-primary); }
+    .card__id--admin  { background: var(--color-negative-darkest); }
+    .card__title { font-size: 14px; font-weight: 600; color: var(--color-ink); letter-spacing: -0.005em; margin: 0 0 4px; }
+    .card__sub { font-size: 11.5px; color: var(--color-mute); line-height: 16px; }
+    .card__file { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 10.5px; color: var(--color-mute); margin-top: 8px; }
+    .tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 9999px; background: var(--color-canvas-soft); color: var(--color-body); margin-left: 6px; vertical-align: middle; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hd">
+      <h1>경매나눔 — S27~S53</h1>
+      <p>이번 작업으로 추가된 27개 화면이에요. 카드를 클릭하면 해당 프로토타입이 열려요.</p>
+    </header>
+
+    <section class="group">
+      <div class="group__head">
+        <span class="group__title">7. 거래 완료 &amp; 감사 메시지</span>
+        <span class="group__count">2개 화면</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="TradeComplete.html">
+          <span class="card__id card__id--mobile">S27</span>
+          <h3 class="card__title">거래 완료 안내<span class="tag">화면/모달</span></h3>
+          <div class="card__sub">온도 +N°C 애니메이션, 감사 메시지 유도</div>
+          <div class="card__file">TradeComplete.html</div>
+        </a>
+        <a class="card" href="ThanksMessage.html">
+          <span class="card__id card__id--mobile">S28</span>
+          <h3 class="card__title">감사 메시지 작성</h3>
+          <div class="card__sub">한 줄 메시지 + 빠른 문구 템플릿</div>
+          <div class="card__file">ThanksMessage.html</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group__head">
+        <span class="group__title">8. 마이페이지</span>
+        <span class="group__count">10개 화면</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="MyPage.html"><span class="card__id card__id--mobile">S29</span><h3 class="card__title">마이페이지 메인</h3><div class="card__sub">프로필 / 온도 / 거래 통계 / 메뉴</div><div class="card__file">MyPage.html</div></a>
+        <a class="card" href="EditProfile.html"><span class="card__id card__id--mobile">S30</span><h3 class="card__title">내 정보 수정</h3><div class="card__sub">닉네임 · 아바타 색</div><div class="card__file">EditProfile.html</div></a>
+        <a class="card" href="Withdraw.html"><span class="card__id card__id--mobile">S31</span><h3 class="card__title">회원 탈퇴 확인</h3><div class="card__sub">사유 선택 + 동의 (WITHDRAWN 처리)</div><div class="card__file">Withdraw.html</div></a>
+        <a class="card" href="MyPosts.html"><span class="card__id card__id--mobile">S32</span><h3 class="card__title">내 게시글 목록</h3><div class="card__sub">상태별 필터</div><div class="card__file">MyPosts.html</div></a>
+        <a class="card" href="MyFavorites.html"><span class="card__id card__id--mobile">S33</span><h3 class="card__title">내 찜 목록</h3><div class="card__sub">경매 마감 카운트다운</div><div class="card__file">MyFavorites.html</div></a>
+        <a class="card" href="MyTrades.html"><span class="card__id card__id--mobile">S34</span><h3 class="card__title">내 거래 내역</h3><div class="card__sub">나눔/경매 · 구매/판매 탭</div><div class="card__file">MyTrades.html</div></a>
+        <a class="card" href="MyBids.html"><span class="card__id card__id--mobile">S35</span><h3 class="card__title">내 입찰 내역</h3><div class="card__sub">WINNING / OUTBID / WON / LOST</div><div class="card__file">MyBids.html</div></a>
+        <a class="card" href="MyPayments.html"><span class="card__id card__id--mobile">S36</span><h3 class="card__title">내 결제 내역</h3><div class="card__sub">PAID / FAILED / CANCELED</div><div class="card__file">MyPayments.html</div></a>
+        <a class="card" href="ReceivedThanks.html"><span class="card__id card__id--mobile">S37</span><h3 class="card__title">받은 감사 메시지</h3><div class="card__sub">따옴표 카드 + 거래 메타</div><div class="card__file">ReceivedThanks.html</div></a>
+        <a class="card" href="TemperatureHistory.html"><span class="card__id card__id--mobile">S38</span><h3 class="card__title">온도 변화 이력</h3><div class="card__sub">스파크라인 + 타임라인</div><div class="card__file">TemperatureHistory.html</div></a>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group__head">
+        <span class="group__title">9. 알림 / 신고</span>
+        <span class="group__count">3개 화면</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="Notifications.html"><span class="card__id card__id--mobile">S39</span><h3 class="card__title">알림 목록</h3><div class="card__sub">유형별 필터 · 일자별 그룹</div><div class="card__file">Notifications.html</div></a>
+        <a class="card" href="NotificationDropdown.html"><span class="card__id card__id--mobile">S40</span><h3 class="card__title">알림 벨 드롭다운</h3><div class="card__sub">헤더 벨 + 안 읽은 수 배지</div><div class="card__file">NotificationDropdown.html</div></a>
+        <a class="card" href="Report.html"><span class="card__id card__id--mobile">S41</span><h3 class="card__title">신고 작성</h3><div class="card__sub">게시글 · 유저 · 채팅 공통</div><div class="card__file">Report.html</div></a>
+      </div>
+    </section>
+
+    <section class="group">
+      <div class="group__head">
+        <span class="group__title">10. 관리자 페이지 🛡️</span>
+        <span class="group__count">12개 화면</span>
+      </div>
+      <div class="grid">
+        <a class="card" href="AdminLogin.html"><span class="card__id card__id--admin">S42</span><h3 class="card__title">관리자 로그인</h3><div class="card__sub">ADMIN 권한 체크</div><div class="card__file">AdminLogin.html</div></a>
+        <a class="card" href="AdminDashboard.html"><span class="card__id card__id--admin">S43</span><h3 class="card__title">관리자 대시보드</h3><div class="card__sub">KPI 5 · 트렌드 · 활동 피드</div><div class="card__file">AdminDashboard.html</div></a>
+        <a class="card" href="AdminMembers.html"><span class="card__id card__id--admin">S44</span><h3 class="card__title">회원 관리 목록</h3><div class="card__sub">검색 · 필터 · 페이지네이션</div><div class="card__file">AdminMembers.html</div></a>
+        <a class="card" href="AdminMemberDetail.html"><span class="card__id card__id--admin">S45</span><h3 class="card__title">회원 상세 / 정지</h3><div class="card__sub">정지 / 해제 모달</div><div class="card__file">AdminMemberDetail.html</div></a>
+        <a class="card" href="AdminPosts.html"><span class="card__id card__id--admin">S46/S47</span><h3 class="card__title">게시글 관리 + 숨김</h3><div class="card__sub">목록 · 숨김 모달 (S47)</div><div class="card__file">AdminPosts.html</div></a>
+        <a class="card" href="AdminReports.html"><span class="card__id card__id--admin">S48</span><h3 class="card__title">신고 관리 목록</h3><div class="card__sub">PENDING / ACCEPTED / REJECTED</div><div class="card__file">AdminReports.html</div></a>
+        <a class="card" href="AdminReportDetail.html"><span class="card__id card__id--admin">S49</span><h3 class="card__title">신고 상세 처리</h3><div class="card__sub">승인 + 후속조치 / 반려</div><div class="card__file">AdminReportDetail.html</div></a>
+        <a class="card" href="AdminAuctions.html"><span class="card__id card__id--admin">S50</span><h3 class="card__title">경매 관리 목록</h3><div class="card__sub">진행중/낙찰/유찰/취소</div><div class="card__file">AdminAuctions.html</div></a>
+        <a class="card" href="AdminPayments.html"><span class="card__id card__id--admin">S51</span><h3 class="card__title">결제 내역 관리</h3><div class="card__sub">성공률 · 금액 합계 · 기간 필터</div><div class="card__file">AdminPayments.html</div></a>
+        <a class="card" href="AdminNotices.html"><span class="card__id card__id--admin">S52</span><h3 class="card__title">공지사항 관리</h3><div class="card__sub">고정 · 게시/비공개 · 삭제</div><div class="card__file">AdminNotices.html</div></a>
+        <a class="card" href="AdminNoticeEdit.html"><span class="card__id card__id--admin">S53</span><h3 class="card__title">공지 등록/수정</h3><div class="card__sub">편집기 + 미리보기 + 옵션</div><div class="card__file">AdminNoticeEdit.html</div></a>
+      </div>
+    </section>
+
+    <footer style="text-align: center; padding-top: 32px; color: var(--color-mute); font-size: 12px;">
+      모바일 화면(파란/오렌지 라벨)은 480px 폭, 관리자 화면(빨간 라벨)은 데스크탑 1280px 폭으로 디자인됐어요.<br/>
+      각 화면 우상단 <strong>Tweaks</strong>로 상태 · 필터 · 모달을 전환할 수 있어요.
+    </footer>
+  </div>
+</body>
+</html>

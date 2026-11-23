@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.payment.infrastructure.PaymentMapper">
+
+	<resultMap id="PaymentResultMap" type="com.ssafy.nanum.payment.domain.Payment">
+		<id property="paymentId" column="payment_id"/>
+		<result property="bidId" column="bid_id"/>
+		<result property="auctionId" column="auction_id"/>
+		<result property="tradeId" column="trade_id"/>
+		<result property="payerId" column="payer_id"/>
+		<result property="payeeId" column="payee_id"/>
+		<result property="amount" column="amount"/>
+		<result property="status" column="status"/>
+		<result property="pgProvider" column="pg_provider"/>
+		<result property="pgPaymentKey" column="pg_payment_key"/>
+		<result property="pgOrderId" column="pg_order_id"/>
+		<result property="pgRefundKey" column="pg_refund_key"/>
+		<result property="refundReason" column="refund_reason"/>
+		<result property="heldAt" column="held_at"/>
+		<result property="refundedAt" column="refunded_at"/>
+		<result property="settledAt" column="settled_at"/>
+		<result property="createdAt" column="created_at"/>
+		<result property="updatedAt" column="updated_at"/>
+	</resultMap>
+
+	<insert id="insert" parameterType="com.ssafy.nanum.payment.domain.Payment"
+			useGeneratedKeys="true" keyProperty="paymentId">
+		INSERT INTO payment (
+			bid_id,
+			auction_id,
+			payer_id,
+			payee_id,
+			amount,
+			status,
+			pg_provider,
+			pg_payment_key,
+			pg_order_id
+		) VALUES (
+			#{bidId},
+			#{auctionId},
+			#{payerId},
+			#{payeeId},
+			#{amount},
+			#{status},
+			#{pgProvider},
+			#{pgPaymentKey},
+			#{pgOrderId}
+		)
+	</insert>
+
+	<sql id="paymentColumns">
+		payment_id, bid_id, auction_id, trade_id,
+		payer_id, payee_id, amount, status,
+		pg_provider, pg_payment_key, pg_order_id, pg_refund_key, refund_reason,
+		held_at, refunded_at, settled_at, created_at, updated_at
+	</sql>
+
+	<select id="findHeldByBidId" resultMap="PaymentResultMap">
+		SELECT <include refid="paymentColumns"/>
+		FROM payment
+		WHERE bid_id = #{bidId}
+		  AND status = 'HELD'
+	</select>
+
+	<select id="findHeldByTradeId" resultMap="PaymentResultMap">
+		SELECT <include refid="paymentColumns"/>
+		FROM payment
+		WHERE trade_id = #{tradeId}
+		  AND status = 'HELD'
+	</select>
+
+	<select id="findHeldByTradeIdForUpdate" resultMap="PaymentResultMap">
+		SELECT <include refid="paymentColumns"/>
+		FROM payment
+		WHERE trade_id = #{tradeId}
+		  AND status = 'HELD'
+		FOR UPDATE
+	</select>
+
+	<select id="findByTradeId" resultMap="PaymentResultMap">
+		SELECT <include refid="paymentColumns"/>
+		FROM payment
+		WHERE trade_id = #{tradeId}
+		ORDER BY payment_id DESC
+		LIMIT 1
+	</select>
+
+	<select id="listHeldWithFinishedBid" resultMap="PaymentResultMap">
+		SELECT
+			p.payment_id, p.bid_id, p.auction_id, p.trade_id,
+			p.payer_id, p.payee_id, p.amount, p.status,
+			p.pg_provider, p.pg_payment_key, p.pg_order_id, p.pg_refund_key, p.refund_reason,
+			p.held_at, p.refunded_at, p.settled_at, p.created_at, p.updated_at
+		FROM payment p
+		JOIN bid b ON b.bid_id = p.bid_id
+		WHERE p.status = 'HELD'
+		  AND b.status IN ('OUTBID', 'LOST')
+	</select>
+
+	<select id="listHeldWithCanceledTrade" resultMap="PaymentResultMap">
+		SELECT
+			p.payment_id, p.bid_id, p.auction_id, p.trade_id,
+			p.payer_id, p.payee_id, p.amount, p.status,
+			p.pg_provider, p.pg_payment_key, p.pg_order_id, p.pg_refund_key, p.refund_reason,
+			p.held_at, p.refunded_at, p.settled_at, p.created_at, p.updated_at
+		FROM payment p
+		JOIN trade t ON t.trade_id = p.trade_id
+		WHERE p.status = 'HELD'
+		  AND t.status = 'CANCELED'
+	</select>
+
+	<update id="markRefunded">
+		UPDATE payment
+		SET status = 'REFUNDED',
+			refund_reason = #{reason},
+			pg_refund_key = CONCAT('refund-', pg_payment_key),
+			refunded_at = CURRENT_TIMESTAMP
+		WHERE payment_id = #{paymentId}
+		  AND status = 'HELD'
+	</update>
+
+	<update id="markSettled">
+		UPDATE payment
+		SET status = 'SETTLED',
+			settled_at = CURRENT_TIMESTAMP
+		WHERE payment_id = #{paymentId}
+		  AND status = 'HELD'
+	</update>
+
+	<update id="linkTrade">
+		UPDATE payment
+		SET trade_id = #{tradeId}
+		WHERE bid_id = #{bidId}
+		  AND status = 'HELD'
+	</update>
+
+</mapper>

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.donation.infrastructure.DonationQueryMapper">
+
+	<resultMap id="MyDonationResultMap" type="com.ssafy.nanum.donation.dto.MyDonationResponse">
+		<result property="applicationId"    column="candidate_id"/>
+		<result property="postId"           column="post_id"/>
+		<result property="title"            column="title"/>
+		<result property="thumbnailUrl"     column="thumbnail_image_url"/>
+		<result property="providerNickname" column="provider_nickname"/>
+		<result property="candidateStatus"  column="candidate_status"/>
+		<result property="message"          column="message"/>
+		<result property="appliedAt"        column="created_at"/>
+	</resultMap>
+
+	<sql id="EffectiveCandidateStatus">
+		CASE
+			WHEN dc.status = 'SELECTED' AND p.status = 'COMPLETED' THEN 'COMPLETED'
+			ELSE dc.status
+		END
+	</sql>
+
+	<sql id="BaseSelect">
+		SELECT
+			dc.candidate_id,
+			dc.post_id,
+			p.title,
+			p.thumbnail_image_url,
+			m.nickname AS provider_nickname,
+			<include refid="EffectiveCandidateStatus"/> AS candidate_status,
+			dc.message,
+			dc.created_at
+		FROM donation_candidate dc
+		JOIN post   p ON p.post_id    = dc.post_id
+		JOIN member m ON m.member_id  = p.member_id
+		WHERE dc.member_id = #{memberId}
+		  AND p.status &lt;&gt; 'DELETED'
+		<if test="status != null">
+		  AND <include refid="EffectiveCandidateStatus"/> = #{status}
+		</if>
+		<if test="postId != null">
+		  AND dc.post_id = #{postId}
+		</if>
+	</sql>
+
+	<select id="listByApplicant" resultMap="MyDonationResultMap">
+		<include refid="BaseSelect"/>
+		ORDER BY dc.created_at DESC, dc.candidate_id DESC
+		LIMIT #{limit}
+		OFFSET #{offset}
+	</select>
+
+	<select id="countByApplicant" resultType="long">
+		SELECT COUNT(*)
+		FROM (
+			<include refid="BaseSelect"/>
+		) cnt
+	</select>
+
+</mapper>

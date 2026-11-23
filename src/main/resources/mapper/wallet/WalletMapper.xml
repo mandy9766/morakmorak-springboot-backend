@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.wallet.repository.WalletMapper">
+
+	<resultMap id="WalletResultMap" type="com.ssafy.nanum.wallet.domain.Wallet">
+		<id property="memberId" column="member_id"/>
+		<result property="available" column="available"/>
+		<result property="held" column="held"/>
+		<result property="version" column="version"/>
+		<result property="createdAt" column="created_at"/>
+		<result property="updatedAt" column="updated_at"/>
+	</resultMap>
+
+	<sql id="WalletColumns">
+		member_id,
+		available,
+		held,
+		version,
+		created_at,
+		updated_at
+	</sql>
+
+	<select id="findByMemberId" resultMap="WalletResultMap">
+		SELECT
+		<include refid="WalletColumns"/>
+		FROM wallet
+		WHERE member_id = #{memberId}
+	</select>
+
+	<select id="findByMemberIdForUpdate" resultMap="WalletResultMap">
+		SELECT
+		<include refid="WalletColumns"/>
+		FROM wallet
+		WHERE member_id = #{memberId}
+		FOR UPDATE
+	</select>
+
+	<insert id="insertWallet">
+		INSERT INTO wallet (member_id, available, held, version)
+		VALUES (#{memberId}, 0, 0, 0)
+	</insert>
+
+	<update id="deposit">
+		UPDATE wallet
+		SET available = available + #{amount}
+		WHERE member_id = #{memberId}
+	</update>
+
+	<update id="deduct">
+		UPDATE wallet
+		SET available = available - #{amount},
+			held = held + #{amount}
+		WHERE member_id = #{memberId}
+	</update>
+
+	<update id="restore">
+		UPDATE wallet
+		SET held = held - #{amount},
+			available = available + #{amount}
+		WHERE member_id = #{memberId}
+	</update>
+
+	<update id="settleToSeller">
+		UPDATE wallet
+		SET held = CASE
+				WHEN member_id = #{buyerId} THEN held - #{amount}
+				ELSE held
+			END,
+			available = CASE
+				WHEN member_id = #{sellerId} THEN available + #{amount}
+				ELSE available
+			END
+		WHERE member_id IN (#{buyerId}, #{sellerId})
+	</update>
+
+</mapper>

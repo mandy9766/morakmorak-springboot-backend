@@ -1,0 +1,17 @@
+{
+  "redisImage" : "redis:7.4.11",
+  "baseUrl" : "http://127.0.0.1:61489",
+  "mysqlContainerId" : "def374013da2ffcb57ef6a8d043d04bb02ef8656e7c42fea5e22aa83db4e1d7e",
+  "java" : "17.0.19",
+  "serverPid" : 11168,
+  "mysqlImage" : "mysql:8.4",
+  "serverPort" : 61489,
+  "automatedListReaders" : 0,
+  "redisContainerId" : "b42e80a8d0d30ba0f257955426dc594eaf7670bea17ccf9a42e1e3386ced23ca",
+  "tomcatMaxThreads" : 300,
+  "logicalProcessors" : 22,
+  "heapMaxBytes" : 536870912,
+  "loadGenerator" : "external Node process, 200 closed-loop HTTP users",
+  "timezone" : "Asia/Seoul",
+  "vus" : 200
+}

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.auction.infrastructure.MyBidQueryMapper">
+
+	<resultMap id="MyBidResultMap" type="com.ssafy.nanum.auction.dto.MyBidResponse">
+		<result property="auctionId" column="auction_id"/>
+		<result property="postId" column="post_id"/>
+		<result property="title" column="title"/>
+		<result property="thumbnailUrl" column="thumbnail_image_url"/>
+		<result property="myBidPrice" column="my_bid_price"/>
+		<result property="bidStatus" column="bid_status"/>
+		<result property="currentPrice" column="current_price"/>
+		<result property="auctionStatus" column="auction_status"/>
+		<result property="endAt" column="end_at"/>
+		<result property="bidAt" column="bid_at"/>
+	</resultMap>
+
+	<sql id="LatestBidByAuction">
+		SELECT MAX(bid_id) AS bid_id
+		FROM bid
+		WHERE member_id = #{memberId}
+		GROUP BY auction_id
+	</sql>
+
+	<sql id="EffectiveBidStatus">
+		CASE
+			WHEN a.status = 'FAILED' THEN 'LOST'
+			WHEN a.status = 'CANCELED' THEN 'CANCELED'
+			ELSE b.status
+		END
+	</sql>
+
+	<select id="listByMember" resultMap="MyBidResultMap">
+		SELECT
+			a.auction_id,
+			p.post_id,
+			p.title,
+			p.thumbnail_image_url,
+			b.bid_price AS my_bid_price,
+			<include refid="EffectiveBidStatus"/> AS bid_status,
+			a.current_price,
+			a.status AS auction_status,
+			a.end_at,
+			b.created_at AS bid_at
+		FROM (<include refid="LatestBidByAuction"/>) latest
+		JOIN bid b ON b.bid_id = latest.bid_id
+		JOIN auction a ON a.auction_id = b.auction_id
+		JOIN post p ON p.post_id = a.post_id
+		WHERE p.status NOT IN ('DELETED', 'HIDDEN')
+		<if test="status != null">
+		  AND <include refid="EffectiveBidStatus"/> = #{status}
+		</if>
+		ORDER BY b.created_at DESC, b.bid_id DESC
+		LIMIT #{limit}
+		OFFSET #{offset}
+	</select>
+
+	<select id="countByMember" resultType="long">
+		SELECT COUNT(*)
+		FROM (<include refid="LatestBidByAuction"/>) latest
+		JOIN bid b ON b.bid_id = latest.bid_id
+		JOIN auction a ON a.auction_id = b.auction_id
+		JOIN post p ON p.post_id = a.post_id
+		WHERE p.status NOT IN ('DELETED', 'HIDDEN')
+		<if test="status != null">
+		  AND <include refid="EffectiveBidStatus"/> = #{status}
+		</if>
+	</select>
+
+</mapper>

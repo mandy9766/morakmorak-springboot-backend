@@ -1,0 +1,7443 @@
+[ {
+  "at" : "2026-10-28T03:29:22.925617Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:22.924542700Z",
+    "elapsedMs" : 112,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 66
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "89",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SET SESSION TRANSACTION READ ONLY"
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 132"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:23.428722Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:23.428722Z",
+    "elapsedMs" : 617,
+    "active" : 1,
+    "idle" : 9,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "90",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:23.924678700Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:23.924678700Z",
+    "elapsedMs" : 1113,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 10
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "90",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 152"
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "freeing items",
+    "Info" : "SET autocommit=0"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:24.425811300Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:24.413803Z",
+    "elapsedMs" : 1602,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 7
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "91",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SELECT @@session.transaction_read_only"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : null,
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:24.925823400Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:24.925823400Z",
+    "elapsedMs" : 2114,
+    "active" : 9,
+    "idle" : 1,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "91",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:25.425305400Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:25.425305400Z",
+    "elapsedMs" : 2613,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 19
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "92",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "statistics",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 164"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 171"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:25.925202Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:25.909564200Z",
+    "elapsedMs" : 3098,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 5
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "92",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : null,
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:26.425910300Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:26.425910300Z",
+    "elapsedMs" : 3614,
+    "active" : 8,
+    "idle" : 2,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "93",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT COUNT(DISTINCT member_id)\n\t\tFROM bid\n\t\tWHERE auction_id = 5"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:26.925711900Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:26.924628700Z",
+    "elapsedMs" : 4112,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 6
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "93",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:27.426255500Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:27.424518Z",
+    "elapsedMs" : 4612,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 16
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "94",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : null,
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "waiting for handler commit",
+    "Info" : "COMMIT"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SET autocommit=0"
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:27.932966100Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:27.932966100Z",
+    "elapsedMs" : 5121,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 4
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "94",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "INSERT INTO bid (\n\t\t\tauction_id,\n\t\t\tmember_id,\n\t\t\tbid_price,\n\t\t\tstatus\n\t\t) VALUES (\n\t\t\t5,\n\t\t\t186,\n\t\t\t597400,\n\t\t\t'WINNING'\n\t\t)"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:28.429515500Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:28.424530500Z",
+    "elapsedMs" : 5612,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 6
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "95",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 124"
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "INSERT INTO point_ledger (\n\t\t\tmember_id,\n\t\t\ttype,\n\t\t\tamount,\n\t\t\tref_key,\n\t\t\tref_type,\n\t\t\tref_id\n\t\t) VALUES (\n\t\t\t178,\n\t\t\t'HOLD',\n\t\t\t652600,\n\t\t\t'BID-2447-HOLD',\n\t\t\t'BID',\n\t\t\t2447\n\t\t)"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 197"
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:28.925915600Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:28.925915600Z",
+    "elapsedMs" : 6114,
+    "active" : 7,
+    "idle" : 3,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "95",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 161"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:29.427595200Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:29.402558800Z",
+    "elapsedMs" : 6591,
+    "active" : 6,
+    "idle" : 4,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "96",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 121"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 99"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 136"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:29.925140600Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:29.925140600Z",
+    "elapsedMs" : 7113,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 13
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "96",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:30.428568600Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:30.428568600Z",
+    "elapsedMs" : 7616,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 24
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "97",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SET autocommit=1"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:30.927461200Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:30.900770200Z",
+    "elapsedMs" : 8089,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 1
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "97",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "waiting for handler commit",
+    "Info" : "SET autocommit=1"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:31.430544700Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:31.400703600Z",
+    "elapsedMs" : 8589,
+    "active" : 7,
+    "idle" : 3,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "98",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 183"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "executing",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 82"
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 139"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 33"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:31.930920600Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:31.930920600Z",
+    "elapsedMs" : 9119,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 3
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "98",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "query end",
+    "Info" : "SET autocommit=0"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:32.433102700Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:32.402722100Z",
+    "elapsedMs" : 9591,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 16
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "99",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 107"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "COMMIT"
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:32.929395900Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:32.929395900Z",
+    "elapsedMs" : 10118,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 47
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "99",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 201"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SET autocommit=1"
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:33.428981600Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:33.428981600Z",
+    "elapsedMs" : 10617,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 15
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "100",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 11"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : null,
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:33.928882600Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:33.924489300Z",
+    "elapsedMs" : 11112,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 28
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "100",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : null,
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SET autocommit=1"
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:34.425640700Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:34.425640700Z",
+    "elapsedMs" : 11614,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 9
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "101",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : null,
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SET SESSION TRANSACTION READ ONLY"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 34"
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:34.925832Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:34.910500700Z",
+    "elapsedMs" : 12098,
+    "active" : 3,
+    "idle" : 7,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "101",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 79"
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 201"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 56"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 54"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 153"
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:35.432130200Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:35.432130200Z",
+    "elapsedMs" : 12620,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 17
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "102",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SELECT @@session.transaction_read_only"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SET autocommit=1"
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:35.927847800Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:35.927847800Z",
+    "elapsedMs" : 13116,
+    "active" : 1,
+    "idle" : 9,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "102",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:36.425049200Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:36.425049200Z",
+    "elapsedMs" : 13613,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 20
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "103",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "COMMIT"
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SET autocommit=0"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:36.934775800Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:36.934775800Z",
+    "elapsedMs" : 14123,
+    "active" : 3,
+    "idle" : 7,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "103",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 136"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 160"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SET autocommit=1"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "waiting for handler commit",
+    "Info" : "SET autocommit=1"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:37.433176800Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:37.433176800Z",
+    "elapsedMs" : 14621,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 4
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "104",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "COMMIT"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "COMMIT"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:37.935432500Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:37.935432500Z",
+    "elapsedMs" : 15123,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 4
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "104",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SET autocommit=1"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:38.425356100Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:38.425356100Z",
+    "elapsedMs" : 15613,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 34
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "105",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 69"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 41"
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 105"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:38.927345400Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:38.911687Z",
+    "elapsedMs" : 16100,
+    "active" : 8,
+    "idle" : 2,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "105",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:39.430260500Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:39.430260500Z",
+    "elapsedMs" : 16618,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 5
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "106",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 82"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:39.926282Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:39.926282Z",
+    "elapsedMs" : 17114,
+    "active" : 7,
+    "idle" : 3,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "106",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 57"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:40.438450100Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:40.438450100Z",
+    "elapsedMs" : 17626,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 1
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "107",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "waiting for handler commit",
+    "Info" : "COMMIT"
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:40.926664300Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:40.899765300Z",
+    "elapsedMs" : 18088,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 17
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "107",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 68"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:41.440682500Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:41.424601700Z",
+    "elapsedMs" : 18612,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 6
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "108",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "waiting for handler commit",
+    "Info" : "COMMIT"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:41.925401800Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:41.925401800Z",
+    "elapsedMs" : 19113,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 19
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "108",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:42.429924200Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:42.429924200Z",
+    "elapsedMs" : 19618,
+    "active" : 9,
+    "idle" : 1,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "109",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:42.925904900Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:42.912087200Z",
+    "elapsedMs" : 20100,
+    "active" : 1,
+    "idle" : 9,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "109",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "COMMIT"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:43.435499600Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:43.435499600Z",
+    "elapsedMs" : 20624,
+    "active" : 5,
+    "idle" : 5,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "110",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "waiting for handler commit",
+    "Info" : "COMMIT"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "update",
+    "Info" : "INSERT INTO notification (\n\t\t\tmember_id,\n\t\t\ttype,\n\t\t\ttitle,\n\t\t\tcontent,\n\t\t\ttarget_post_id,\n\t\t\ttarget_trade_id,\n\t\t\ttarget_chat_room_id,\n\t\t\ttarget_url,\n\t\t\tis_read\n\t\t) VALUES (\n\t\t\t2,\n\t\t\t'BID_PLACED',\n\t\t\t'새 입찰이 들어왔어요.',\n\t\t\t'2,392,300원 입찰이 등록됐어요.',\n\t\t\t5,\n\t\t\tnull,\n\t\t\tnull,\n\t\t\t'/posts/5/auction',\n\t\t\t0\n\t\t)"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:43.937542700Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:43.937542700Z",
+    "elapsedMs" : 21126,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 5
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "110",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:44.431574300Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:44.431574300Z",
+    "elapsedMs" : 21619,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 21
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "111",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:44.934188200Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:44.933495900Z",
+    "elapsedMs" : 22122,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 5
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "111",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:45.428999100Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:45.399762900Z",
+    "elapsedMs" : 22588,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 1
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "112",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "COMMIT"
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:45.925396600Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:45.925396600Z",
+    "elapsedMs" : 23113,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 18
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "112",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "COMMIT"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t\tauction_id,\n\t\t\tpost_id,\n\t\t\tstart_price,\n\t\t\tcurrent_price,\n\t\t\tbuy_now_price,\n\t\t\tbid_unit,\n\t\t\tstart_at,\n\t\t\tend_at,\n\t\t\tclosed_at,\n\t\t\tstatus,\n\t\t\twinning_bid_id,\n\t\t\tbid_count,\n\t\t\tcreated_at,\n\t\t\tupdated_at\n\t\tFROM auction\n\t\tWHERE post_id IN\n\t\t (  \n\t\t\t5\n\t\t , \n\t\t\t4\n\t\t , \n\t\t\t3\n\t\t , \n\t\t\t2\n\t\t , \n\t\t\t1\n\t\t )"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:46.430454200Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:46.430454200Z",
+    "elapsedMs" : 23618,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 25
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "113",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT COUNT(DISTINCT member_id)\n\t\tFROM bid\n\t\tWHERE auction_id = 5"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:46.928763400Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:46.906581600Z",
+    "elapsedMs" : 24095,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 15
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "113",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : null,
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:47.425807800Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:47.424651700Z",
+    "elapsedMs" : 24612,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "114",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:47.939011700Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:47.939011700Z",
+    "elapsedMs" : 25127,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "114",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 42"
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SET autocommit=1"
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SELECT @@session.transaction_read_only"
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SET SESSION TRANSACTION READ WRITE"
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 7"
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:48.425444800Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:48.425444800Z",
+    "elapsedMs" : 25613,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 20
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "115",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:48.939127Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:48.939127Z",
+    "elapsedMs" : 26127,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 7
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "115",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "UPDATE bid\n\t\tSET status = 'OUTBID'\n\t\tWHERE bid_id = 2792\n\t\t  AND status = 'WINNING'"
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:49.432507800Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:49.432507800Z",
+    "elapsedMs" : 26621,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "116",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 192"
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:49.939471900Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:49.939471900Z",
+    "elapsedMs" : 27128,
+    "active" : 1,
+    "idle" : 9,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "116",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:50.434730400Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:50.434730400Z",
+    "elapsedMs" : 27623,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 3
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "117",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SET autocommit=0"
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Sending to client",
+    "Info" : "SET SESSION TRANSACTION READ ONLY"
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:50.926968100Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:50.926968100Z",
+    "elapsedMs" : 28115,
+    "active" : 0,
+    "idle" : 9,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "117",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:51.432617300Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:51.432617300Z",
+    "elapsedMs" : 28621,
+    "active" : 6,
+    "idle" : 4,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "118",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:51.936878700Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:51.901661800Z",
+    "elapsedMs" : 29090,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 9
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "118",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "waiting for handler commit",
+    "Info" : "COMMIT"
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:52.426658600Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:52.407225Z",
+    "elapsedMs" : 29595,
+    "active" : 1,
+    "idle" : 9,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "119",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 162"
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 111"
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 156"
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "Opening tables",
+    "Info" : "SELECT\n\t\t \n\t\tmember_id,\n\t\temail,\n\t\tpassword,\n\t\tnickname,\n\t\tprofile_image_url,\n\t\tpayment_customer_key,\n\t\ttemperature,\n\t\trole,\n\t\tstatus,\n\t\tlast_login_at,\n\t\twithdrawn_at,\n\t\tcreated_at,\n\t\tupdated_at\n\t \n\t\tFROM member\n\t\tWHERE member_id = 195"
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "starting",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+}, {
+  "at" : "2026-10-28T03:29:52.928008200Z",
+  "trigger" : {
+    "at" : "2026-10-28T03:29:52.928008200Z",
+    "elapsedMs" : 30116,
+    "active" : 0,
+    "idle" : 10,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 0
+  },
+  "auctionWaitingLocks" : [ ],
+  "waitEdges" : [ ],
+  "processlist" : [ {
+    "Id" : "5",
+    "User" : "event_scheduler",
+    "Host" : "localhost",
+    "db" : null,
+    "Command" : "Daemon",
+    "Time" : "119",
+    "State" : "Waiting on empty queue",
+    "Info" : null
+  }, {
+    "Id" : "9",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48766",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "10",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48770",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "11",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48774",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "12",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48784",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "13",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48788",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "14",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48800",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "15",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48802",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "16",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48810",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "17",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48812",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "18",
+    "User" : "nanum",
+    "Host" : "172.17.0.1:48820",
+    "db" : "bid_diagnostic",
+    "Command" : "Sleep",
+    "Time" : "0",
+    "State" : "",
+    "Info" : null
+  }, {
+    "Id" : "24",
+    "User" : "root",
+    "Host" : "172.17.0.1:42652",
+    "db" : "bid_diagnostic",
+    "Command" : "Query",
+    "Time" : "0",
+    "State" : "init",
+    "Info" : "SHOW FULL PROCESSLIST"
+  } ]
+} ]

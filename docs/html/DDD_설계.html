@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>DDD 설계서 — 나눔터</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Malgun Gothic','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;line-height:1.75;color:#2c2c2c;background:#f4f3ef}
+a{color:#7a5c1e;text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Layout */
+.layout{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{width:250px;flex-shrink:0;background:#1e1e1e;color:#ccc;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100}
+.sb-title{padding:20px 18px 14px;font-size:13px;font-weight:700;color:#f0c040;border-bottom:1px solid #333;letter-spacing:.03em}
+.sb-sub{padding:14px 18px 4px;font-size:10.5px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.09em}
+.sidebar nav a{display:block;padding:7px 18px;font-size:13px;color:#b0b0b0;transition:background .15s,color .15s}
+.sidebar nav a:hover{background:#2a2a2a;color:#f0c040;text-decoration:none}
+.sidebar nav a.active{background:#2a2a2a;color:#f0c040;border-left:3px solid #f0c040}
+
+/* Main */
+.main{margin-left:250px;flex:1;min-width:0}
+.ph{background:linear-gradient(135deg,#3d3523 0%,#6b5a2e 100%);color:#fff;padding:38px 48px}
+.ph h1{font-size:26px;font-weight:700;margin-bottom:6px}
+.ph .psub{font-size:13px;opacity:.7}
+.content{max-width:920px;padding:40px 48px}
+
+/* Headings */
+h1{font-size:24px;margin:40px 0 14px;color:#1a1a1a;border-bottom:2px solid #c8a84b;padding-bottom:8px}
+h2{font-size:19px;margin:34px 0 12px;color:#2a2a2a;padding-left:12px;border-left:4px solid #c8a84b}
+h3{font-size:16px;margin:26px 0 10px;color:#333;font-weight:700}
+h4{font-size:15px;margin:20px 0 8px;color:#444}
+h5,h6{font-size:14px;margin:16px 0 6px;color:#555}
+p{margin:8px 0}
+
+/* Code */
+code{background:#f0ede6;border:1px solid #d4cfc4;border-radius:3px;padding:1px 5px;font-family:'D2Coding','Consolas','Courier New',monospace;font-size:13px;color:#c0392b}
+.code-block{background:#1a1a1a;border-radius:8px;margin:16px 0;overflow:hidden;border:1px solid #333}
+.code-lang{display:block;background:#262626;color:#888;font-family:monospace;font-size:11px;padding:5px 14px;border-bottom:1px solid #333}
+.code-block pre{padding:16px 18px;overflow-x:auto;margin:0;-webkit-overflow-scrolling:touch}
+.code-block code{background:none;border:none;color:#d4d4d4;font-size:13px;padding:0;line-height:1.6}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:16px 0;border-radius:8px;border:1px solid #ddd8ce}
+table{border-collapse:collapse;width:100%;min-width:400px}
+th{background:#3d3523;color:#f0e8d0;text-align:left;padding:10px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+td{padding:9px 14px;font-size:13px;border-bottom:1px solid #ede8e0;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#faf8f5}
+tr:hover td{background:#f5f0e8}
+
+/* Lists */
+.lst{padding-left:20px;margin:8px 0}
+.lst li{margin:4px 0;line-height:1.7}
+ul.lst{list-style:none;padding-left:0}
+ul.lst>li{padding-left:18px;position:relative}
+ul.lst>li::before{content:'▸';color:#c8a84b;position:absolute;left:0;font-size:12px;top:2px}
+ul.lst li.cb{padding-left:0}
+ul.lst li.cb::before{content:none}
+ol.lst{padding-left:22px}
+
+/* Checkboxes */
+.cb{list-style:none}
+.ci{font-size:15px;margin-right:6px}
+.cb.done{color:#276d30}
+.cb.done .ci{color:#276d30}
+.cb:not(.done) .ci{color:#999}
+
+/* Blockquote */
+blockquote{border-left:4px solid #c8a84b;background:#faf8f2;padding:12px 18px;margin:16px 0;font-size:14px;color:#555;border-radius:0 6px 6px 0;line-height:1.7}
+
+/* HR */
+hr{border:none;border-top:1px solid #ddd;margin:32px 0}
+
+strong{font-weight:700}
+em{font-style:italic}
+
+@media(max-width:768px){.sidebar{display:none}.main{margin-left:0}.content,.ph{padding:24px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-title">🏪 나눔터<br>개발 문서</div>
+    <nav>
+      <div class="sb-sub">문서 목록</div>
+      <a href="index.html">🏠 홈 (인덱스)</a>
+<a href="기능명세서_수정본.html">📋 기능명세서</a>
+<a href="ERD_수정본.html">🗄️ ERD 설계서</a>
+<a href="DDD_설계.html" class="active">🏗️ DDD 설계서</a>
+<a href="백엔드_아키텍처.html">⚙️ 백엔드 아키텍처</a>
+<a href="구현_체크리스트.html">✅ 구현 체크리스트</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <div class="ph">
+      <h1>DDD 설계서</h1>
+      <div class="psub">나눔·경매 기반 중고거래 플랫폼 — 설계 문서</div>
+    </div>
+    <div class="content">
+<h1 id="ddd-설계서-나눔-경매-기반-중고거래-플랫폼">DDD 설계서 — 나눔·경매 기반 중고거래 플랫폼</h1>
+<blockquote>본 문서는 <code>기능명세서_수정본.md</code>(F01~F121, R01~R32) 와 <code>ERD_수정본.md</code>(18개 테이블) 를 기반으로<br>
+이 프로젝트의 도메인 주도 설계(DDD) 적용 방침을 정의한다.<br>
+구현 시 <code>백엔드_아키텍처.md</code> 와 함께 읽으며, 두 문서가 충돌하면 <strong>본 문서의 도메인 모델 정의가 우선</strong>한다.</blockquote>
+<hr>
+<h2 id="1-적용-범위와-원칙">1. 적용 범위와 원칙</h2>
+<p>이 프로젝트는 DDD를 <strong>선택적으로</strong> 적용한다. 모든 패턴을 전면 도입하지 않는다.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>구분</th><th>적용 여부</th><th>내용</th></tr></thead>
+<tbody><tr><td>전략적 DDD</td><td><strong>전 도메인 적용</strong></td><td>서브도메인 분류, 바운디드 컨텍스트, 컨텍스트 맵, 유비쿼터스 언어</td></tr>
+<tr><td>전술적 DDD</td><td><strong>핵심 4개 컨텍스트만</strong></td><td>애그리거트·엔티티·값 객체·도메인 이벤트·리포지토리 — 경매/나눔/거래/결제</td></tr>
+<tr><td>풀 DDD</td><td><strong>도입하지 않음</strong></td><td>헥사고날(포트&amp;어댑터) 아키텍처, 안티커럽션 레이어(ACL) 전용 클래스</td></tr>
+</tbody></table></div>
+<p><strong>왜 선택적인가</strong></p>
+<ul class="lst">
+<li>MyBatis는 JPA와 달리 영속성 생명주기를 관리하지 않는다. 모든 도메인을 리치 모델로 만들면 리포지토리 매핑 보일러플레이트만 폭증한다.</li>
+<li>단순 CRUD 도메인(회원/공지/신고 등)에 애그리거트를 강제하면 비용만 늘고 얻는 게 없다.</li>
+<li><strong>복잡도가 가치 있는 곳에만 투자한다</strong>: 동시성·상태 전이·불변식이 몰린 경매/나눔/거래/결제.</li>
+</ul>
+<p><strong>핵심 원칙</strong></p>
+<ol class="lst">
+<li>비즈니스 규칙(R01~R32)은 가능한 한 <strong>도메인 객체 안</strong>에서 강제한다. (핵심 도메인 한정)</li>
+<li>한 트랜잭션은 한 애그리거트만 수정한다. (예외는 §9에 명시)</li>
+<li>컨텍스트 간 통신은 직접 DB 접근이 아니라 <strong>서비스 호출(동기)</strong> 또는 <strong>도메인 이벤트(비동기)</strong> 로 한다.</li>
+<li>단순 도메인은 기존 계층형 구조를 그대로 유지한다. 일관성보다 비용 절감을 택한다.</li>
+</ol>
+<hr>
+<h2 id="2-서브도메인-분류">2. 서브도메인 분류</h2>
+<p>서브도메인을 핵심/지원/일반으로 나눈다. 이 분류가 전술적 DDD 적용 대상을 결정한다.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>서브도메인</th><th>분류</th><th>이유</th><th>전술적 DDD</th></tr></thead>
+<tbody><tr><td>경매</td><td><strong>Core</strong></td><td>입찰 동시성·즉시구매·마감 — 서비스의 경쟁력이자 가장 복잡</td><td>✅</td></tr>
+<tr><td>나눔</td><td><strong>Core</strong></td><td>신청자 선택의 원자적 일괄 전이</td><td>✅</td></tr>
+<tr><td>거래</td><td><strong>Core</strong></td><td>나눔·경매·결제를 잇는 상태 머신의 중심</td><td>✅</td></tr>
+<tr><td>결제</td><td><strong>Core</strong></td><td>금전 사고 직결. row 재사용·재시도 규칙</td><td>✅</td></tr>
+<tr><td>카탈로그(게시글)</td><td>Supporting</td><td>핵심 흐름을 받쳐주지만 대부분 CRUD</td><td>❌</td></tr>
+<tr><td>채팅</td><td>Supporting</td><td>거래 협의 채널. 실시간성은 인프라 문제에 가까움</td><td>❌</td></tr>
+<tr><td>평판(온도/감사)</td><td>Supporting</td><td>거래 완료의 부수 효과</td><td>❌</td></tr>
+<tr><td>알림</td><td>Supporting</td><td>순수 다운스트림. 이벤트만 받아 적재</td><td>❌</td></tr>
+<tr><td>회원/인증</td><td>Generic</td><td>어느 서비스에나 있는 일반 기능</td><td>❌</td></tr>
+<tr><td>운영(신고/공지/관리자)</td><td>Generic</td><td>백오피스. 도메인 고유성 낮음</td><td>❌</td></tr>
+</tbody></table></div>
+<blockquote><strong>전술적 DDD 대상 = Core 4개 컨텍스트</strong>(경매·나눔·거래·결제). 나머지는 §10의 계층형 방침을 따른다.</blockquote>
+<hr>
+<h2 id="3-바운디드-컨텍스트">3. 바운디드 컨텍스트</h2>
+<p>총 10개. 각 컨텍스트는 하나의 모델·하나의 언어를 가지며, 패키지 경계와 1:1로 대응한다.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>#</th><th>컨텍스트</th><th>패키지</th><th>책임</th><th>소유 테이블</th><th>전술 DDD</th></tr></thead>
+<tbody><tr><td>1</td><td>회원 (Membership)</td><td><code>member</code> + <code>auth</code></td><td>가입·로그인·토큰·회원 상태/권한·온도 보유</td><td><code>member</code></td><td>❌</td></tr>
+<tr><td>2</td><td>카탈로그 (Catalog)</td><td><code>post</code></td><td>게시글·이미지·찜. 거래방식(나눔/경매) 선택</td><td><code>post</code>, <code>post_image</code>, <code>post_favorite</code></td><td>❌</td></tr>
+<tr><td>3</td><td>나눔 (Donation)</td><td><code>donation</code></td><td>나눔 신청·대기열·신청자 선택</td><td><code>donation_candidate</code></td><td>✅</td></tr>
+<tr><td>4</td><td>경매 (Auction)</td><td><code>auction</code></td><td>입찰·즉시구매·마감·낙찰/유찰</td><td><code>auction</code>, <code>bid</code></td><td>✅</td></tr>
+<tr><td>5</td><td>거래 (Trade)</td><td><code>trade</code></td><td>거래 상태 머신·결제 요청·완료·취소</td><td><code>trade</code></td><td>✅</td></tr>
+<tr><td>6</td><td>결제 (Payment)</td><td><code>payment</code></td><td>PG 연동·결제 승인/실패/재시도</td><td><code>payment</code></td><td>✅</td></tr>
+<tr><td>7</td><td>채팅 (Chat)</td><td><code>chat</code></td><td>채팅방·메시지·읽음·실시간(WebSocket)</td><td><code>chat_room</code>, <code>chat_room_read</code>, <code>message</code></td><td>❌</td></tr>
+<tr><td>8</td><td>평판 (Reputation)</td><td><code>temperature</code></td><td>온도 이력·감사 메시지</td><td><code>temperature_history</code>, <code>thanks_message</code></td><td>❌</td></tr>
+<tr><td>9</td><td>알림 (Notification)</td><td><code>notification</code></td><td>이벤트 수신·알림 적재·푸시</td><td><code>notification</code></td><td>❌</td></tr>
+<tr><td>10</td><td>운영 (Operations)</td><td><code>report</code> + <code>notice</code> + <code>admin</code></td><td>신고·공지·관리자 백오피스</td><td><code>report</code>, <code>notice</code></td><td>❌</td></tr>
+</tbody></table></div>
+<p><strong>경계에 대한 메모</strong></p>
+<ul class="lst">
+<li><code>auth</code> 는 별도 컨텍스트가 아니라 회원 컨텍스트 위의 응용 계층이다. <code>member</code> 테이블을 공유한다.</li>
+<li>나눔·경매는 "거래 개시 방식"이 다를 뿐 둘 다 거래로 수렴하지만, <strong>유비쿼터스 언어가 완전히 다르므로</strong>(신청/대기열 vs 입찰/낙찰) 별도 컨텍스트로 둔다.</li>
+<li>운영 컨텍스트의 <code>admin</code> 은 자체 애그리거트가 없다. 다른 컨텍스트의 서비스를 호출해 조회·조치하는 백오피스 도구다.</li>
+</ul>
+<hr>
+<h2 id="4-컨텍스트-맵">4. 컨텍스트 맵</h2>
+<h3 id="4-1-관계-다이어그램">4.1 관계 다이어그램</h3>
+<div class="code-block"><pre><code>                          ┌──────────────────────┐
+                          │   회원 (Generic)      │  Open Host Service
+                          │   memberId 발급/검증  │  — 모든 컨텍스트의 상류
+                          └───────────┬──────────┘
+                                      │ (전 컨텍스트가 Conformist: memberId를 그대로 수용)
+                                      ▼
+                          ┌──────────────────────┐
+                          │  카탈로그 (Supporting)│  post 등록 시 거래방식 결정
+                          └───────┬──────────────┘
+                          post 참조│
+                       ┌──────────┴──────────┐
+                       ▼                     ▼
+              ┌─────────────────┐   ┌─────────────────┐
+              │  나눔 (Core)     │   │  경매 (Core)     │
+              │  신청자 선택      │   │  낙찰/즉시구매    │
+              └────────┬────────┘   └────────┬────────┘
+                       │  Customer-Supplier   │   거래 개시 → Trade 생성
+                       └──────────┬───────────┘
+                                  ▼
+                       ┌────────────────────┐
+                       │   거래 (Core)        │  상태 머신의 중심
+                       └──┬──────┬──────┬────┘
+              결제 정산 지시 │      │채팅방 │거래 완료
+                          ▼      ▼생성   ▼
+              ┌────────────┐ ┌───────┐ ┌────────────┐
+              │ 결제 (Core) │ │채팅    │ │평판         │
+              └─────┬──────┘ │(Supp.)│ │(Supporting) │
+                    │        └───────┘ └────────────┘
+        거래 완료 시 │ 결제 정산 + 거래/카탈로그/경매 반영 (§9 의도적 예외)
+                    └───────────────────────────────▶
+
+   ── 모든 Core·Supporting 컨텍스트 ──[도메인 이벤트]──▶ 알림 (순수 다운스트림)</code></pre></div>
+<h3 id="4-2-관계-패턴">4.2 관계 패턴</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>상류(Upstream)</th><th>하류(Downstream)</th><th>패턴</th><th>설명</th></tr></thead>
+<tbody><tr><td>회원</td><td>전 컨텍스트</td><td>Open Host Service / Conformist</td><td>모두 <code>memberId</code> 를 그대로 수용. 변환 없음</td></tr>
+<tr><td>카탈로그</td><td>나눔, 경매</td><td>Customer-Supplier</td><td>게시글 등록 시 거래방식에 따라 나눔/경매 생성</td></tr>
+<tr><td>나눔</td><td>거래</td><td>Customer-Supplier</td><td>신청자 선택 → 거래 컨텍스트에 Trade 생성 요청</td></tr>
+<tr><td>경매</td><td>결제</td><td>Customer-Supplier</td><td>입찰·즉시구매 시 입찰가 결제(에스크로 보관) 생성, 상위 입찰 시 환불</td></tr>
+<tr><td>경매</td><td>거래</td><td>Customer-Supplier</td><td>낙찰/즉시구매 → Trade 생성 요청</td></tr>
+<tr><td>거래</td><td>결제, 카탈로그, 경매, 채팅, 평판</td><td>Customer-Supplier</td><td>거래 완료 시 결제 정산·게시글/경매 완료·온도를 일괄 반영 (§9)</td></tr>
+<tr><td>전 컨텍스트</td><td>알림</td><td>Published Language</td><td>도메인 이벤트가 곧 발행 언어. 알림은 이벤트만 구독</td></tr>
+</tbody></table></div>
+<h3 id="4-3-컨텍스트-간-통신-메커니즘">4.3 컨텍스트 간 통신 메커니즘</h3>
+<p>두 가지만 쓴다. 직접 다른 컨텍스트의 Mapper/테이블에 접근하는 것은 <strong>금지</strong>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>메커니즘</th><th>수단</th><th>언제 쓰는가</th></tr></thead>
+<tbody><tr><td><strong>동기 — 서비스 호출</strong></td><td>상류 컨텍스트의 애플리케이션 서비스 인터페이스 호출</td><td>같은 비즈니스 트랜잭션에서 <strong>즉시 일관성</strong>이 필요할 때. 예: 신청자 선택 시 Trade 생성, 결제 성공 시 Trade/Post/Auction 갱신</td></tr>
+<tr><td><strong>비동기 — 도메인 이벤트</strong></td><td>Spring <code>ApplicationEventPublisher</code> + <code>@TransactionalEventListener(AFTER_COMMIT)</code></td><td><strong>결과적 일관성</strong>으로 충분한 부가 효과. 예: 알림 발송, WebSocket 푸시, 채팅 시스템 메시지 브로드캐스트</td></tr>
+</tbody></table></div>
+<p><strong>판단 기준</strong>: "이 후속 작업이 실패하면 거래가 잘못된 것인가?" → 그렇다면 동기(같은 트랜잭션). 아니라면 이벤트.</p>
+<ul class="lst">
+<li>결제 성공인데 Trade가 COMPLETED 안 됨 → 금전 사고. → <strong>동기</strong>.</li>
+<li>결제 성공인데 알림이 안 감 → 불편할 뿐. → <strong>이벤트</strong>.</li>
+</ul>
+<hr>
+<h2 id="5-유비쿼터스-언어-용어집">5. 유비쿼터스 언어 용어집</h2>
+<p>코드·문서·대화·DB에서 <strong>같은 개념은 같은 단어</strong>로 부른다. 아래 표가 표준이다.</p>
+<h3 id="5-1-공통-용어">5.1 공통 용어</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>한국어</th><th>코드/DB 용어</th><th>정의</th></tr></thead>
+<tbody><tr><td>게시글</td><td><code>post</code></td><td>나눔 또는 경매로 등록된 물품 글</td></tr>
+<tr><td>거래방식</td><td><code>tradeType</code> (<code>DONATION</code>/<code>AUCTION</code>)</td><td>게시글이 나눔인지 경매인지</td></tr>
+<tr><td>나눔</td><td><code>DONATION</code></td><td>무상 양도. 결제 없음</td></tr>
+<tr><td>경매</td><td><code>AUCTION</code></td><td>유상 거래. 입찰/즉시구매 후 결제</td></tr>
+<tr><td>거래</td><td><code>trade</code></td><td>상대가 확정된 이후의 거래 1건. 나눔·경매 공통</td></tr>
+<tr><td>거래 개시</td><td>—</td><td>신청자 선택·낙찰·즉시구매로 Trade가 생성되는 사건</td></tr>
+<tr><td>온도</td><td><code>temperature</code></td><td>매너 평판 점수. 기본 36.5, 거래 완료 시 증가</td></tr>
+<tr><td>감사 메시지</td><td><code>thanksMessage</code></td><td>거래 완료 후 상대에게 1회 작성하는 메시지</td></tr>
+</tbody></table></div>
+<h3 id="5-2-나눔-컨텍스트">5.2 나눔 컨텍스트</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>한국어</th><th>코드 용어</th><th>정의</th></tr></thead>
+<tbody><tr><td>나눔자</td><td>provider (거래) / seller (채팅)</td><td>나눔글 작성자. 물품을 주는 사람</td></tr>
+<tr><td>신청</td><td><code>apply</code></td><td>나눔글에 받고 싶다고 의사 표시</td></tr>
+<tr><td>신청자 / 후보</td><td><code>DonationCandidate</code></td><td>신청한 사람. 대기열의 한 항목</td></tr>
+<tr><td>대기열</td><td>WAITING 후보 목록</td><td>신청 순서대로 정렬된 후보들</td></tr>
+<tr><td>신청자 선택</td><td><code>select</code></td><td>나눔자가 후보 1명을 SELECTED로 확정</td></tr>
+</tbody></table></div>
+<h3 id="5-3-경매-컨텍스트">5.3 경매 컨텍스트</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>한국어</th><th>코드 용어</th><th>정의</th></tr></thead>
+<tbody><tr><td>판매자</td><td>seller / provider</td><td>경매글 작성자</td></tr>
+<tr><td>입찰</td><td><code>Bid</code> / <code>placeBid</code></td><td>구매 의사 + 금액 제시</td></tr>
+<tr><td>현재가</td><td><code>currentPrice</code></td><td>최고 WINNING 입찰가. 입찰 없으면 시작가</td></tr>
+<tr><td>즉시구매</td><td><code>buyNow</code></td><td>즉시구매가로 경매를 즉시 종료하고 구매 확정</td></tr>
+<tr><td>낙찰</td><td><code>WON</code></td><td>마감 시 최고 입찰자가 구매자로 확정됨</td></tr>
+<tr><td>유찰</td><td><code>FAILED</code></td><td>입찰자 없이 마감됨</td></tr>
+<tr><td>마감</td><td><code>close</code></td><td>마감 시간 도달. 스케줄러가 낙찰/유찰 처리</td></tr>
+</tbody></table></div>
+<h3 id="5-4-거래-결제-컨텍스트">5.4 거래·결제 컨텍스트</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>한국어</th><th>코드 용어</th><th>정의</th></tr></thead>
+<tbody><tr><td>제공자</td><td><code>providerId</code></td><td>물품을 주는 사람(나눔자/판매자)</td></tr>
+<tr><td>수령자</td><td><code>receiverId</code></td><td>물품을 받는 사람(선택된 신청자/구매자)</td></tr>
+<tr><td>결제</td><td><code>Payment</code></td><td><strong>입찰 1건</strong>에 대한 입찰가 결제. 입찰 단위로 생성된다</td></tr>
+<tr><td>에스크로 보관</td><td><code>hold</code> / <code>HELD</code></td><td>입찰 성공 시 입찰가를 플랫폼이 보관하는 상태</td></tr>
+<tr><td>환불</td><td><code>refund</code> / <code>REFUNDED</code></td><td>상위 입찰·거래 취소로 보관금을 입찰자에게 돌려주는 행위</td></tr>
+<tr><td>정산</td><td><code>settle</code> / <code>SETTLED</code></td><td>거래 완료 시 보관금을 판매자에게 지급하는 행위</td></tr>
+<tr><td>구매 확정</td><td><code>completeByBuyer</code></td><td><strong>구매자</strong>가 경매 거래를 완료시켜 정산을 트리거하는 행위</td></tr>
+</tbody></table></div>
+<h3 id="5-5-컨텍스트-경계에서-이름이-바뀌는-용어-함정-">5.5 ⚠️ 컨텍스트 경계에서 이름이 바뀌는 용어 (함정)</h3>
+<p>같은 사람을 가리키지만 컨텍스트마다 다른 이름을 쓴다. 이건 버그가 아니라 <strong>의도된 컨텍스트 번역</strong>이다.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>실제 인물</th><th>거래 컨텍스트</th><th>채팅 컨텍스트</th><th>비고</th></tr></thead>
+<tbody><tr><td>물품을 주는 사람</td><td><code>providerId</code></td><td><code>sellerId</code></td><td>나눔도 <code>sellerId</code> 로 매핑 (돈을 받지 않아도)</td></tr>
+<tr><td>물품을 받는 사람</td><td><code>receiverId</code></td><td><code>buyerId</code></td><td>나눔의 선택된 신청자도 <code>buyerId</code></td></tr>
+</tbody></table></div>
+<blockquote><code>trade.provider_id → chat_room.seller_id</code>, <code>trade.receiver_id → chat_room.buyer_id</code> 로 매핑한다.<br>
+채팅방 생성 시 이 변환을 명시적으로 수행한다.</blockquote>
+<hr>
+<h2 id="6-전술적-패턴-적용-원칙-핵심-4개-컨텍스트-한정-">6. 전술적 패턴 적용 원칙 (핵심 4개 컨텍스트 한정)</h2>
+<h3 id="6-1-빌딩-블록-정의">6.1 빌딩 블록 정의</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>블록</th><th>정의</th><th>이 프로젝트의 예</th></tr></thead>
+<tbody><tr><td>애그리거트</td><td>일관성 경계를 공유하는 객체 묶음. 트랜잭션·동시성의 단위</td><td>경매(Auction+Bid), 나눔(DonationBoard+Candidate)</td></tr>
+<tr><td>애그리거트 루트</td><td>애그리거트의 유일한 진입점. 외부는 루트만 참조</td><td><code>Auction</code>, <code>DonationBoard</code>, <code>Trade</code>, <code>Payment</code></td></tr>
+<tr><td>엔티티</td><td>식별자를 가지며 애그리거트 안에 속한 객체</td><td><code>Bid</code>, <code>DonationCandidate</code></td></tr>
+<tr><td>값 객체(VO)</td><td>식별자 없이 값으로 동등성을 따지는 불변 객체</td><td><code>Money</code>, <code>AuctionPeriod</code>, <code>Cancellation</code></td></tr>
+<tr><td>도메인 이벤트</td><td>"무언가 일어났다"는 과거 사실</td><td><code>BidPlaced</code>, <code>PaymentCompleted</code></td></tr>
+<tr><td>리포지토리</td><td>애그리거트 단위 영속화 추상화</td><td><code>AuctionRepository</code></td></tr>
+</tbody></table></div>
+<h3 id="6-2-애그리거트-규칙">6.2 애그리거트 규칙</h3>
+<ol class="lst">
+<li><strong>외부는 루트를 통해서만</strong> 애그리거트를 조작한다. 내부 엔티티(<code>Bid</code> 등)를 직접 변경 금지.</li>
+<li>다른 애그리거트는 <strong>ID로만 참조</strong>한다. 객체 참조 금지. (예: <code>Trade</code> 는 <code>Auction</code> 객체가 아니라 <code>auctionId</code> 만 보유)</li>
+<li>한 트랜잭션은 한 애그리거트만 수정한다. (예외 §9)</li>
+<li>불변식은 루트의 메서드 안에서 강제한다. 상태를 외부에서 set 하는 것 금지.</li>
+<li>애그리거트가 단독으로 알 수 없는 사실(예: 게시글 주인)은 <strong>애플리케이션 서비스가 인자로 주입</strong>한다. 규칙 자체는 여전히 도메인 메서드가 검증한다.</li>
+</ol>
+<h3 id="6-3-값-객체-규칙">6.3 값 객체 규칙</h3>
+<ul class="lst">
+<li>불변(immutable). 생성자에서 유효성을 검증해 <strong>항상 유효한 상태</strong>만 존재하게 한다.</li>
+<li><code>Money</code>: 원 단위 정수(<code>long</code>). 음수 불가. <code>plus</code>, <code>isGreaterThan</code>, <code>differenceFrom</code> 등 연산 메서드 보유.</li>
+</ul>
+<h3 id="6-4-리포지토리-규칙-mybatis와의-화해">6.4 리포지토리 규칙 — MyBatis와의 화해</h3>
+<p>전술적 DDD의 가장 큰 마찰점. 아래 규칙으로 MyBatis를 DDD 뒤에 숨긴다.</p>
+<ol class="lst">
+<li><strong>리포지토리 인터페이스는 <code>domain/</code> 에</strong> 둔다. 도메인은 영속성 기술(MyBatis)을 모른다.</li>
+<li><strong>리포지토리 구현체와 MyBatis Mapper는 <code>infrastructure/</code> 에</strong> 둔다. Mapper는 리포지토리 뒤에 숨는 구현 디테일이다.</li>
+<li><strong>핵심 도메인의 애플리케이션 서비스는 Mapper를 직접 호출하지 않는다.</strong> 오직 리포지토리만 쓴다.</li>
+<li>리포지토리는 <strong>애그리거트 루트 단위로만</strong> 입출력한다: <code>findByIdForUpdate(id) → 루트</code>, <code>save(루트)</code>.</li>
+<li><strong>부분 영속화 허용</strong>: 애그리거트가 큰 컬렉션(경매의 입찰 N건)을 가질 때, 전체를 메모리에 올리지 않고 변경분만 SQL로 반영해도 된다. 단 진입점은 항상 루트다.</li>
+<ul class="lst">
+<li>불변식은 컬렉션 전체를 들고 있어야 지켜지는 게 아니라, <strong>루트의 연산이 항상 불변식을 유지하도록 작성</strong>되고 <code>SELECT ... FOR UPDATE</code> 가 직렬성을 보장함으로써 지켜진다.</li>
+</ul>
+<li>동시성 락(<code>FOR UPDATE</code>)은 <code>Repository.findByIdForUpdate</code> 가 책임지며 Mapper XML에 명시한다.</li>
+</ol>
+<h3 id="6-5-shared-kernel-money-">6.5 Shared Kernel — <code>Money</code></h3>
+<p><code>Money</code> 값 객체는 경매·거래·결제 세 컨텍스트가 공유한다. 이는 의도된 <strong>공유 커널(Shared Kernel)</strong> 이다.</p>
+<ul class="lst">
+<li>위치: <code>global/common/Money.java</code> (의존성 없는 순수 VO이므로 global 배치 허용)</li>
+<li>규칙: Shared Kernel은 함부로 바꾸지 않는다. 변경 시 공유하는 세 컨텍스트 모두를 검토한다.</li>
+</ul>
+<h3 id="6-6-서비스-3종-구분">6.6 서비스 3종 구분</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>종류</th><th>위치</th><th>역할</th></tr></thead>
+<tbody><tr><td>애플리케이션 서비스</td><td><code>application/</code></td><td>트랜잭션 경계, 리포지토리로 애그리거트 로드, 도메인 메서드 호출, 이벤트 발행, 컨텍스트 간 오케스트레이션. <strong>비즈니스 규칙 없음</strong></td></tr>
+<tr><td>도메인 메서드</td><td>애그리거트 루트 안</td><td>비즈니스 규칙·불변식의 실제 구현</td></tr>
+<tr><td>도메인 서비스</td><td><code>domain/</code> (필요 시)</td><td>어느 한 애그리거트에도 속하지 않는 규칙. <strong>MVP에서는 거의 불필요</strong> — 대부분 오케스트레이션이라 애플리케이션 서비스가 담당</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="7-핵심-애그리거트-설계">7. 핵심 애그리거트 설계</h2>
+<h3 id="7-1-경매-auction-aggregate-">7.1 경매 (Auction Aggregate)</h3>
+<ul class="lst">
+<li><strong>루트</strong>: <code>Auction</code></li>
+<li><strong>내부 엔티티</strong>: <code>Bid</code> (입찰)</li>
+<li><strong>값 객체</strong>: <code>Money</code>(start/current/buyNow price, bidPrice), <code>AuctionPeriod</code>(startAt, endAt)</li>
+<li><strong>외부 참조(ID)</strong>: <code>postId</code>. 판매자 ID는 보유하지 않음 — 메서드 인자로 주입받음.</li>
+</ul>
+<p><strong>불변식</strong></p>
+<ul class="lst">
+<li><code>currentPrice</code> 는 항상 최고 WINNING 입찰가와 같다. (입찰 없으면 <code>startPrice</code>)</li>
+<li>WINNING 상태 <code>Bid</code> 는 동시에 최대 1건.</li>
+<li>신규 입찰가 &gt; <code>currentPrice</code>, 차액 ≥ <code>bidUnit</code>(기본 100), 100원 단위. (R10, R11)</li>
+<li><code>status=OPEN</code> 且 <code>now &lt; endAt</code> 일 때만 입찰·즉시구매 가능. (R13, R18)</li>
+<li><code>winning_bid_id</code> 는 WINNING(진행 중) 또는 WON(마감 후) 입찰을 가리킨다.</li>
+<li>즉시구매·낙찰 확정 시 최종 낙찰 입찰을 제외한 모든 입찰은 LOST. (R19)</li>
+</ul>
+<p><strong>도메인 메서드 (시그니처 예시)</strong></p>
+<div class="code-block"><pre><code>Auction.open(postId, startPrice, buyNowPrice, period)   // 팩토리
+placeBid(bidderId, amount, sellerId)   → BidPlaced, BidOutbid?   // R10~R12
+buyNow(buyerId, sellerId)              → BuyNowConfirmed         // R13, R14, R19
+close()                                → AuctionWon | AuctionFailed  // R15, R16
+markInTrade() / markSold() / cancel()</code></pre></div>
+<ul class="lst">
+<li>판매자 본인 입찰 금지(R12)는 <code>sellerId</code> 인자로 검증. <code>sellerId == bidderId</code> → 거부.</li>
+</ul>
+<p><strong>입찰·결제 연동(에스크로)</strong>: 입찰가 결제(에스크로 보관)는 결제 컨텍스트의 책임이다. <code>AuctionService</code> 가</p>
+<p>① 입찰 규칙 선검증 → ② 결제 컨텍스트로 PG 결제 → ③ 결제 성공 시 <code>Auction.placeBid</code> 로 입찰 확정 + 직전 WINNING 입찰자 결제 환불 순으로 오케스트레이션한다. <code>Auction</code> 애그리거트 자체는 금전을 직접 다루지 않는다. 트랜잭션 경계는 §9.2 예외 3 참조.</p>
+<p><strong>동시성 경계</strong>: 경매 1건. <code>SELECT auction FOR UPDATE</code> 로 입찰·즉시구매·마감을 직렬화.</p>
+<p><strong>MyBatis 영속화 노트</strong>: <code>AuctionRepository.findByIdForUpdate</code> 는 auction row를 FOR UPDATE로 잠그고, 입찰 처리에 필요한 최소 정보(직전 WINNING 입찰)만 함께 로드한다. 전체 입찰 목록은 로드하지 않는다(성능상 의도된 타협). <code>save</code> 는 변경분만 Mapper로 반영(직전 WINNING → OUTBID, 신규 Bid insert, auction 갱신).</p>
+<h3 id="7-2-나눔-donationboard-aggregate-">7.2 나눔 (DonationBoard Aggregate)</h3>
+<ul class="lst">
+<li><strong>루트</strong>: <code>DonationBoard</code> — 한 나눔글의 신청 현황 전체</li>
+<li><strong>내부 엔티티</strong>: <code>DonationCandidate</code> (신청자 후보)</li>
+<li><strong>값 객체</strong>: 없음 (상태는 enum)</li>
+<li><strong>외부 참조(ID)</strong>: <code>postId</code></li>
+</ul>
+<blockquote><code>DonationBoard</code> 는 전용 테이블이 없다. <code>donation_candidate</code> 행들을 <code>post_id</code> 로 묶어 재구성하는 <strong>모델 개념</strong>이다. 모델과 테이블이 1:1일 필요는 없다.</blockquote>
+<p><strong>불변식</strong></p>
+<ul class="lst">
+<li>한 회원은 한 나눔글에 후보 1건만. (R02, <code>uk_donation_candidate</code>)</li>
+<li>SELECTED 후보는 최대 1명. (R05)</li>
+<li>WAITING 후보만 SELECTED로 전이 가능.</li>
+<li>SELECTED 확정 시 나머지 WAITING은 모두 REJECTED. (F29)</li>
+<li>나눔글 작성자는 후보가 될 수 없다. (R03) — <code>ownerId</code> 인자로 검증.</li>
+</ul>
+<p><strong>도메인 메서드</strong></p>
+<div class="code-block"><pre><code>DonationBoard.of(postId, 기존 후보들)        // 재구성 팩토리
+apply(memberId, ownerId)        → CandidateApplied    // R02, R03
+select(candidateId)             → CandidateSelected   // R05, F29
+cancelApplication(memberId)                            // WAITING → CANCELED</code></pre></div>
+<p><strong>동시성 경계</strong>: 나눔글 1건의 후보 명단 전체. 신청자 선택 시 해당 post의 후보들을 <code>FOR UPDATE</code> 로 잠근다. 후보 수가 적으므로(수십 건) 전체 컬렉션을 로드해도 무방하다.</p>
+<h3 id="7-3-거래-trade-aggregate-">7.3 거래 (Trade Aggregate)</h3>
+<ul class="lst">
+<li><strong>루트</strong>: <code>Trade</code> (내부 엔티티 없음)</li>
+<li><strong>값 객체</strong>: <code>Money</code>(finalPrice), <code>TradeParticipants</code>(providerId, receiverId — <code>provider≠receiver</code> 불변식), <code>Cancellation</code>(사유 enum + 상세)</li>
+<li><strong>외부 참조(ID)</strong>: <code>postId</code>, <code>auctionId</code>(경매), <code>donationCandidateId</code>(나눔)</li>
+</ul>
+<p><strong>불변식</strong></p>
+<ul class="lst">
+<li><code>provider ≠ receiver</code>, <code>finalPrice ≥ 0</code>.</li>
+<li><code>DONATION</code> 이면 <code>donationCandidateId</code> 만, <code>AUCTION</code> 이면 <code>auctionId</code> 만 (정확히 하나).</li>
+<li>상태 전이: <code>CREATED→IN_TRADE→COMPLETED</code>, <code>IN_TRADE→CANCELED</code>.</li>
+<li>거래 완료는 경매는 구매자(receiver), 나눔은 나눔자(provider)만 가능. — 호출자 ID를 인자로 검증.</li>
+</ul>
+<p><strong>도메인 메서드</strong></p>
+<div class="code-block"><pre><code>Trade.forDonation(postId, candidateId, provider, receiver)   // 생성 시 IN_TRADE
+Trade.forAuction(postId, auctionId, provider, receiver, finalPrice)
+completeByDonation(callerId)   → TradeCompleted   // 나눔, caller==provider
+completeByBuyer(callerId)      → TradeCompleted   // 경매, caller==receiver (구매자 구매 확정)
+cancel(callerId, cancellation) → TradeCanceled    // caller ∈ {provider,receiver}</code></pre></div>
+<ul class="lst">
+<li>경매 거래 완료(<code>completeByBuyer</code>)는 결제 정산을 유발한다 — <code>TradeService</code> 가 같은 트랜잭션에서 <code>PaymentService.settle()</code> 을 호출한다(§9.2 예외 2).</li>
+</ul>
+<p><strong>동시성 경계</strong>: 거래 1건. 완료/취소 경합 방지를 위해 상태 전이 시 trade row <code>FOR UPDATE</code>.</p>
+<h3 id="7-4-결제-payment-aggregate-">7.4 결제 (Payment Aggregate)</h3>
+<ul class="lst">
+<li><strong>루트</strong>: <code>Payment</code> (내부 엔티티 없음)</li>
+<li><strong>값 객체</strong>: <code>Money</code>(amount), <code>PgTransaction</code>(pgProvider, pgPaymentKey, pgOrderId, pgRefundKey), <code>RefundReason</code></li>
+<li><strong>외부 참조(ID)</strong>: <code>bidId</code>, <code>auctionId</code>, <code>tradeId</code>(낙찰 후 연결), <code>payerId</code>(입찰자), <code>payeeId</code>(판매자)</li>
+</ul>
+<blockquote>결제는 <strong>입찰 1건마다 1건</strong> 생성된다(<code>uk_payment_bid</code>). 거래 단위가 아니라 입찰 단위다.</blockquote>
+<p><strong>불변식</strong></p>
+<ul class="lst">
+<li><code>amount &gt; 0</code>, <code>amount == 입찰가</code>. (R20) — 입찰가를 인자로 검증.</li>
+<li>한 입찰에 Payment는 1건. (<code>uk_payment_bid</code>)</li>
+<li>상태 전이: <code>HELD→REFUNDED</code>, <code>HELD→SETTLED</code>. <code>HELD</code> 가 시작 상태(결제 성공 시점에 생성).</li>
+<li><code>SETTLED</code>·<code>REFUNDED</code> 는 종료 상태. 한 번 도달하면 전이 불가.</li>
+<li>거래당 <code>SETTLED</code> 는 1회. (R26) — 낙찰 입찰의 결제만 정산된다.</li>
+</ul>
+<p><strong>도메인 메서드</strong></p>
+<div class="code-block"><pre><code>Payment.hold(bidId, auctionId, payerId, payeeId, amount, pgTransaction)  // 팩토리, HELD
+linkTrade(tradeId)                          // 낙찰 시 거래 연결
+refund(reason)            → PaymentRefunded  // HELD → REFUNDED (R22, R25)
+settle()                  → PaymentSettled   // HELD → SETTLED  (R24)</code></pre></div>
+<ul class="lst">
+<li><code>hold</code> 는 PG 승인이 성공한 뒤에만 호출된다. 승인 실패 시 Payment 인스턴스 자체가 만들어지지 않는다.</li>
+<li><code>refund</code> 사유: 상위 입찰(<code>OUTBID</code>), 거래 취소(<code>TRADE_CANCELED</code>), 입찰 무효(<code>BID_REJECTED</code>).</li>
+</ul>
+<p><strong>동시성 경계</strong>: 결제 1건. 환불·정산 경합 방지를 위해 <code>findByBidIdForUpdate</code> 로 직렬화.</p>
+<hr>
+<h2 id="8-도메인-이벤트-카탈로그">8. 도메인 이벤트 카탈로그</h2>
+<p>도메인 이벤트는 <strong>결과적 일관성으로 충분한 부가 효과</strong>에만 쓴다. 핸들러는 <code>@TransactionalEventListener(AFTER_COMMIT)</code>.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>이벤트</th><th>발행 컨텍스트</th><th>발생 시점</th><th>AFTER_COMMIT 후속 처리</th></tr></thead>
+<tbody><tr><td><code>CandidateApplied</code></td><td>나눔</td><td>나눔 신청</td><td>(없음)</td></tr>
+<tr><td><code>CandidateSelected</code></td><td>나눔</td><td>신청자 선택</td><td>알림 <code>DONATION_SELECTED</code>, 채팅 시스템 메시지</td></tr>
+<tr><td><code>BidPlaced</code></td><td>경매</td><td>입찰 성공(결제 보관 포함)</td><td>WebSocket <code>/topic/auction/{id}</code> 현재가 브로드캐스트</td></tr>
+<tr><td><code>BidOutbid</code></td><td>경매</td><td>기존 최고가가 밀림</td><td>알림 <code>BID_OUTBID</code>, 직전 입찰자 결제 환불</td></tr>
+<tr><td><code>BuyNowConfirmed</code></td><td>경매</td><td>즉시구매 확정</td><td>알림 <code>BUY_NOW_CONFIRMED</code>, WebSocket 종료 알림</td></tr>
+<tr><td><code>AuctionWon</code></td><td>경매</td><td>마감 시 낙찰 확정</td><td>알림 <code>AUCTION_WON</code></td></tr>
+<tr><td><code>AuctionFailed</code></td><td>경매</td><td>마감 시 유찰</td><td>(선택) 판매자 알림</td></tr>
+<tr><td><code>TradeCompleted</code></td><td>거래</td><td>거래 완료</td><td>알림 <code>PAYMENT_COMPLETED</code>(구매자), 채팅방 COMPLETED + 시스템 메시지</td></tr>
+<tr><td><code>TradeCanceled</code></td><td>거래</td><td>거래 취소</td><td>알림 <code>TRADE_CANCELED</code>, 채팅방 CANCELED + 시스템 메시지</td></tr>
+<tr><td><code>PaymentRefunded</code></td><td>결제</td><td>입찰금 환불(상위 입찰/거래 취소)</td><td>(선택) 입찰자 알림 — <code>BidOutbid</code> 알림과 겹치면 생략</td></tr>
+<tr><td><code>PaymentSettled</code></td><td>결제</td><td>거래 완료로 판매자 정산</td><td>알림 <code>SETTLEMENT_COMPLETED</code>(판매자), 채팅 시스템 메시지</td></tr>
+</tbody></table></div>
+<p><strong>발행 규약</strong></p>
+<ul class="lst">
+<li>애그리거트 루트의 메서드는 발생 사실을 <code>registerEvent(...)</code> 로 자신에게 기록한다.</li>
+<li>애플리케이션 서비스가 <code>save()</code> 후 루트에 모인 이벤트를 꺼내 <code>ApplicationEventPublisher</code> 로 발행한다.</li>
+<li>이벤트 이름은 <strong>과거형</strong>(<code>BidPlaced</code>, <code>PlaceBid</code> 아님).</li>
+</ul>
+<hr>
+<h2 id="9-트랜잭션-경계와-일관성-정책">9. 트랜잭션 경계와 일관성 정책</h2>
+<h3 id="9-1-원칙">9.1 원칙</h3>
+<p><strong>한 트랜잭션은 한 애그리거트만 수정한다.</strong> 애그리거트 간 일관성은 도메인 이벤트로 결과적 일관성을 달성한다.</p>
+<h3 id="9-2-의도적-예외-단일-트랜잭션-cross-aggregate-처리">9.2 의도적 예외 — 단일 트랜잭션 cross-aggregate 처리</h3>
+<p>아래 3개 흐름은 원칙을 의도적으로 위반한다. <strong>금전·거래 정합성이 결과적 일관성으로는 위험하기 때문</strong>이다.</p>
+<p><strong>예외 1 — 신청자 선택</strong> (<code>DonationService.select</code>)</p>
+<ul class="lst">
+<li>한 트랜잭션 안: <code>DonationBoard</code> 전이 + <code>Trade</code> 생성 + <code>ChatRoom</code> 생성.</li>
+<li>이유: 후보는 SELECTED인데 Trade가 없으면 거래를 진행할 수 없는 깨진 상태가 된다.</li>
+</ul>
+<p><strong>예외 2 — 거래 완료(정산)</strong> (<code>TradeService.complete</code>)</p>
+<ul class="lst">
+<li>한 트랜잭션 안: <code>Trade</code>=COMPLETED + <code>Payment</code>=SETTLED(판매자 정산) + <code>Post</code>=COMPLETED + <code>Auction</code>=SOLD + 온도 이력.</li>
+<li>이유: 거래는 완료됐는데 정산이 누락되거나, 정산은 됐는데 거래/게시글 상태가 어긋나면 곧바로 금전 사고·분쟁이다. (R24)</li>
+<li>판매자 송금 PG 외부 호출 자체의 결과 처리는 트랜잭션과 분리해 재시도로 보강한다.</li>
+</ul>
+<p><strong>예외 3 — 입찰 + 결제</strong> (<code>AuctionService.placeBid</code> / <code>buyNow</code>)</p>
+<ul class="lst">
+<li>한 트랜잭션 안: 신규 <code>Payment</code>=HELD 생성 + <code>Auction.placeBid</code>(신규 WINNING) + 직전 WINNING 입찰 OUTBID 전이.</li>
+<li>이유: 입찰은 성립했는데 결제가 없거나, 결제는 됐는데 입찰이 없으면 곧바로 금전 사고다.</li>
+<li>직전 입찰자에 대한 PG 환불은 외부 호출이므로 같은 트랜잭션에 묶지 않고 AFTER_COMMIT 으로 처리하되, 실패 시 재시도한다.</li>
+</ul>
+<p><strong>트레이드오프 수용</strong>: 위 3개 흐름은 여러 컨텍스트가 한 트랜잭션에 묶인다. 이는 결합도 비용을 알면서도 <strong>정합성을 위해 수용한 결정</strong>이다. 그 외 모든 cross-aggregate 영향(알림·푸시·평판 일부, PG 환불/송금 외부 호출)은 도메인 이벤트 또는 후속 처리로 분리한다.</p>
+<blockquote>구현 시: 이 흐름들의 애플리케이션 서비스는 다른 컨텍스트의 <strong>애플리케이션 서비스를 동기 호출</strong>한다(Mapper 직접 접근 아님). 예: <code>TradeService.complete()</code> → <code>PaymentService.settle()</code> → <code>PostService.markCompleted()</code> → <code>AuctionService.markSold()</code>.</blockquote>
+<h3 id="9-3-동시성-락-요약">9.3 동시성 락 요약</h3>
+<div class="tbl-wrap"><table>
+<thead><tr><th>흐름</th><th>락 대상</th><th>비고</th></tr></thead>
+<tbody><tr><td>입찰 / 즉시구매 / 마감</td><td><code>auction</code> row <code>FOR UPDATE</code></td><td>경매 애그리거트 = 동시성 단위. 입찰 결제(HELD)도 같은 트랜잭션</td></tr>
+<tr><td>신청자 선택</td><td>해당 post의 <code>donation_candidate</code> 후보군 <code>FOR UPDATE</code></td><td>나눔 애그리거트 = 동시성 단위</td></tr>
+<tr><td>환불 / 정산</td><td><code>payment</code> row <code>FOR UPDATE</code></td><td>결제 애그리거트 = 동시성 단위</td></tr>
+<tr><td>거래 완료 / 취소</td><td><code>trade</code> row <code>FOR UPDATE</code></td><td>거래 애그리거트 = 동시성 단위. 완료 시 결제 정산을 함께 처리</td></tr>
+</tbody></table></div>
+<blockquote>애그리거트 경계 = 트랜잭션 경계 = 동시성 경계. 세 가지가 일치한다.</blockquote>
+<hr>
+<h2 id="10-단순-도메인-처리-방침-supporting-generic-">10. 단순 도메인 처리 방침 (Supporting / Generic)</h2>
+<p>핵심 4개 컨텍스트를 제외한 나머지(회원·카탈로그·채팅·평판·알림·운영)는 <strong>기존 계층형 구조를 그대로 유지</strong>한다.</p>
+<ul class="lst">
+<li><code>Controller → Service → Mapper → Domain(POJO)</code> 구조.</li>
+<li>Domain은 POJO + Lombok. 단순 상태 변경 메서드(<code>markCompleted()</code> 등)는 둬도 좋지만 애그리거트·리포지토리 추상화는 강제하지 않는다.</li>
+<li>비즈니스 규칙 검증은 Service에서 한다.</li>
+<li>리포지토리 인터페이스 분리 없이 MyBatis Mapper를 Service가 직접 쓴다.</li>
+</ul>
+<p><strong>이유</strong>: 이들은 불변식이 빈약하고 대부분 CRUD다. 리치 모델로 만들어도 얻는 안전성보다 보일러플레이트 비용이 크다.</p>
+<blockquote>단, 컨텍스트 경계 규칙(§4.3)은 단순 도메인에도 동일 적용된다 — 다른 컨텍스트의 Mapper/테이블 직접 접근 금지.</blockquote>
+<hr>
+<h2 id="11-패키지-구조">11. 패키지 구조</h2>
+<h3 id="11-1-핵심-도메인-경매-나눔-거래-결제-">11.1 핵심 도메인 (경매·나눔·거래·결제)</h3>
+<div class="code-block"><pre><code>auction/
+├── controller/          AuctionController, BidController
+├── application/         AuctionService, AuctionCloseScheduler   ← 애플리케이션 서비스
+├── domain/
+│   ├── Auction.java             애그리거트 루트
+│   ├── Bid.java                 엔티티
+│   ├── AuctionPeriod.java       값 객체
+│   ├── AuctionRepository.java   리포지토리 인터페이스
+│   └── event/                   BidPlaced, BidOutbid, BuyNowConfirmed ...
+├── infrastructure/
+│   ├── AuctionRepositoryImpl.java   리포지토리 구현
+│   ├── AuctionMapper.java           MyBatis 매퍼 인터페이스
+│   └── BidMapper.java
+└── dto/</code></pre></div>
+<blockquote>매퍼 XML은 종전대로 <code>src/main/resources/mapper/</code> 에 둔다.</blockquote>
+<h3 id="11-2-단순-도메인-회원-카탈로그-채팅-평판-알림-운영-">11.2 단순 도메인 (회원·카탈로그·채팅·평판·알림·운영)</h3>
+<div class="code-block"><pre><code>member/
+├── controller/
+├── service/             기존 계층형 서비스
+├── repository/          MemberMapper (MyBatis)
+├── domain/              Member.java (POJO)
+└── dto/</code></pre></div>
+<blockquote>패키지 레이아웃만 봐도 그 도메인이 DDD 방식인지 계층형인지 구분된다.<br>
+<code>application/</code>+<code>infrastructure/</code> 가 있으면 핵심 도메인, <code>service/</code>+<code>repository/</code> 면 단순 도메인.</blockquote>
+<hr>
+<h2 id="12-구현-전-체크리스트">12. 구현 전 체크리스트</h2>
+<p>핵심 도메인 코드를 작성하기 전 자가 점검:</p>
+<div class="code-block"><pre><code>[ ] 1. 비즈니스 규칙(R##)을 애플리케이션 서비스가 아니라 애그리거트 루트 메서드에서 검증하는가?
+[ ] 2. 애그리거트 외부에서 내부 엔티티를 직접 변경하지 않는가? (루트 경유)
+[ ] 3. 다른 애그리거트를 객체가 아닌 ID로 참조하는가?
+[ ] 4. 애플리케이션 서비스가 다른 컨텍스트의 Mapper를 직접 호출하지 않는가? (서비스 호출 또는 이벤트)
+[ ] 5. 리포지토리 인터페이스가 domain/, 구현·Mapper가 infrastructure/ 에 있는가?
+[ ] 6. 한 트랜잭션이 한 애그리거트만 수정하는가? (§9 예외 제외)
+[ ] 7. 도메인 이벤트 이름이 과거형인가?
+[ ] 8. 부가 효과(알림/푸시)가 AFTER_COMMIT 리스너로 분리됐는가?</code></pre></div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

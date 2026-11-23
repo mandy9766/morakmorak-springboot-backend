@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.payment.infrastructure.PaymentQueryMapper">
+
+	<resultMap id="MyPaymentResultMap" type="com.ssafy.nanum.payment.application.dto.MyPaymentResponse">
+		<result property="paymentId" column="payment_id"/>
+		<result property="postId" column="post_id"/>
+		<result property="title" column="title"/>
+		<result property="thumbnailUrl" column="thumbnail_image_url"/>
+		<result property="amount" column="amount"/>
+		<result property="status" column="status"/>
+		<result property="refundReason" column="refund_reason"/>
+		<result property="tradeId" column="trade_id"/>
+		<result property="createdAt" column="created_at"/>
+	</resultMap>
+
+	<sql id="PaymentQueryWhere">
+		<choose>
+			<when test="role == 'PAYEE'">
+				pm.payee_id = #{memberId}
+			</when>
+			<otherwise>
+				pm.payer_id = #{memberId}
+			</otherwise>
+		</choose>
+		<if test="status != null">
+		  AND pm.status = #{status}
+		</if>
+	</sql>
+
+	<select id="listByMember" resultMap="MyPaymentResultMap">
+		SELECT
+			pm.payment_id,
+			p.post_id,
+			p.title,
+			p.thumbnail_image_url,
+			pm.amount,
+			pm.status,
+			pm.refund_reason,
+			pm.trade_id,
+			pm.created_at
+		FROM payment pm
+		JOIN auction a ON a.auction_id = pm.auction_id
+		JOIN post p ON p.post_id = a.post_id
+		WHERE <include refid="PaymentQueryWhere"/>
+		  AND p.status NOT IN ('DELETED', 'HIDDEN')
+		ORDER BY pm.created_at DESC, pm.payment_id DESC
+		LIMIT #{limit}
+		OFFSET #{offset}
+	</select>
+
+	<select id="countByMember" resultType="long">
+		SELECT COUNT(*)
+		FROM payment pm
+		JOIN auction a ON a.auction_id = pm.auction_id
+		JOIN post p ON p.post_id = a.post_id
+		WHERE <include refid="PaymentQueryWhere"/>
+		  AND p.status NOT IN ('DELETED', 'HIDDEN')
+	</select>
+
+</mapper>

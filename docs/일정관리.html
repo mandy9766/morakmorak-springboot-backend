@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나눔터 프로젝트 일정 관리표 (~6/21 완료)</title>
+<style>
+  :root{
+    --ink:#14110d; --muted:#6b6257; --line:#e7e1d6;
+    --canvas:#f3f3f5; --card:#ffffff; --caramel:#b5793a;
+    --tae:#b5793a;        /* 최태선 */
+    --tae-bg:#fbf0e3;
+    --jun:#4a6fa5;        /* 전성환 */
+    --jun-bg:#e9eff7;
+    --both:#2faa66;       /* 공통 */
+    --both-bg:#e8f5ec;
+    --be-bg:#faf6ef; --fe-bg:#f1f4f9;
+    --weekend:#f7f5f1;
+    --todo-bg:#f1eee9; --todo-fg:#8a8276;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--canvas); color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,sans-serif;
+    line-height:1.6; padding:40px 20px;
+  }
+  .wrap{max-width:1180px; margin:0 auto;}
+  header{margin-bottom:28px;}
+  h1{font-size:26px; margin:0 0 6px;}
+  .sub{color:var(--muted); font-size:14px;}
+  .meta{margin-top:10px; font-size:13px; color:var(--muted);}
+  .meta b{color:var(--ink);}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:24px;}
+  h2{font-size:18px; margin:0 0 16px; padding-bottom:10px; border-bottom:2px solid var(--caramel); display:inline-block;}
+
+  /* 요약 stat */
+  .summary{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:24px;}
+  .stat{flex:1; min-width:150px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px;}
+  .stat .num{font-size:30px; font-weight:700;}
+  .stat .lbl{font-size:13px; color:var(--muted); margin-top:2px;}
+  .stat.dday .num{color:#c0392b;}
+  .stat.be .num{color:var(--caramel);}
+  .stat.fe .num{color:var(--jun);}
+
+  /* 간트 */
+  .gantt{width:100%; border-collapse:collapse; font-size:12.5px; table-layout:fixed;}
+  .gantt th,.gantt td{border:1px solid var(--line); padding:6px 4px; text-align:center;}
+  .gantt th.task,.gantt td.task{text-align:left; width:210px; padding-left:10px; font-size:13px;}
+  .gantt th.own,.gantt td.own{width:64px;}
+  .gantt thead th{background:#faf8f4; font-size:11px; color:var(--muted); font-weight:600;}
+  .gantt thead th.we{background:var(--weekend);}
+  .gantt td.we{background:var(--weekend);}
+  .gantt .grp td{background:#f3efe8; font-weight:700; font-size:12px; text-align:left; padding-left:10px; letter-spacing:.02em;}
+  .gantt .grp.fe td{background:#eef2f8;}
+  .bar{display:block; height:16px; border-radius:5px; opacity:.92;}
+  .bar.tae{background:var(--tae);}
+  .bar.jun{background:var(--jun);}
+  .bar.both{background:var(--both);}
+  .bar.milestone{background:#c0392b; border-radius:50%; width:16px; height:16px; margin:0 auto;}
+  .owntag{font-size:11px; font-weight:600; padding:2px 7px; border-radius:20px; white-space:nowrap;}
+  .owntag.tae{background:var(--tae-bg); color:var(--tae);}
+  .owntag.jun{background:var(--jun-bg); color:var(--jun);}
+  .owntag.both{background:var(--both-bg); color:var(--both);}
+
+  /* 단계별 상세 */
+  table.detail{width:100%; border-collapse:collapse; font-size:13.5px;}
+  table.detail th,table.detail td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top;}
+  table.detail th{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; background:#faf8f4;}
+  table.detail td.date{white-space:nowrap; font-weight:600; color:var(--caramel);}
+  table.detail tr:last-child td{border-bottom:none;}
+  table.detail tr.fe td.date{color:var(--jun);}
+  .pill{display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:20px; background:#faf8f4; border:1px solid var(--line); color:var(--muted); margin-right:4px;}
+
+  .legend{display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin-top:14px;}
+  .legend span{display:inline-flex; align-items:center; gap:6px;}
+  .sw{width:14px; height:14px; border-radius:4px; display:inline-block;}
+  .sw.tae{background:var(--tae);} .sw.jun{background:var(--jun);} .sw.both{background:var(--both);}
+  .sw.ms{background:#c0392b; border-radius:50%;}
+
+  .note{font-size:12.5px; color:var(--muted); margin-top:14px; padding:12px 14px; background:#faf8f4; border-radius:8px; border:1px solid var(--line);}
+  .note b{color:var(--ink);}
+  ul.risk{margin:6px 0 0; padding-left:18px; font-size:13px;}
+  ul.risk li{margin-bottom:6px;}
+  footer{text-align:center; color:var(--muted); font-size:12px; margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>나눔터 — 6/21 완주 일정 관리표</h1>
+    <div class="sub">남은 백엔드 9개 스프린트 · 프론트 8개 단계를 마감일까지 배치한 실행 계획</div>
+    <div class="meta">작성일 <b>2026-06-09</b> · 마감 <b>2026-06-21(일)</b> · 인원 <b>2인</b> (최태선 · 전성환) · 출처 <b>docs/진행현황_보고.html</b></div>
+  </header>
+
+  <!-- 요약 -->
+  <div class="summary">
+    <div class="stat dday"><div class="num">D-12</div><div class="lbl">마감까지 (6/9 → 6/21)</div></div>
+    <div class="stat be"><div class="num">9</div><div class="lbl">남은 백엔드 스프린트</div></div>
+    <div class="stat fe"><div class="num">8</div><div class="lbl">남은 프론트 단계</div></div>
+    <div class="stat"><div class="num" style="color:var(--both)">6/21</div><div class="lbl">통합·동시성 테스트 완료 목표</div></div>
+  </div>
+
+  <!-- 간트 -->
+  <div class="card">
+    <h2>전체 타임라인 (간트)</h2>
+    <table class="gantt">
+      <thead>
+        <tr>
+          <th class="task">작업</th>
+          <th class="own">담당</th>
+          <th>9<br>화</th><th>10<br>수</th><th>11<br>목</th><th>12<br>금</th>
+          <th class="we">13<br>토</th><th class="we">14<br>일</th>
+          <th>15<br>월</th><th>16<br>화</th><th>17<br>수</th><th>18<br>목</th><th>19<br>금</th>
+          <th class="we">20<br>토</th><th class="we">21<br>일</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="grp"><td colspan="15">백엔드</td></tr>
+
+        <tr>
+          <td class="task">S5 채팅 / WebSocket</td>
+          <td class="own"><span class="owntag jun">전성환</span></td>
+          <td><span class="bar jun"></span></td><td><span class="bar jun"></span></td><td><span class="bar jun"></span></td>
+          <td></td><td class="we"></td><td class="we"></td>
+          <td></td><td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+        </tr>
+        <tr>
+          <td class="task">S4 경매 / 입찰 / 마감</td>
+          <td class="own"><span class="owntag tae">최태선</span></td>
+          <td><span class="bar tae"></span></td><td><span class="bar tae"></span></td><td><span class="bar tae"></span></td><td><span class="bar tae"></span></td>
+          <td class="we"></td><td class="we"></td>
+          <td></td><td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+        </tr>
+        <tr>
+          <td class="task">S5 거래 (상태 관리)</td>
+          <td class="own"><span class="owntag tae">최태선</span></td>
+          <td></td><td></td><td></td><td><span class="bar tae"></span></td>
+          <td class="we"><span class="bar tae"></span></td><td class="we"><span class="bar tae"></span></td>
+          <td></td><td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+        </tr>
+        <tr>
+          <td class="task">S6 결제 / 에스크로 (인프라)</td>
+          <td class="own"><span class="owntag jun">전성환</span></td>
+          <td></td><td></td><td></td><td><span class="bar jun"></span></td>
+          <td class="we"><span class="bar jun"></span></td><td class="we"><span class="bar jun"></span></td>
+          <td></td><td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+        </tr>
+        <tr>
+          <td class="task">S9 신고 · S10 공지사항</td>
+          <td class="own"><span class="owntag jun">전성환</span></td>
+          <td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+          <td><span class="bar jun"></span></td><td><span class="bar jun"></span></td>
+          <td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+        </tr>
+        <tr>
+          <td class="task">S7 온도 / 감사 메시지</td>
+          <td class="own"><span class="owntag tae">최태선</span></td>
+          <td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+          <td><span class="bar tae"></span></td><td><span class="bar tae"></span></td>
+          <td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+        </tr>
+        <tr>
+          <td class="task">S11 관리자</td>
+          <td class="own"><span class="owntag jun">전성환</span></td>
+          <td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+          <td></td><td></td><td><span class="bar jun"></span></td><td><span class="bar jun"></span></td>
+          <td></td><td class="we"></td><td class="we"></td>
+        </tr>
+        <tr>
+          <td class="task">S8 알림 (이벤트 기반)</td>
+          <td class="own"><span class="owntag jun">전성환</span></td>
+          <td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+          <td></td><td></td><td></td><td></td><td><span class="bar jun"></span></td><td class="we"><span class="bar jun"></span></td><td class="we"></td>
+        </tr>
+
+        <tr class="grp fe"><td colspan="15">프론트엔드</td></tr>
+
+        <tr class="fe">
+          <td class="task">FE-4 경매 (4화면)</td>
+          <td class="own"><span class="owntag tae">최태선</span></td>
+          <td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+          <td><span class="bar tae"></span></td><td><span class="bar tae"></span></td>
+          <td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+        </tr>
+        <tr class="fe">
+          <td class="task">FE-5 거래·채팅 (4화면)</td>
+          <td class="own"><span class="owntag both">분담</span></td>
+          <td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+          <td><span class="bar both"></span></td><td><span class="bar both"></span></td>
+          <td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+        </tr>
+        <tr class="fe">
+          <td class="task">FE-6 결제 (Toss 위젯)</td>
+          <td class="own"><span class="owntag jun">전성환</span></td>
+          <td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+          <td></td><td><span class="bar jun"></span></td>
+          <td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+        </tr>
+        <tr class="fe">
+          <td class="task">FE-8 온도·감사 (3화면)</td>
+          <td class="own"><span class="owntag tae">최태선</span></td>
+          <td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+          <td></td><td></td><td><span class="bar tae"></span></td><td><span class="bar tae"></span></td>
+          <td></td><td class="we"></td><td class="we"></td>
+        </tr>
+        <tr class="fe">
+          <td class="task">FE-9 알림 · FE-7 마이페이지 잔여</td>
+          <td class="own"><span class="owntag tae">최태선</span></td>
+          <td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+          <td></td><td></td><td></td><td></td><td><span class="bar tae"></span></td><td class="we"><span class="bar tae"></span></td><td class="we"></td>
+        </tr>
+        <tr class="fe">
+          <td class="task">FE-10 공지·신고 (3화면)</td>
+          <td class="own"><span class="owntag jun">전성환</span></td>
+          <td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+          <td></td><td></td><td></td><td></td><td><span class="bar jun"></span></td><td class="we"></td><td class="we"></td>
+        </tr>
+        <tr class="fe">
+          <td class="task">FE-11 관리자 (11화면)</td>
+          <td class="own"><span class="owntag jun">전성환</span></td>
+          <td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+          <td></td><td></td><td></td><td></td><td></td><td class="we"><span class="bar jun"></span></td><td class="we"></td>
+        </tr>
+
+        <tr class="grp"><td colspan="15" style="background:#fbe9e7; color:#c0392b;">마일스톤</td></tr>
+        <tr>
+          <td class="task">S12 통합·동시성 테스트 / 배포 준비</td>
+          <td class="own"><span class="owntag both">공통</span></td>
+          <td></td><td></td><td></td><td></td><td class="we"></td><td class="we"></td>
+          <td></td><td></td><td></td><td></td><td></td><td class="we"></td><td class="we"><span class="bar milestone"></span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="legend">
+      <span><i class="sw tae"></i> 최태선</span>
+      <span><i class="sw jun"></i> 전성환</span>
+      <span><i class="sw both"></i> 공통/분담</span>
+      <span><i class="sw ms"></i> 마일스톤(완료)</span>
+      <span style="color:var(--muted)">회색 컬럼 = 주말</span>
+    </div>
+  </div>
+
+  <!-- 주차별 상세 -->
+  <div class="card">
+    <h2>주차별 상세 계획</h2>
+
+    <table class="detail">
+      <thead>
+        <tr><th>기간</th><th>구분</th><th>작업 / 핵심 산출물</th><th>담당</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="date">6/9–6/11<br>화–목</td>
+          <td><span class="pill">BE</span></td>
+          <td><b>채팅 인프라 + 경매 도메인 착수</b><br>
+              · S5: 채팅방·STOMP/SockJS, 시스템 메시지(sender_id NULL + SYSTEM)<br>
+              · S4: Auction 애그리거트, 입찰 검증순서(R20·R22), SELECT … FOR UPDATE</td>
+          <td><span class="owntag jun">전성환(S5 채팅)</span> <span class="owntag tae">최태선(S4)</span></td>
+        </tr>
+        <tr>
+          <td class="date">6/12–6/14<br>금–일</td>
+          <td><span class="pill">BE</span></td>
+          <td><b>경매 마감 스케줄러 + 거래 · 결제 인프라</b><br>
+              · S4: 마감 스케줄러(@Scheduled 1분, auction별 별도 트랜잭션·ShedLock)<br>
+              · S5: 거래 상태 전이(CREATED→IN_TRADE→COMPLETED), 구매확정 시 정산 연동<br>
+              · S6: PgClient 추상화, 결제 HELD/REFUNDED/SETTLED, uk_payment_bid</td>
+          <td><span class="owntag tae">최태선(경매·거래)</span> <span class="owntag jun">전성환(결제)</span></td>
+        </tr>
+        <tr class="fe">
+          <td class="date">6/15–6/16<br>월–화</td>
+          <td><span class="pill">FE</span></td>
+          <td><b>핵심 거래 플로우 화면 일괄</b><br>
+              · FE-4 경매 4화면, FE-5 거래·채팅 4화면, FE-6 결제(Toss 위젯) 1화면<br>
+              · auth 응답 구조 {accessToken, refreshToken, user} 정합 유지</td>
+          <td><span class="owntag tae">최태선(경매·거래)</span> <span class="owntag jun">전성환(채팅·결제)</span></td>
+        </tr>
+        <tr>
+          <td class="date">6/15–6/16<br>월–화</td>
+          <td><span class="pill">BE</span></td>
+          <td><b>신고 · 공지사항</b><br>· S9 신고(target CHECK 1개만 non-null) · S10 공지사항</td>
+          <td><span class="owntag jun">전성환</span></td>
+        </tr>
+        <tr>
+          <td class="date">6/17–6/18<br>수–목</td>
+          <td><span class="pill">BE</span></td>
+          <td><b>부가 도메인 + 관리자</b><br>
+              · S7: 온도 이력·감사 메시지(나눔 완료 선반영분 정식화)<br>
+              · S11: 대시보드, 회원/게시글/신고 관리, @PreAuthorize("hasRole('ADMIN')")</td>
+          <td><span class="owntag tae">최태선(S7)</span> <span class="owntag jun">전성환(S11)</span></td>
+        </tr>
+        <tr class="fe">
+          <td class="date">6/17–6/18<br>수–목</td>
+          <td><span class="pill">FE</span></td>
+          <td><b>온도·감사메시지 화면</b><br>· FE-8 온도/감사 3화면</td>
+          <td><span class="owntag tae">최태선</span></td>
+        </tr>
+        <tr>
+          <td class="date">6/19–6/20<br>금–토</td>
+          <td><span class="pill">BE</span></td>
+          <td><b>알림 도메인</b><br>· S8: 도메인 이벤트 기반 알림, /user/queue/notifications, AFTER_COMMIT 발행</td>
+          <td><span class="owntag jun">전성환</span></td>
+        </tr>
+        <tr class="fe">
+          <td class="date">6/19–6/20<br>금–토</td>
+          <td><span class="pill">FE</span></td>
+          <td><b>잔여 화면 일괄</b><br>
+              · FE-9 알림 2화면, FE-7 마이페이지 잔여 탭(거래·입찰·결제) 연동<br>
+              · FE-10 공지·신고 3화면, FE-11 관리자 11화면</td>
+          <td><span class="owntag tae">최태선(알림·마이페이지·공지신고)</span> <span class="owntag jun">전성환(관리자)</span></td>
+        </tr>
+        <tr>
+          <td class="date">6/21<br>일 (마감)</td>
+          <td><span class="pill">QA</span></td>
+          <td><b>S12 마무리 / 운영 준비 ★</b><br>
+              · 통합 테스트 + 입찰·결제 동시성 통합 테스트(Testcontainers)<br>
+              · 전 구간 회귀(나눔·경매·거래·결제), DoD/R## 최종 점검, 배포 준비</td>
+          <td><span class="owntag both">공통</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 리스크 / 전제 -->
+  <div class="card">
+    <h2>핵심 의존성 · 리스크</h2>
+    <ul class="risk">
+      <li><b>결제 의존성 주의 (일정 변경)</b> — 경매 입찰은 입찰가를 PG로 결제해 HELD 보관해야 성립(R20). 이번 배치는 전성환을 <b>채팅(6/9~11) → 결제(6/12~14)</b> 순으로 옮겼으므로, 6/9~11 경매(최태선)는 결제 인프라 없이 도메인·입찰 검증 로직까지만 진행하고 입찰 결제 연동은 6/12 결제 착수 후 결합한다.</li>
+      <li><b>채팅 ↔ 거래 의존</b> — 채팅방 생성은 거래 생성(나눔 선택·낙찰) 시점에 묶인다(trade.provider_id=seller_id). 채팅(전성환 6/9~11)이 거래(최태선 6/12~14)보다 앞서므로, 채팅 인프라(STOMP/SockJS·시스템 메시지)는 선구축하고 거래 연동(채팅방 자동 생성)은 6/12 거래 착수와 맞춘다.</li>
+      <li><b>경매·거래·결제 3중 결합</b> — 거래 완료(구매확정) 트랜잭션 안에서 Payment=SETTLED + Trade=COMPLETED + Post=COMPLETED + Auction=SOLD 일괄 처리. 단일 트랜잭션 경계가 한 사람(최태선)에게 모이도록 거래는 최태선이 담당.</li>
+      <li><b>동시성 테스트는 마감일 작업</b> — 입찰/결제 동시성(WINNING 1건·정산 1건)은 S12에서 통합 검증. 일정 압박 시 가장 먼저 흔들리는 항목 → 6/19~20 기능 동결 권장.</li>
+      <li><b>FE는 BE 직후 1~2일 지연 착수</b> — 화면은 해당 백엔드 스프린트 완료 후 연동. 백엔드 지연 시 프론트도 연쇄 지연되므로 6/15 핵심 플로우 BE 완료가 임계 경로.</li>
+      <li><b>주말 가동 전제</b> — 6/13·14·20을 가동일로 포함해 13일 전부 사용하는 계획. 주말 비가동 시 부가 도메인(S9·S10·FE-10) 또는 FE-11 관리자 화면 범위 축소가 1순위 조정 대상.</li>
+    </ul>
+    <div class="note">
+      ※ 본 표는 <b>docs/진행현황_보고.html</b>(기준일 6/8) 기준 미착수 항목만 배치했다. 실제 진행에 맞춰 <b>docs/구현_체크리스트.md ↔ docs_taesun/구현_체크리스트_최태선.md</b>(프론트는 각 짝 파일)와 동기화한다.
+    </div>
+  </div>
+
+  <footer>나눔터 개발팀 · 6/21 완주 일정 관리표 (작성 2026-06-09)</footer>
+
+</div>
+</body>
+</html>

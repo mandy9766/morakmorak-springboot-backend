@@ -1,0 +1,19 @@
+allprojects {
+    plugins.withId('java') {
+        tasks.register('walletDeadlockCapture', Test) {
+            description = 'Opt-in wallet S-to-X lock upgrade replay and interactive capture session'
+            group = 'verification'
+            testClassesDirs = sourceSets.test.output.classesDirs
+            classpath = sourceSets.test.runtimeClasspath
+            javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+            useJUnitPlatform()
+            filter { includeTestsMatching 'com.ssafy.nanum.wallet.diagnostic.WalletLockUpgradeCaptureTest' }
+            outputs.upToDateWhen { false }
+            reports.junitXml.outputLocation = layout.buildDirectory.dir('test-results/walletDeadlockCapture')
+            reports.html.outputLocation = layout.buildDirectory.dir('reports/tests/walletDeadlockCapture')
+            testLogging { showStandardStreams = true; events 'passed', 'failed', 'skipped' }
+            jvmArgs '-Dfile.encoding=UTF-8'
+            maxHeapSize = '512m'
+        }
+    }
+}

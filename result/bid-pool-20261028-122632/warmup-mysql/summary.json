@@ -1,0 +1,59 @@
+{
+  "name" : "warmup-mysql",
+  "auctionId" : 1,
+  "startedAt" : "2026-10-28T03:26:37.307888Z",
+  "vus" : 30,
+  "offeredLoadSeconds" : 4,
+  "completionMs" : 4636,
+  "bid" : {
+    "p95Ms" : 779.4591,
+    "count" : 230,
+    "statuses" : {
+      "400:BID_PRICE_INVALID" : 61,
+      "200:OK" : 169
+    },
+    "p50Ms" : 615.3978,
+    "p99Ms" : 835.8717,
+    "maxMs" : 878.5459
+  },
+  "list" : {
+    "p95Ms" : 417.4256,
+    "count" : 22,
+    "statuses" : {
+      "200:OK" : 22
+    },
+    "p50Ms" : 310.551,
+    "p99Ms" : 436.4796,
+    "maxMs" : 436.4796
+  },
+  "bidSuccess" : {
+    "p95Ms" : 704.1706,
+    "count" : 169,
+    "statuses" : {
+      "200:OK" : 169
+    },
+    "p50Ms" : 619.7068,
+    "p99Ms" : 747.5368,
+    "maxMs" : 878.5459
+  },
+  "bidRejected" : {
+    "p95Ms" : 822.4605,
+    "count" : 61,
+    "statuses" : {
+      "400:BID_PRICE_INVALID" : 61
+    },
+    "p50Ms" : 558.1397,
+    "p99Ms" : 870.0509,
+    "maxMs" : 870.0509
+  },
+  "bidsPerSecondIncludingRejections" : 49.61173425366695,
+  "peakActive" : 10,
+  "peakPending" : 22,
+  "poolSamples" : 186,
+  "saturatedSamples" : 158,
+  "maxAuctionLockWaiters" : 9,
+  "mysqlSnapshots" : 10,
+  "serverErrors" : 0,
+  "transportErrors" : 0,
+  "observerErrors" : 0
+}

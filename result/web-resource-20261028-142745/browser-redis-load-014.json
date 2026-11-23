@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "at": "2026-10-28T05:34:44.148Z",
+  "visibility": "visible",
+  "records": [
+    {
+      "type": "AUCTION",
+      "startedMs": 267.7999999523163,
+      "dataReadyMs": 323,
+      "expectedCards": 10,
+      "visibility": "visible",
+      "network": {
+        "name": "http://127.0.0.1:15173/api/posts?tradeType=AUCTION&sort=END_TIME&page=0&size=10",
+        "startTime": 268,
+        "requestStart": 269.6999999284744,
+        "responseStart": 320,
+        "responseEnd": 320.7999999523163,
+        "duration": 52.799999952316284,
+        "transferSize": 3761,
+        "encodedBodySize": 3461,
+        "decodedBodySize": 3461
+      },
+      "domReadyMs": 338.09999990463257,
+      "actualCards": 10,
+      "domContainsAllTitles": true,
+      "vueMeasures": [],
+      "secondFrameMs": 378.1999999284744,
+      "dataToDomMs": 15.099999904632568,
+      "responseEndToDataMs": 2.200000047683716,
+      "responseEndToDomMs": 17.299999952316284,
+      "responseEndToSecondFrameMs": 57.39999997615814,
+      "ttfbMs": 50.300000071525574,
+      "longTasksAfterResponse": []
+    },
+    {
+      "type": "DONATION",
+      "startedMs": 267.2999999523163,
+      "dataReadyMs": 366.6999999284744,
+      "expectedCards": 10,
+      "visibility": "visible",
+      "network": {
+        "name": "http://127.0.0.1:15173/api/posts?tradeType=DONATION&sort=LATEST&page=0&size=10",
+        "startTime": 267.6999999284744,
+        "requestStart": 269.5,
+        "responseStart": 321.39999997615814,
+        "responseEnd": 322.09999990463257,
+        "duration": 54.39999997615814,
+        "transferSize": 3622,
+        "encodedBodySize": 3322,
+        "decodedBodySize": 3322
+      },
+      "domReadyMs": 377.1999999284744,
+      "actualCards": 10,
+      "domContainsAllTitles": true,
+      "vueMeasures": [],
+      "secondFrameMs": 391.59999990463257,
+      "dataToDomMs": 10.5,
+      "responseEndToDataMs": 44.60000002384186,
+      "responseEndToDomMs": 55.10000002384186,
+      "responseEndToSecondFrameMs": 69.5,
+      "ttfbMs": 51.89999997615814,
+      "longTasksAfterResponse": []
+    }
+  ],
+  "longTasks": [],
+  "exported": true,
+  "serverPhaseAtExport": "redis-load",
+  "exportedAt": "2026-10-28T05:34:44.422Z"
+}

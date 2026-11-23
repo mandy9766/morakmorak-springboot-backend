@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ssafy.nanum.auction.benchmark.AuctionWebResourceDiagnosticTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-28T05:00:57.140Z" hostname="DESKTOP-MR7IIH9" time="523.704">
+  <properties/>
+  <testcase name="serveForBrowserAndServerResourceInspection()" classname="com.ssafy.nanum.auction.benchmark.AuctionWebResourceDiagnosticTest" time="503.363"/>
+  <system-out><![CDATA[14:00:57.496 [Test worker] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+14:00:57.502 [Test worker] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+14:00:57.517 [Test worker] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+14:00:57.752 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+14:00:58.152 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+14:00:58.153 [Test worker] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+14:00:58.170 [Test worker] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.9.1
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 31842 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+14:00:58.431 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+14:00:58.528 [Test worker] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+14:00:58.679 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: 0b5f98a2c79c98f0f6ec8a4cd886bbe7dbb387ee88abc8c88146666aa0713d44
+14:00:58.966 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT0.5352516S
+14:00:58.972 [Test worker] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+14:00:58.972 [Test worker] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+14:00:58.973 [Test worker] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+14:00:58.975 [Test worker] INFO tc.mysql:8.4 -- Creating container for image: mysql:8.4
+14:00:59.073 [Test worker] INFO tc.mysql:8.4 -- Container mysql:8.4 is starting: def374013da2ffcb57ef6a8d043d04bb02ef8656e7c42fea5e22aa83db4e1d7e
+14:00:59.252 [Test worker] INFO tc.mysql:8.4 -- Waiting for database connection to become available at jdbc:mysql://localhost:61387/web_diagnostic using query 'SELECT 1'
+14:01:06.432 [Test worker] INFO tc.mysql:8.4 -- Container mysql:8.4 started in PT7.4568293S
+14:01:06.433 [Test worker] INFO tc.mysql:8.4 -- Container is started (JDBC URL: jdbc:mysql://localhost:61387/web_diagnostic)
+14:01:06.433 [Test worker] INFO tc.redis:7.4.11 -- Creating container for image: redis:7.4.11
+14:01:06.483 [Test worker] INFO tc.redis:7.4.11 -- Container redis:7.4.11 is starting: b42e80a8d0d30ba0f257955426dc594eaf7670bea17ccf9a42e1e3386ced23ca
+14:01:06.723 [Test worker] INFO tc.redis:7.4.11 -- Container redis:7.4.11 started in PT0.2903271S
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-10-28T14:01:11.400+09:00  WARN 11168 --- [nanum] [    Test worker] o.f.c.internal.database.base.Database    : Using MySQL 8.4 which is newer than the version Flyway has been verified with. The latest verified version of MySQL is 8.1.
+2026-10-28T14:01:15.357+09:00  WARN 11168 --- [nanum] [    Test worker] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 4da84efc-9993-4281-9e73-2e7e0e8e5737
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-10-28T14:01:17.470+09:00  WARN 11168 --- [nanum] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-10-28T14:01:17.470+09:00  WARN 11168 --- [nanum] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+WEB_RESOURCE idle-before C:\Users\SSAFY\Desktop\morka\morak\nanum\result\web-resource-20261028-140118
+WEB_RESOURCE baseline-load C:\Users\SSAFY\Desktop\morka\morak\nanum\result\web-resource-20261028-140118
+WEB_RESOURCE idle-between C:\Users\SSAFY\Desktop\morka\morak\nanum\result\web-resource-20261028-140118
+WEB_RESOURCE redis-load C:\Users\SSAFY\Desktop\morka\morak\nanum\result\web-resource-20261028-140118
+WEB_RESOURCE idle-after C:\Users\SSAFY\Desktop\morka\morak\nanum\result\web-resource-20261028-140118
+2026-10-28T14:09:40.855+09:00  WARN 11168 --- [nanum] [    Test worker] o.j.j.e.d.AbstractExtensionContext       : Type implements CloseableResource but not AutoCloseable: org.testcontainers.junit.jupiter.TestcontainersExtension$StoreAdapter
+2026-10-28T14:09:41.507+09:00  WARN 11168 --- [nanum] [tic:housekeeper] com.zaxxer.hikari.pool.PoolBase          : web-resource-diagnostic - Failed to validate connection com.mysql.cj.jdbc.ConnectionImpl@fb212d9 (No operations allowed after connection closed.). Possibly consider using a shorter maxLifetime value.
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

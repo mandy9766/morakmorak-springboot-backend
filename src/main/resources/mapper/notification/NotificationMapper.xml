@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.notification.repository.NotificationMapper">
+
+	<resultMap id="NotificationResultMap" type="com.ssafy.nanum.notification.domain.Notification">
+		<id property="notificationId" column="notification_id"/>
+		<result property="memberId" column="member_id"/>
+		<result property="type" column="type"/>
+		<result property="title" column="title"/>
+		<result property="content" column="content"/>
+		<result property="targetPostId" column="target_post_id"/>
+		<result property="targetTradeId" column="target_trade_id"/>
+		<result property="targetChatRoomId" column="target_chat_room_id"/>
+		<result property="targetUrl" column="target_url"/>
+		<result property="read" column="is_read"/>
+		<result property="readAt" column="read_at"/>
+		<result property="createdAt" column="created_at"/>
+	</resultMap>
+
+	<sql id="NotificationColumns">
+		notification_id,
+		member_id,
+		type,
+		title,
+		content,
+		target_post_id,
+		target_trade_id,
+		target_chat_room_id,
+		target_url,
+		is_read,
+		read_at,
+		created_at
+	</sql>
+
+	<insert id="insert" parameterType="com.ssafy.nanum.notification.domain.Notification"
+			useGeneratedKeys="true" keyProperty="notificationId">
+		INSERT INTO notification (
+			member_id,
+			type,
+			title,
+			content,
+			target_post_id,
+			target_trade_id,
+			target_chat_room_id,
+			target_url,
+			is_read
+		) VALUES (
+			#{memberId},
+			#{type},
+			#{title},
+			#{content},
+			#{targetPostId},
+			#{targetTradeId},
+			#{targetChatRoomId},
+			#{targetUrl},
+			#{read}
+		)
+	</insert>
+
+	<select id="findById" resultMap="NotificationResultMap">
+		SELECT
+		<include refid="NotificationColumns"/>
+		FROM notification
+		WHERE notification_id = #{notificationId}
+			AND member_id = #{memberId}
+	</select>
+
+	<select id="listByMember" resultMap="NotificationResultMap">
+		SELECT
+		<include refid="NotificationColumns"/>
+		FROM notification
+		WHERE member_id = #{memberId}
+		<if test="cursor != null">
+			AND notification_id <![CDATA[<]]> #{cursor}
+		</if>
+		ORDER BY notification_id DESC
+		LIMIT #{size}
+	</select>
+
+	<select id="unreadCount" resultType="long">
+		SELECT COUNT(*)
+		FROM notification
+		WHERE member_id = #{memberId}
+			AND is_read = FALSE
+	</select>
+
+	<update id="markRead">
+		UPDATE notification
+		SET is_read = TRUE,
+			read_at = COALESCE(read_at, CURRENT_TIMESTAMP)
+		WHERE notification_id = #{notificationId}
+			AND member_id = #{memberId}
+			AND is_read = FALSE
+	</update>
+
+	<update id="markAllRead">
+		UPDATE notification
+		SET is_read = TRUE,
+			read_at = COALESCE(read_at, CURRENT_TIMESTAMP)
+		WHERE member_id = #{memberId}
+			AND is_read = FALSE
+	</update>
+
+</mapper>

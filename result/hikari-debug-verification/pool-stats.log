@@ -1,0 +1,5 @@
+2026-10-28T12:58:57.957+09:00 DEBUG 25576 --- [nanum] [bid-diagnostic:housekeeper] com.zaxxer.hikari.pool.HikariPool        : bid-diagnostic - Pool stats (total=1/10, idle=0/10, active=1, waiting=0)
+2026-10-28T12:59:27.964+09:00 DEBUG 25576 --- [nanum] [bid-diagnostic:housekeeper] com.zaxxer.hikari.pool.HikariPool        : bid-diagnostic - Pool stats (total=10/10, idle=0/10, active=10, waiting=192)
+2026-10-28T12:59:57.965+09:00 DEBUG 25576 --- [nanum] [bid-diagnostic:housekeeper] com.zaxxer.hikari.pool.HikariPool        : bid-diagnostic - Pool stats (total=10/10, idle=0/10, active=10, waiting=192)
+2026-10-28T13:00:27.968+09:00 DEBUG 25576 --- [nanum] [bid-diagnostic:housekeeper] com.zaxxer.hikari.pool.HikariPool        : bid-diagnostic - Pool stats (total=10/10, idle=0/10, active=10, waiting=30)
+2026-10-28T13:00:57.987+09:00 DEBUG 25576 --- [nanum] [bid-diagnostic:housekeeper] com.zaxxer.hikari.pool.HikariPool        : bid-diagnostic - Pool stats (total=10/10, idle=0/10, active=10, waiting=26)

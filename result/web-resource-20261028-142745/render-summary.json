@@ -1,0 +1,107 @@
+{
+  "idle": {
+    "pageLoads": 5,
+    "sections": 10,
+    "files": [
+      "browser-idle-before-003.json",
+      "browser-idle-before-004.json",
+      "browser-idle-before-005.json",
+      "browser-idle-before-006.json",
+      "browser-idle-before-007.json"
+    ],
+    "ttfbMs": {
+      "count": 10,
+      "min": 13.600000023841858,
+      "median": 17.150000035762787,
+      "max": 19.799999952316284
+    },
+    "responseEndToDomMs": {
+      "count": 10,
+      "min": 6.100000023841858,
+      "median": 8.5,
+      "max": 20.09999990463257
+    },
+    "dataToDomMs": {
+      "count": 10,
+      "min": 4.600000023841858,
+      "median": 5.399999976158142,
+      "max": 10.299999952316284
+    },
+    "responseEndToSecondFrameMs": {
+      "count": 10,
+      "min": 10.600000023841858,
+      "median": 18.69999998807907,
+      "max": 28.899999976158142
+    },
+    "longTasksOverlappingResponseToFrame": 0
+  },
+  "baseline": {
+    "pageLoads": 2,
+    "sections": 4,
+    "files": [
+      "browser-baseline-load-008.json",
+      "browser-baseline-load-009.json"
+    ],
+    "ttfbMs": {
+      "count": 4,
+      "min": 926.1000000238419,
+      "median": 2223.150000035763,
+      "max": 3522.899999976158
+    },
+    "responseEndToDomMs": {
+      "count": 4,
+      "min": 11.899999976158142,
+      "median": 17.349999964237213,
+      "max": 26.799999952316284
+    },
+    "dataToDomMs": {
+      "count": 4,
+      "min": 6,
+      "median": 10.300000011920929,
+      "max": 11.100000023841858
+    },
+    "responseEndToSecondFrameMs": {
+      "count": 4,
+      "min": 23.299999952316284,
+      "median": 27.44999998807907,
+      "max": 33.89999997615814
+    },
+    "longTasksOverlappingResponseToFrame": 0
+  },
+  "redis": {
+    "pageLoads": 5,
+    "sections": 10,
+    "files": [
+      "browser-redis-load-010.json",
+      "browser-redis-load-011.json",
+      "browser-redis-load-012.json",
+      "browser-redis-load-013.json",
+      "browser-redis-load-014.json"
+    ],
+    "ttfbMs": {
+      "count": 10,
+      "min": 50.300000071525574,
+      "median": 68.44999998807907,
+      "max": 134.30000007152557
+    },
+    "responseEndToDomMs": {
+      "count": 10,
+      "min": 14.600000023841858,
+      "median": 27.249999940395355,
+      "max": 55.200000047683716
+    },
+    "dataToDomMs": {
+      "count": 10,
+      "min": 10.5,
+      "median": 14.849999964237213,
+      "max": 19.200000047683716
+    },
+    "responseEndToSecondFrameMs": {
+      "count": 10,
+      "min": 25.700000047683716,
+      "median": 54.75,
+      "max": 77.20000004768372
+    },
+    "longTasksOverlappingResponseToFrame": 0
+  }
+}

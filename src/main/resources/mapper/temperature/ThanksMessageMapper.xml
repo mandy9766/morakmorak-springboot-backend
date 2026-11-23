@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.temperature.repository.ThanksMessageMapper">
+
+	<resultMap id="ThanksMessageResultMap" type="com.ssafy.nanum.temperature.domain.ThanksMessage">
+		<id property="thanksMessageId" column="thanks_message_id"/>
+		<result property="tradeId" column="trade_id"/>
+		<result property="senderId" column="sender_id"/>
+		<result property="receiverId" column="receiver_id"/>
+		<result property="content" column="content"/>
+		<result property="createdAt" column="created_at"/>
+		<result property="senderNickname" column="sender_nickname"/>
+	</resultMap>
+
+	<insert id="insert" parameterType="com.ssafy.nanum.temperature.domain.ThanksMessage"
+			useGeneratedKeys="true" keyProperty="thanksMessageId">
+		INSERT INTO thanks_message (
+			trade_id,
+			sender_id,
+			receiver_id,
+			content
+		) VALUES (
+			#{tradeId},
+			#{senderId},
+			#{receiverId},
+			#{content}
+		)
+	</insert>
+
+	<select id="existsByTradeIdAndSenderId" resultType="boolean">
+		SELECT EXISTS (
+			SELECT 1
+			FROM thanks_message
+			WHERE trade_id = #{tradeId}
+			  AND sender_id = #{senderId}
+		)
+	</select>
+
+	<select id="listByReceiver" resultMap="ThanksMessageResultMap">
+		SELECT
+			tm.thanks_message_id,
+			tm.trade_id,
+			tm.sender_id,
+			tm.receiver_id,
+			tm.content,
+			tm.created_at,
+			m.nickname AS sender_nickname
+		FROM thanks_message tm
+		JOIN member m ON m.member_id = tm.sender_id
+		WHERE tm.receiver_id = #{receiverId}
+		ORDER BY tm.created_at DESC, tm.thanks_message_id DESC
+	</select>
+
+</mapper>

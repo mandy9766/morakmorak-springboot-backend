@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.post.repository.PostImageMapper">
+
+	<resultMap id="PostImageResultMap" type="com.ssafy.nanum.post.domain.PostImage">
+		<id property="imageId" column="image_id"/>
+		<result property="postId" column="post_id"/>
+		<result property="imageUrl" column="image_url"/>
+		<result property="originalFileName" column="original_file_name"/>
+		<result property="storedFileName" column="stored_file_name"/>
+		<result property="sortOrder" column="sort_order"/>
+		<result property="createdAt" column="created_at"/>
+	</resultMap>
+
+	<insert id="insertAll">
+		INSERT INTO post_image (
+			post_id,
+			image_url,
+			original_file_name,
+			stored_file_name,
+			sort_order
+		) VALUES
+		<foreach collection="list" item="image" separator=",">
+			(
+				#{image.postId},
+				#{image.imageUrl},
+				#{image.originalFileName},
+				#{image.storedFileName},
+				#{image.sortOrder}
+			)
+		</foreach>
+	</insert>
+
+	<select id="findByPostId" parameterType="long" resultMap="PostImageResultMap">
+		SELECT
+			image_id,
+			post_id,
+			image_url,
+			original_file_name,
+			stored_file_name,
+			sort_order,
+			created_at
+		FROM post_image
+		WHERE post_id = #{postId}
+		ORDER BY sort_order ASC, image_id ASC
+	</select>
+
+	<delete id="deleteByPostId" parameterType="long">
+		DELETE FROM post_image
+		WHERE post_id = #{postId}
+	</delete>
+
+	<delete id="deleteExceptIds">
+		DELETE FROM post_image
+		WHERE post_id = #{postId}
+		<choose>
+			<when test="imageIds != null and imageIds.size() > 0">
+				AND image_id NOT IN
+				<foreach collection="imageIds" item="imageId" open="(" separator="," close=")">
+					#{imageId}
+				</foreach>
+			</when>
+			<otherwise>
+				AND 1 = 1
+			</otherwise>
+		</choose>
+	</delete>
+
+	<update id="updateSortOrder">
+		UPDATE post_image
+		SET sort_order = #{sortOrder}
+		WHERE image_id = #{imageId}
+	</update>
+
+</mapper>

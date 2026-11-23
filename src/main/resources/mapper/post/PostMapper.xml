@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.post.repository.PostMapper">
+
+	<resultMap id="PostResultMap" type="com.ssafy.nanum.post.domain.Post">
+		<id property="postId" column="post_id"/>
+		<result property="memberId" column="member_id"/>
+		<result property="title" column="title"/>
+		<result property="content" column="content"/>
+		<result property="tradeType" column="trade_type"/>
+		<result property="status" column="status"/>
+		<result property="category" column="category"/>
+		<result property="location" column="location"/>
+		<result property="thumbnailImageUrl" column="thumbnail_image_url"/>
+		<result property="viewCount" column="view_count"/>
+		<result property="favoriteCount" column="favorite_count"/>
+		<result property="createdAt" column="created_at"/>
+		<result property="updatedAt" column="updated_at"/>
+	</resultMap>
+
+	<sql id="PostColumns">
+		post_id,
+		member_id,
+		title,
+		content,
+		trade_type,
+		status,
+		category,
+		location,
+		thumbnail_image_url,
+		view_count,
+		favorite_count,
+		created_at,
+		updated_at
+	</sql>
+
+	<sql id="PostWhere">
+		<where>
+			<if test="tradeType != null">
+				AND post.trade_type = #{tradeType}
+			</if>
+			<if test="status != null">
+				AND post.status = #{status}
+			</if>
+			<if test="category != null and category != '' and category != '전체'">
+				AND post.category = #{category}
+			</if>
+			<if test="location != null and location != '' and location != '전체'">
+				AND post.location = #{location}
+			</if>
+			<if test="keyword != null and keyword != ''">
+				AND (
+					post.title LIKE CONCAT('%', #{keyword}, '%')
+					OR post.content LIKE CONCAT('%', #{keyword}, '%')
+				)
+			</if>
+		</where>
+	</sql>
+
+	<sql id="PostOrder">
+		<choose>
+			<when test="sort == 'END_TIME'">
+				ORDER BY a.end_at ASC, post.created_at DESC, post.post_id DESC
+			</when>
+			<when test="sort == 'VIEW_COUNT'">
+				ORDER BY view_count DESC, post.created_at DESC, post.post_id DESC
+			</when>
+			<when test="sort == 'FAVORITE'">
+				ORDER BY favorite_count DESC, post.created_at DESC, post.post_id DESC
+			</when>
+			<otherwise>
+				ORDER BY post.created_at DESC, post.post_id DESC
+			</otherwise>
+		</choose>
+	</sql>
+
+	<select id="list" parameterType="com.ssafy.nanum.post.repository.PostSearchCondition"
+			resultMap="PostResultMap">
+		SELECT
+		post.post_id,
+		post.member_id,
+		post.title,
+		post.content,
+		post.trade_type,
+		post.status,
+		post.category,
+		post.location,
+		post.thumbnail_image_url,
+		post.view_count,
+		post.favorite_count,
+		post.created_at,
+		post.updated_at
+		FROM post
+		<if test="sort == 'END_TIME'">
+			LEFT JOIN auction a ON a.post_id = post.post_id
+		</if>
+		<include refid="PostWhere"/>
+		<include refid="PostOrder"/>
+		LIMIT #{limit}
+		OFFSET #{offset}
+	</select>
+
+	<select id="count" parameterType="com.ssafy.nanum.post.repository.PostSearchCondition"
+			resultType="long">
+		SELECT COUNT(*)
+		FROM post
+		<include refid="PostWhere"/>
+	</select>
+
+	<select id="listByMember" resultMap="PostResultMap">
+		SELECT
+			post.post_id,
+			post.member_id,
+			post.title,
+			post.content,
+			post.trade_type,
+			post.status,
+			post.category,
+			post.location,
+			post.thumbnail_image_url,
+			post.view_count,
+			post.favorite_count,
+			post.created_at,
+			post.updated_at
+		FROM post
+		WHERE post.member_id = #{memberId}
+		  AND post.status &lt;&gt; 'DELETED'
+		<if test="status != null">
+		  AND post.status = #{status}
+		</if>
+		ORDER BY post.created_at DESC, post.post_id DESC
+		LIMIT #{limit}
+		OFFSET #{offset}
+	</select>
+
+	<select id="countByMember" resultType="long">
+		SELECT COUNT(*)
+		FROM post
+		WHERE member_id = #{memberId}
+		  AND status &lt;&gt; 'DELETED'
+		<if test="status != null">
+		  AND status = #{status}
+		</if>
+	</select>
+
+	<select id="findById" parameterType="long" resultMap="PostResultMap">
+		SELECT
+		<include refid="PostColumns"/>
+		FROM post
+		WHERE post_id = #{postId}
+	</select>
+
+	<insert id="insert" parameterType="com.ssafy.nanum.post.domain.Post"
+			useGeneratedKeys="true" keyProperty="postId">
+		INSERT INTO post (
+			member_id,
+			title,
+			content,
+			trade_type,
+			status,
+			category,
+			location,
+			thumbnail_image_url,
+			view_count,
+			favorite_count
+		) VALUES (
+			#{memberId},
+			#{title},
+			#{content},
+			#{tradeType},
+			#{status},
+			#{category},
+			#{location},
+			#{thumbnailImageUrl},
+			#{viewCount},
+			#{favoriteCount}
+		)
+	</insert>
+
+	<update id="update" parameterType="com.ssafy.nanum.post.domain.Post">
+		UPDATE post
+		SET title = #{title},
+			content = #{content},
+			category = #{category},
+			location = #{location},
+			thumbnail_image_url = #{thumbnailImageUrl}
+		WHERE post_id = #{postId}
+	</update>
+
+	<update id="updateStatus">
+		UPDATE post
+		SET status = #{status}
+		WHERE post_id = #{postId}
+	</update>
+
+	<update id="incrementView" parameterType="long">
+		UPDATE post
+		SET view_count = view_count + 1
+		WHERE post_id = #{postId}
+	</update>
+
+	<update id="syncFavoriteCount" parameterType="long">
+		UPDATE post
+		SET favorite_count = (
+			SELECT COUNT(*)
+			FROM post_favorite
+			WHERE post_id = #{postId}
+		)
+		WHERE post_id = #{postId}
+	</update>
+
+</mapper>

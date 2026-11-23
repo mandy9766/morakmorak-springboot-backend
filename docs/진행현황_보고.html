@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나눔터 프로젝트 진행 현황 보고</title>
+<style>
+  :root{
+    --ink:#14110d; --muted:#6b6257; --line:#e7e1d6;
+    --canvas:#f3f3f5; --card:#ffffff; --caramel:#b5793a;
+    --done-bg:#e8f5ec; --done-fg:#1f7a44; --done-bar:#2faa66;
+    --part-bg:#fff5e0; --part-fg:#9a6b14; --part-bar:#e0a838;
+    --todo-bg:#f1eee9; --todo-fg:#8a8276; --todo-bar:#c9c2b6;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--canvas); color:var(--ink);
+    font-family:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",-apple-system,sans-serif;
+    line-height:1.6; padding:40px 20px;
+  }
+  .wrap{max-width:1000px; margin:0 auto;}
+  header{margin-bottom:28px;}
+  h1{font-size:26px; margin:0 0 6px;}
+  .sub{color:var(--muted); font-size:14px;}
+  .meta{margin-top:10px; font-size:13px; color:var(--muted);}
+  .meta b{color:var(--ink);}
+
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:24px; margin-bottom:24px;}
+  h2{font-size:18px; margin:0 0 16px; padding-bottom:10px; border-bottom:2px solid var(--caramel); display:inline-block;}
+
+  /* 종합 요약 */
+  .summary{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:8px;}
+  .stat{flex:1; min-width:160px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px;}
+  .stat .num{font-size:30px; font-weight:700;}
+  .stat .lbl{font-size:13px; color:var(--muted); margin-top:2px;}
+  .stat.be .num{color:var(--caramel);}
+  .stat.fe .num{color:#4a6fa5;}
+
+  .progressbar{height:14px; background:var(--todo-bg); border-radius:8px; overflow:hidden; margin-top:8px; display:flex;}
+  .progressbar .fill{background:var(--done-bar); height:100%;}
+  .progressbar .fill.part{background:var(--part-bar);}
+  .pct{font-size:13px; color:var(--muted); margin-top:6px;}
+
+  table{width:100%; border-collapse:collapse; font-size:14px;}
+  th,td{text-align:left; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top;}
+  th{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; background:#faf8f4;}
+  td.sp{font-weight:600; white-space:nowrap;}
+  tr:last-child td{border-bottom:none;}
+
+  .badge{display:inline-block; font-size:12px; font-weight:600; padding:3px 10px; border-radius:20px; white-space:nowrap;}
+  .b-done{background:var(--done-bg); color:var(--done-fg);}
+  .b-part{background:var(--part-bg); color:var(--part-fg);}
+  .b-todo{background:var(--todo-bg); color:var(--todo-fg);}
+
+  .owner{font-size:12px; color:var(--muted);}
+  .legend{display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin-top:14px;}
+  .legend span{display:inline-flex; align-items:center; gap:6px;}
+  .dot{width:11px; height:11px; border-radius:50%; display:inline-block;}
+  .dot.done{background:var(--done-bar);} .dot.part{background:var(--part-bar);} .dot.todo{background:var(--todo-bar);}
+
+  footer{text-align:center; color:var(--muted); font-size:12px; margin-top:8px;}
+  .note{font-size:12px; color:var(--muted); margin-top:12px; padding:10px 12px; background:#faf8f4; border-radius:8px; border:1px solid var(--line);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>나눔터 — 나눔·경매 기반 중고거래 플랫폼</h1>
+    <div class="sub">개발 진행 현황 보고서</div>
+    <div class="meta">기준일 <b>2026-06-08</b> · 인원 <b>2인</b> (최태선 · 전성환) · 기준 자료 <b>구현 체크리스트(백엔드/프론트엔드)</b></div>
+  </header>
+
+  <!-- 종합 요약 -->
+  <div class="summary">
+    <div class="stat be">
+      <div class="num">4 / 13</div>
+      <div class="lbl">백엔드 스프린트 완료</div>
+    </div>
+    <div class="stat fe">
+      <div class="num">5 / 11</div>
+      <div class="lbl">프론트엔드 단계 완료</div>
+    </div>
+    <div class="stat">
+      <div class="num" style="color:var(--done-fg)">핵심 거래 플로우</div>
+      <div class="lbl">회원·게시글·나눔 전 구간 동작</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>종합 진척도</h2>
+    <div style="font-size:14px; margin-bottom:4px;">백엔드</div>
+    <div class="progressbar"><div class="fill" style="width:31%"></div></div>
+    <div class="pct">완료 4 · 미착수 9 (약 31%)</div>
+
+    <div style="font-size:14px; margin:16px 0 4px;">프론트엔드</div>
+    <div class="progressbar"><div class="fill" style="width:45%"></div></div>
+    <div class="pct">완료 5 · 미착수 6 (약 45%)</div>
+
+    <div class="legend">
+      <span><i class="dot done"></i> 완료</span>
+      <span><i class="dot part"></i> 부분 완료</span>
+      <span><i class="dot todo"></i> 미착수</span>
+    </div>
+  </div>
+
+  <!-- 백엔드 -->
+  <div class="card">
+    <h2>백엔드 진행 현황</h2>
+    <table>
+      <thead>
+        <tr><th>스프린트</th><th>범위</th><th>담당</th><th>상태</th><th>비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="sp">Sprint 0</td><td>기반 세팅 / Flyway / 보안 / 스토리지</td><td class="owner">최태선</td><td><span class="badge b-done">완료</span></td><td>빌드·DB 마이그레이션·인증 인프라 구축</td></tr>
+        <tr><td class="sp">Sprint 1</td><td>회원 / 인증</td><td class="owner">최태선</td><td><span class="badge b-done">완료</span></td><td>회원가입·로그인·JWT·마이페이지</td></tr>
+        <tr><td class="sp">Sprint 2</td><td>게시글 / 이미지 / 찜</td><td class="owner">최태선</td><td><span class="badge b-done">완료</span></td><td>등록·목록·상세·수정·찜 전 구간</td></tr>
+        <tr><td class="sp">Sprint 3</td><td>나눔</td><td class="owner">최태선</td><td><span class="badge b-done">완료</span></td><td>신청·선택·완료(온도 반영)까지 동작</td></tr>
+        <tr><td class="sp">Sprint 4</td><td>경매 / 입찰 / 마감</td><td class="owner">최태선</td><td><span class="badge b-todo">미착수</span></td><td>다음 우선 작업 (결제 의존)</td></tr>
+        <tr><td class="sp">Sprint 5</td><td>거래 / 채팅</td><td class="owner">분담</td><td><span class="badge b-todo">미착수</span></td><td>거래(최태선) / 채팅·WebSocket(전성환)</td></tr>
+        <tr><td class="sp">Sprint 6</td><td>결제 / 에스크로</td><td class="owner">전성환</td><td><span class="badge b-todo">미착수</span></td><td>Toss PG 연동·에스크로 보관/정산</td></tr>
+        <tr><td class="sp">Sprint 7</td><td>온도 / 감사 메시지</td><td class="owner">최태선</td><td><span class="badge b-todo">미착수</span></td><td>온도 이력은 나눔 완료에 일부 선반영</td></tr>
+        <tr><td class="sp">Sprint 8</td><td>알림</td><td class="owner">전성환</td><td><span class="badge b-todo">미착수</span></td><td>도메인 이벤트 기반 알림</td></tr>
+        <tr><td class="sp">Sprint 9</td><td>신고</td><td class="owner">전성환</td><td><span class="badge b-todo">미착수</span></td><td></td></tr>
+        <tr><td class="sp">Sprint 10</td><td>공지사항</td><td class="owner">전성환</td><td><span class="badge b-todo">미착수</span></td><td></td></tr>
+        <tr><td class="sp">Sprint 11</td><td>관리자</td><td class="owner">전성환</td><td><span class="badge b-todo">미착수</span></td><td>대시보드·회원/게시글/신고 관리</td></tr>
+        <tr><td class="sp">Sprint 12</td><td>마무리 / 운영 준비</td><td class="owner">공통</td><td><span class="badge b-todo">미착수</span></td><td>통합·동시성 테스트, 배포 준비</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 프론트엔드 -->
+  <div class="card">
+    <h2>프론트엔드 진행 현황</h2>
+    <table>
+      <thead>
+        <tr><th>단계</th><th>범위</th><th>화면 수</th><th>상태</th><th>비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="sp">FE 0</td><td>기본 세팅 (Vite·라우터·API 연동)</td><td>—</td><td><span class="badge b-done">완료</span></td><td>인증 연동·실행 검증 완료</td></tr>
+        <tr><td class="sp">FE-Tone</td><td>디자인 톤 리스킨 (ver1→ver2)</td><td>—</td><td><span class="badge b-done">완료</span></td><td>색 토큰 정리</td></tr>
+        <tr><td class="sp">FE-2</td><td>게시글</td><td>4</td><td><span class="badge b-done">완료</span></td><td>작성·상세·수정 화면</td></tr>
+        <tr><td class="sp">FE-3</td><td>나눔</td><td>3</td><td><span class="badge b-done">완료</span></td><td>신청·신청자 선택·완료</td></tr>
+        <tr><td class="sp">FE-7</td><td>마이페이지</td><td>2</td><td><span class="badge b-part">부분 완료</span></td><td>프로필 홈/수정/탈퇴 완료, 거래·입찰 탭은 백엔드 대기</td></tr>
+        <tr><td class="sp">FE-4</td><td>경매</td><td>4</td><td><span class="badge b-todo">미착수</span></td><td>백엔드 Sprint 4 동행</td></tr>
+        <tr><td class="sp">FE-5</td><td>거래·채팅</td><td>4</td><td><span class="badge b-todo">미착수</span></td><td>STOMP/SockJS 실시간</td></tr>
+        <tr><td class="sp">FE-6</td><td>결제</td><td>1</td><td><span class="badge b-todo">미착수</span></td><td>Toss Payments 위젯</td></tr>
+        <tr><td class="sp">FE-8</td><td>온도·감사메시지</td><td>3</td><td><span class="badge b-todo">미착수</span></td><td></td></tr>
+        <tr><td class="sp">FE-9</td><td>알림</td><td>2</td><td><span class="badge b-todo">미착수</span></td><td></td></tr>
+        <tr><td class="sp">FE-10</td><td>공지·신고</td><td>3</td><td><span class="badge b-todo">미착수</span></td><td></td></tr>
+        <tr><td class="sp">FE-11</td><td>관리자</td><td>11</td><td><span class="badge b-todo">미착수</span></td><td>관리자 전용 화면 일괄</td></tr>
+      </tbody>
+    </table>
+    <div class="note">
+      ※ FE-7(마이페이지)은 프로필 조회/수정/탈퇴 범위까지 완료. 내 게시글·찜·입찰·거래·결제 탭은 해당 백엔드 스프린트(2·4·5·6) 완료 후 연동 예정.
+    </div>
+  </div>
+
+  <footer>나눔터 개발팀 · 자동 생성 보고서 (출처: docs/구현_체크리스트.md, docs/구현_체크리스트_프론트엔드.md)</footer>
+
+</div>
+</body>
+</html>

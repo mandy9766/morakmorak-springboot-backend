@@ -1,0 +1,26 @@
+{
+  "mode": "redis",
+  "startedAt": "2026-10-28T05:07:16.483Z",
+  "finishedAt": "2026-10-28T05:08:46.805Z",
+  "vus": 200,
+  "automatedListReaders": 0,
+  "seconds": 90,
+  "completionMs": 90204.28929999999,
+  "all": {
+    "count": 78490,
+    "p50Ms": 216.3246999999974,
+    "p95Ms": 333.55769999999757,
+    "p99Ms": 482.76980000000003
+  },
+  "successful": {
+    "count": 810,
+    "p50Ms": 153.8758999999991,
+    "p95Ms": 337.78579999999783,
+    "p99Ms": 506.2881999999954
+  },
+  "statuses": {
+    "409:AUCTION_BID_BUSY": 77664,
+    "200:OK": 810,
+    "400:BID_PRICE_INVALID": 16
+  }
+}

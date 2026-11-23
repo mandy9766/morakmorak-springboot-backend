@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.wallet.repository.PointLedgerMapper">
+
+	<resultMap id="PointLedgerResultMap" type="com.ssafy.nanum.wallet.domain.PointLedger">
+		<id property="ledgerId" column="ledger_id"/>
+		<result property="memberId" column="member_id"/>
+		<result property="type" column="type"/>
+		<result property="amount" column="amount"/>
+		<result property="signedAmount" column="signed_amount"/>
+		<result property="direction" column="direction"/>
+		<result property="refKey" column="ref_key"/>
+		<result property="refType" column="ref_type"/>
+		<result property="refId" column="ref_id"/>
+		<result property="createdAt" column="created_at"/>
+	</resultMap>
+
+	<insert id="insert" parameterType="com.ssafy.nanum.wallet.domain.PointLedger"
+			useGeneratedKeys="true" keyProperty="ledgerId">
+		INSERT INTO point_ledger (
+			member_id,
+			type,
+			amount,
+			ref_key,
+			ref_type,
+			ref_id
+		) VALUES (
+			#{memberId},
+			#{type},
+			#{amount},
+			#{refKey},
+			#{refType},
+			#{refId}
+		)
+	</insert>
+
+	<select id="listByMember" resultMap="PointLedgerResultMap">
+		SELECT
+			pl.ledger_id,
+			pl.member_id,
+			pl.type,
+			pl.amount,
+			CASE
+				WHEN pl.type IN ('DEPOSIT', 'RELEASE') THEN pl.amount
+				WHEN pl.type IN ('HOLD', 'BUYNOW') THEN -pl.amount
+				WHEN pl.type = 'SETTLE' AND t.provider_id = pl.member_id THEN pl.amount
+				WHEN pl.type = 'SETTLE' AND t.receiver_id = pl.member_id THEN -pl.amount
+				ELSE pl.amount
+			END AS signed_amount,
+			CASE
+				WHEN pl.type IN ('DEPOSIT', 'RELEASE') THEN 'IN'
+				WHEN pl.type IN ('HOLD', 'BUYNOW') THEN 'OUT'
+				WHEN pl.type = 'SETTLE' AND t.provider_id = pl.member_id THEN 'IN'
+				WHEN pl.type = 'SETTLE' AND t.receiver_id = pl.member_id THEN 'OUT'
+				ELSE 'IN'
+			END AS direction,
+			pl.ref_key,
+			pl.ref_type,
+			pl.ref_id,
+			pl.created_at
+		FROM point_ledger pl
+		LEFT JOIN trade t
+			ON pl.type = 'SETTLE'
+			AND pl.ref_type = 'TRADE'
+			AND pl.ref_id = t.trade_id
+		WHERE pl.member_id = #{memberId}
+		ORDER BY pl.created_at DESC, pl.ledger_id DESC
+		LIMIT #{limit}
+		OFFSET #{offset}
+	</select>
+
+	<select id="countByMember" resultType="long">
+		SELECT COUNT(*)
+		FROM point_ledger
+		WHERE member_id = #{memberId}
+	</select>
+
+</mapper>

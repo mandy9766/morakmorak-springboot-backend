@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.temperature.repository.TemperatureHistoryMapper">
+
+	<resultMap id="TemperatureHistoryResultMap" type="com.ssafy.nanum.temperature.domain.TemperatureHistory">
+		<id property="temperatureHistoryId" column="temperature_history_id"/>
+		<result property="memberId" column="member_id"/>
+		<result property="tradeId" column="trade_id"/>
+		<result property="changeValue" column="change_value"/>
+		<result property="reason" column="reason"/>
+		<result property="createdAt" column="created_at"/>
+	</resultMap>
+
+	<insert id="insert" parameterType="com.ssafy.nanum.temperature.domain.TemperatureHistory"
+			useGeneratedKeys="true" keyProperty="temperatureHistoryId">
+		INSERT INTO temperature_history (
+			member_id,
+			trade_id,
+			change_value,
+			reason
+		) VALUES (
+			#{memberId},
+			#{tradeId},
+			#{changeValue},
+			#{reason}
+		)
+	</insert>
+
+	<select id="listByMember" resultMap="TemperatureHistoryResultMap">
+		SELECT
+			temperature_history_id,
+			member_id,
+			trade_id,
+			change_value,
+			reason,
+			created_at
+		FROM temperature_history
+		WHERE member_id = #{memberId}
+		ORDER BY created_at DESC, temperature_history_id DESC
+	</select>
+
+</mapper>

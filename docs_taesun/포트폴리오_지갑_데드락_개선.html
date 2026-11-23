@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>다중 지갑 락 데드락 — 진단부터 해결까지</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --surface: #171a21;
+    --surface-2: #1e222b;
+    --border: #2a2f3a;
+    --text: #e7e9ee;
+    --text-dim: #a4abb8;
+    --accent: #d98a3d;
+    --accent-soft: #f0b27a;
+    --good: #5bbd72;
+    --bad: #e2685f;
+    --mono: "SF Mono", "JetBrains Mono", "Consolas", "D2Coding", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  header.hero {
+    background:
+      radial-gradient(1200px 400px at 80% -10%, rgba(226,104,95,0.18), transparent 60%),
+      linear-gradient(180deg, #14171e 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 88px 0 64px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    background: rgba(217,138,61,0.10);
+    border: 1px solid rgba(217,138,61,0.30);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+  header.hero h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.25; margin: 0 0 18px; letter-spacing: -0.02em; }
+  header.hero p.sub { font-size: 18px; color: var(--text-dim); max-width: 760px; margin: 0 0 36px; }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .kpi .label { font-size: 13px; color: var(--text-dim); margin-bottom: 6px; }
+  .kpi .val { font-size: 27px; font-weight: 700; letter-spacing: -0.01em; font-family: var(--mono); }
+  .kpi .val .arrow { color: var(--accent); font-weight: 400; margin: 0 6px; }
+  .kpi .delta { font-size: 13px; color: var(--good); margin-top: 4px; }
+
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+  h2 { font-size: 25px; letter-spacing: -0.01em; margin: 0 0 8px; display: flex; align-items: baseline; gap: 12px; }
+  h2 .num {
+    font-family: var(--mono); font-size: 15px; color: var(--accent);
+    border: 1px solid rgba(217,138,61,0.35); border-radius: 8px; padding: 2px 9px; flex: none;
+  }
+  h3 { font-size: 18px; margin: 30px 0 12px; color: var(--accent-soft); }
+  p { margin: 0 0 16px; }
+  .lead { color: var(--text-dim); margin-bottom: 26px; }
+  ul { color: var(--text-dim); padding-left: 20px; }
+  ul li { margin-bottom: 7px; }
+  ul li strong, p strong { color: var(--text); }
+
+  /* tables */
+  .table-scroll { overflow-x: auto; margin: 18px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  thead th { background: var(--surface-2); text-align: left; padding: 12px 16px; font-weight: 600; color: var(--accent-soft); border-bottom: 1px solid var(--border); white-space: nowrap; }
+  tbody td { padding: 11px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,0.02); }
+  td.c, th.c { text-align: center; font-family: var(--mono); white-space: nowrap; }
+  .good { color: var(--good); font-weight: 600; }
+  .bad { color: var(--bad); font-weight: 600; }
+
+  code, .mono { font-family: var(--mono); font-size: 0.9em; }
+  :not(pre) > code { background: var(--surface-2); border: 1px solid var(--border); border-radius: 5px; padding: 1px 6px; color: var(--accent-soft); }
+
+  pre {
+    background: #0c0e13;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: #cdd3df;
+    margin: 18px 0;
+  }
+  pre .add { color: var(--good); }
+  pre .del { color: var(--bad); }
+  pre .cmt { color: #6b7280; }
+  pre .hl  { color: var(--accent-soft); }
+  pre .s   { color: #e2b04a; font-weight: 700; }   /* S lock */
+  pre .x   { color: var(--bad); font-weight: 700; } /* X lock */
+
+  .callout {
+    background: linear-gradient(135deg, rgba(217,138,61,0.10), rgba(217,138,61,0.02));
+    border: 1px solid rgba(217,138,61,0.30);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px; padding: 18px 22px; margin: 22px 0;
+  }
+  .callout strong { color: var(--accent-soft); }
+  .callout.bad { background: linear-gradient(135deg, rgba(226,104,95,0.10), rgba(226,104,95,0.02)); border-color: rgba(226,104,95,0.35); border-left-color: var(--bad); }
+  .callout.bad strong { color: var(--bad); }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin: 18px 0; font-family: var(--mono); font-size: 14px; }
+  .flow .node { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 13px; white-space: nowrap; }
+  .flow .node.hl { border-color: var(--accent); color: var(--accent-soft); box-shadow: 0 0 0 1px rgba(217,138,61,0.25); }
+  .flow .node.danger { border-color: var(--bad); color: var(--bad); }
+  .flow .arr { color: var(--accent); font-weight: 700; }
+  .flow .plus { color: var(--text-dim); font-weight: 700; }
+
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+  .ba .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .ba .card.opt1 { border-top: 3px solid var(--text-dim); }
+  .ba .card.opt2 { border-top: 3px solid var(--good); }
+  .ba .card h4 { margin: 0 0 12px; font-size: 15px; }
+  .ba .card .tag { font-size: 12px; font-family: var(--mono); padding: 2px 8px; border-radius: 6px; margin-left: 8px; }
+  .ba .opt2 .tag { background: rgba(91,189,114,0.15); color: var(--good); border: 1px solid rgba(91,189,114,0.4); }
+  .ba .opt1 .tag { background: var(--surface-2); color: var(--text-dim); border: 1px solid var(--border); }
+  .ba .card .pros, .ba .card .cons { font-size: 14px; margin-top: 10px; }
+  .ba .card .pros b { color: var(--good); }
+  .ba .card .cons b { color: var(--bad); }
+
+  footer { padding: 48px 0 64px; color: var(--text-dim); font-size: 14px; text-align: center; }
+  .quote { font-size: 18px; line-height: 1.7; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 32px; margin: 0 0 28px; position: relative; }
+  .quote::before { content: "“"; font-size: 60px; color: var(--accent); position: absolute; top: -6px; left: 16px; opacity: 0.35; }
+
+  @media (max-width: 640px) { .ba { grid-template-columns: 1fr; } section { padding: 40px 0; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Concurrency Debugging · 나눔터 Wallet</span>
+    <h1>다중 지갑 락 데드락<br>진단부터 해결까지</h1>
+    <p class="sub">
+      충전식 지갑의 lazy 생성(<code>INSERT IGNORE</code>)에서 발생한 <strong>S락 → X락 lock upgrade deadlock</strong>을
+      InnoDB 데드락 로그 분석으로 추적하고, 도메인을 바로잡아 <strong>회원가입 시 지갑 eager 생성</strong>으로 근본 해결했다.
+      두 지갑 X락은 순서 통일로 막고, Testcontainers 동시성 테스트로 회귀를 방지했다.
+    </p>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">동시 정산 데드락</div>
+        <div class="val">N <span class="arrow">→</span> 0</div>
+        <div class="delta">회귀 테스트로 고정</div>
+      </div>
+      <div class="kpi">
+        <div class="label">결정적 단서</div>
+        <div class="val" style="font-size:18px; line-height:1.4">HOLDS: lock mode S<br>WAITING: X</div>
+        <div class="delta">InnoDB 로그에서 포착</div>
+      </div>
+      <div class="kpi">
+        <div class="label">근본 해결</div>
+        <div class="val" style="font-size:18px">eager 생성</div>
+        <div class="delta">member ⇒ wallet 불변식</div>
+      </div>
+      <div class="kpi">
+        <div class="label">검증 환경</div>
+        <div class="val" style="font-size:18px">Testcontainers<br>MySQL 8.4</div>
+        <div class="delta">H2 불가 · 실 DB 재현</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="env">
+    <h2><span class="num">00</span> 환경</h2>
+    <p class="lead">락·데드락은 실제 MySQL InnoDB에서만 재현되므로 H2 대신 Testcontainers를 사용했다.</p>
+    <div class="table-scroll">
+      <table>
+        <tbody>
+          <tr><td style="width:160px">DB</td><td>MySQL 8.4 (InnoDB)</td></tr>
+          <tr><td>테스트</td><td>Testcontainers (MySQL) — H2는 방언·락 동작 차이로 데드락 재현 불가</td></tr>
+          <tr><td>동시성 유도</td><td>스레드 2개를 동시 출발(<code>CountDownLatch</code>)시켜 인터리빙 강제</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="background">
+    <h2><span class="num">01</span> 배경</h2>
+    <p>수수료 정산·환불 이슈를 처리하며 <strong>충전식(예치금) 지갑</strong>으로 전환했다. 지갑은 회원과 1:1 관계라 <strong>원칙적으로는 회원가입 시점에 생성하는 것이 정석</strong>이지만, 지갑이 <strong>후행 기능으로 추가</strong>되면서 기존 회원 데이터 백필·회원가입 로직 수정 부담 때문에 <strong>충전·조회 시점에 없으면 생성하는 lazy 방식</strong>으로 구현됐다.</p>
+    <p>이 "없으면 생성"을 <code>INSERT IGNORE</code>로 처리했는데, 이 구문이 <strong>이미 존재하는 행에 대해 중복 검사 중 S락(공유 락)을 획득</strong>한다는 점이 이후 데드락의 불씨가 됐다.</p>
+  </section>
+
+  <section id="attempt1">
+    <h2><span class="num">02</span> 1차 시도 — X락 순서 정렬</h2>
+    <p>거래 정산(<code>settleTrade</code>)은 구매자·판매자 <strong>두 지갑을 함께 잠근다.</strong> 그런데 락 순서가 <code>buyer → seller</code>로 고정돼 있어, 두 거래가 서로 반대 방향이면 락 순서가 엇갈린다.</p>
+    <div class="flow">
+      <span class="node">거래 A (buyer=2, seller=3)</span><span class="arr">→</span><span class="node">2 → 3 락</span>
+      <span class="plus" style="margin:0 8px">|</span>
+      <span class="node">거래 B (buyer=3, seller=2)</span><span class="arr">→</span><span class="node">3 → 2 락</span>
+      <span class="arr">⇒</span><span class="node danger">서로 상대 행 대기 · 데드락</span>
+    </div>
+    <p><strong>1차 가설:</strong> "<code>FOR UPDATE</code>(X락) 순서가 엇갈려서다." → 락을 항상 <code>member_id</code> 오름차순으로 정렬해 해결 시도.</p>
+<pre><span class="cmt">// 두 지갑을 함께 잠글 때 항상 member_id 오름차순 — 락 순서를 고정해 사이클 차단</span>
+private void lockWalletsInOrder(Long memberIdA, Long memberIdB) {
+    long first  = Math.min(memberIdA, memberIdB);
+    long second = Math.max(memberIdA, memberIdB);
+    lockWallet(first);
+    lockWallet(second);
+}</pre>
+  </section>
+
+  <section id="twist">
+    <h2><span class="num">03</span> 반전 — 고쳤는데도 데드락이 계속 났다</h2>
+    <p>X락 순서를 정렬했는데도 동시성 테스트(<code>WalletConcurrencyTest</code>)가 <strong>계속 실패</strong>했다.</p>
+<pre>expected: 0
+ but was: 1     <span class="cmt">// 데드락이 여전히 발생</span></pre>
+    <div class="callout bad">
+      "내가 아는 락(<code>FOR UPDATE</code>) 말고 <strong>다른 락</strong>이 끼어들었다"고 판단.
+      추측을 멈추고 <strong>InnoDB 로그</strong>를 봤다.
+    </div>
+  </section>
+
+  <section id="trace">
+    <h2><span class="num">04</span> 추적 — InnoDB 데드락 로그 분석</h2>
+    <p class="lead"><code>SHOW ENGINE INNODB STATUS</code>의 <code>LATEST DETECTED DEADLOCK</code> 섹션에서 결정적 단서를 찾았다.</p>
+<pre>*** (1) HOLDS THE LOCK(S):
+... `test`.`wallet` ... <span class="s">lock mode S</span>   <span class="cmt">← ❗ X락만 썼는데 S락을 쥐고 있다</span>
+*** (1) WAITING FOR THIS LOCK TO BE GRANTED:
+... `test`.`wallet` ... <span class="x">lock_mode X</span> ... waiting   <span class="cmt">← 같은 행을 X로 승격하려다 대기</span>
+
+*** (2) HOLDS THE LOCK(S):     ... <span class="s">lock mode S</span>
+*** (2) WAITING ...:           ... <span class="x">lock_mode X</span> ... waiting
+*** WE ROLL BACK TRANSACTION (2)   <span class="cmt">← InnoDB가 victim 자동 롤백 (에러 1213)</span></pre>
+
+    <h3>로그 읽는 법 (핵심 4가지)</h3>
+    <ul>
+      <li><code>HOLDS</code> = 이미 쥔 락 / <code>WAITING</code> = 못 얻어 대기 중인 락</li>
+      <li><strong><code>lock mode S</code></strong> = 공유 락 / <strong><code>lock_mode X</code></strong> = 배타 락(<code>FOR UPDATE</code>)</li>
+      <li>행 식별: <code>hex …0002</code> = <code>member_id=2</code>, <code>…0003</code> = <code>member_id=3</code> (InnoDB가 부호비트를 뒤집어 저장)</li>
+      <li><code>WE ROLL BACK TRANSACTION (2)</code> = 희생자</li>
+    </ul>
+    <div class="callout">
+      <strong>"어?" 포인트 —</strong> 내 코드엔 <code>FOR UPDATE</code>(X락)밖에 없는데 <strong>HOLDS가 S락</strong>이다.
+      두 트랜잭션이 <strong>S락을 쥔 채 같은 행을 X락으로 승격하려다 상호 대기</strong> → 전형적인 <strong>lock upgrade deadlock</strong>.
+    </div>
+  </section>
+
+  <section id="rootcause">
+    <h2><span class="num">05</span> 근본 원인 — lazy 생성의 INSERT IGNORE</h2>
+    <p>"S락을 누가 거나?"를 역추적했다. <code>settleTrade</code> → <code>ensureWallet</code> → <code>INSERT IGNORE</code>.</p>
+    <div class="flow" style="line-height:2.2">
+      <span class="node">지갑 lazy 생성</span><span class="arr">→</span>
+      <span class="node">settleTrade마다 ensureWallet</span><span class="arr">→</span>
+      <span class="node hl">INSERT IGNORE (기존 행 → S락)</span><span class="arr">→</span>
+      <span class="node">FOR UPDATE 엇갈린 X 승격</span><span class="arr">→</span>
+      <span class="node danger">데드락</span>
+    </div>
+    <p>즉 1차에서 <code>FOR UPDATE</code>만 정렬했어도, <strong>그 위에서 <code>INSERT IGNORE</code>가 이미 엇갈린 S락을 깔아놔서</strong> 데드락이 계속 났던 것이다.</p>
+
+    <h3>S락 승격 데드락 재현 — 세션 인터리빙 (옛 코드 그대로)</h3>
+    <p class="lead">세션 A = 거래(buyer 2, seller 3) / 세션 B = 거래(buyer 3, seller 2). buyer 먼저 잠금.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th class="c">순서</th><th>세션 A (2→3)</th><th>세션 B (3→2)</th></tr></thead>
+        <tbody>
+          <tr><td class="c">0</td><td><code>SET autocommit=0;</code></td><td><code>SET autocommit=0;</code></td></tr>
+          <tr><td class="c">①</td><td><code>INSERT IGNORE ... (2,...)</code> → <span class="s">S락 2</span></td><td></td></tr>
+          <tr><td class="c">②</td><td></td><td><code>INSERT IGNORE ... (3,...)</code> → <span class="s">S락 3</span></td></tr>
+          <tr><td class="c">③</td><td><code>INSERT IGNORE ... (3,...)</code> → <span class="s">S락 3</span> (공존 OK)</td><td></td></tr>
+          <tr><td class="c">④</td><td></td><td><code>INSERT IGNORE ... (2,...)</code> → <span class="s">S락 2</span> (공존 OK)</td></tr>
+          <tr><td class="c">⑤</td><td><code>SELECT ... member_id=2 FOR UPDATE;</code> ← <span class="bad">멈춤</span> (B의 S락 2)</td><td></td></tr>
+          <tr><td class="c">⑥</td><td></td><td><code>SELECT ... member_id=3 FOR UPDATE;</code> ← <span class="bad">💥 1213</span> (A의 S락 3)</td></tr>
+          <tr><td class="c">—</td><td><code>ROLLBACK;</code></td><td><code>ROLLBACK;</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>두 세션이 같은 두 행에 <strong>S락을 공존시켜 둔 상태</strong>에서 서로 X락 승격을 시도하니, 어느 쪽도 상대의 S락 때문에 승격할 수 없어 사이클이 닫힌다.</p>
+  </section>
+
+  <section id="fix">
+    <h2><span class="num">06</span> 근본 해결 — 회원가입 시 지갑 eager 생성</h2>
+    <p class="lead">임시방편(순서 통일+스킵) 대신, 데드락의 뿌리인 <code>INSERT IGNORE</code> 자체가 존재하지 않도록 도메인 설계를 바로잡았다.</p>
+
+    <p>데드락의 원료인 S락은 <strong>"이미 있는 지갑에 <code>INSERT IGNORE</code>를 또 실행"</strong>해서 생겼다. 그렇다면 애초에 지갑이 항상 존재하게 만들면 <code>INSERT IGNORE</code> 자체가 필요 없어진다. 지갑은 회원과 <strong>1:1</strong>이므로, 원래 도메인적으로 옳은 위치는 <strong>회원가입 시점</strong>이다.</p>
+
+    <h3>① 회원 생성 트랜잭션에서 지갑을 함께 생성 + 기존 회원 백필</h3>
+<pre>@Transactional
+public Member create(String email, String encodedPassword, String nickname) {
+    <span class="cmt">// ...중복 검증 동일...</span>
+    Member member = Member.createUser(email, encodedPassword, nickname);
+    memberMapper.insert(member);
+    <span class="add">walletService.createWallet(member.getMemberId());</span>  <span class="cmt">// 같은 트랜잭션에서 지갑 보장 (member ⇒ wallet 불변식)</span>
+    return member;
+}</pre>
+<pre><span class="cmt">-- V10__backfill_wallet.sql : 기존 회원(시드 admin 포함)에 지갑 백필</span>
+INSERT INTO wallet (member_id, available, held, version)
+SELECT m.member_id, 0, 0, 0
+FROM member m
+WHERE NOT EXISTS (SELECT 1 FROM wallet w WHERE w.member_id = m.member_id);</pre>
+    <p>이로써 <strong>"회원이 존재하면 지갑도 반드시 존재한다"</strong>는 불변식이 생기고, 런타임의 <code>ensureWallet</code>/<code>INSERT IGNORE</code>를 <strong>전면 제거</strong>한다 → <strong>S락이 생길 자리가 사라진다.</strong></p>
+
+    <h3>② 정산은 X락 순서 통일만 남는다 (S락 원인 소멸)</h3>
+<pre>@Transactional
+public void settleTrade(Long buyerId, Long sellerId, Long amount, Long tradeId) {
+    validateAmount(amount);
+    <span class="del">// ensureWalletsInOrder(...)  ← INSERT IGNORE 제거로 더 이상 불필요</span>
+    <span class="cmt">// 두 지갑 X락은 항상 member_id 오름차순 — X-X 교차 데드락 방지</span>
+    <span class="add">lockWalletsInOrder(buyerId, sellerId);</span>
+    ensureUpdated(walletMapper.settleToSeller(buyerId, sellerId, amount));
+    insertLedger(buyerId, PointLedger.Type.SETTLE, amount, "TRADE", tradeId);
+    insertLedger(sellerId, PointLedger.Type.SETTLE, amount, "TRADE", tradeId);
+}</pre>
+
+    <div class="callout">
+      <strong>핵심 — eager 생성은 S락만 없앤다.</strong> 두 지갑을 동시에 <code>FOR UPDATE</code>하는 정산에서는,
+      거래 방향이 엇갈리면 <strong>X-X 교차 데드락</strong>이 여전히 가능하다.
+      그래서 <strong><code>lockWalletsInOrder</code>(member_id 오름차순)는 그대로 유지</strong>한다.
+      즉 <em>S락 원인은 eager 생성으로, X락 교차는 순서 통일로</em> — 두 축을 나눠서 막는다.
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>데드락 축</th><th>원인</th><th>해결 수단</th></tr></thead>
+        <tbody>
+          <tr><td>S락 → X락 승격</td><td>이미 있는 지갑에 <code>INSERT IGNORE</code> → S락 공존</td><td class="good">eager 생성 (INSERT IGNORE 자체 제거)</td></tr>
+          <tr><td>X락 ↔ X락 교차</td><td>두 지갑을 거래 방향대로 엇갈리게 잠금</td><td class="good">순서 통일 (member_id 오름차순)</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="verify">
+    <h2><span class="num">07</span> 검증 — 데드락을 숫자로 측정</h2>
+    <p>MySQL은 데드락 시 <strong>1213</strong>을 반환하고, Spring은 이를 <strong><code>PessimisticLockingFailureException</code></strong>으로 변환해 던진다. 이 점을 이용해 동시 정산 중 발생한 데드락을 catch에서 카운트했다.</p>
+<pre>AtomicInteger deadlocks = new AtomicInteger();
+try {
+    walletService.settleTrade(buyerId, sellerId, 1_000L, null);
+} catch (PessimisticLockingFailureException e) {   <span class="cmt">// MySQL 1213</span>
+    deadlocks.incrementAndGet();
+}
+<span class="cmt">// 동시 실행 후 판정</span>
+assertThat(deadlocks.get()).isZero();   <span class="cmt">// 0 → 해결 / 1+ → 미해결</span></pre>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>시점</th><th class="c">deadlocks</th><th>판정</th></tr></thead>
+        <tbody>
+          <tr><td>수정 전</td><td class="c bad">1</td><td>테스트 실패 — <code>lock mode S</code> 로그로 원인 확인</td></tr>
+          <tr><td>수정 후</td><td class="c good">0</td><td class="good">데드락 N → 0</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><code>WalletConcurrencyTest</code>를 CI에 포함해, 향후 누가 락 순서를 깨뜨리면 자동으로 빨갛게 잡히도록 <strong>회귀를 방지</strong>했다. 디버깅 효율을 위해 테스트가 데드락으로 실패하면 <code>SHOW ENGINE INNODB STATUS</code>의 데드락 블록을 자동 출력하도록 심어 두었다.</p>
+  </section>
+
+  <section id="decision">
+    <h2><span class="num">08</span> 두 해결 방안 비교와 의사결정</h2>
+    <div class="ba">
+      <div class="card opt2">
+        <h4>① 지갑 eager 생성<span class="tag">채택</span></h4>
+        <p style="font-size:14px; color:var(--text-dim)">회원가입 트랜잭션에서 지갑을 함께 생성 + 기존 회원은 Flyway 백필 → "회원 ⇒ 지갑 존재" 불변식 보장 → <code>INSERT IGNORE</code> 자체 제거로 S락 원인을 구조적으로 소멸.</p>
+        <p class="pros"><b>장점</b> · 데드락 원인 근본 제거, 도메인 불변식 확보, 호출마다의 불필요한 쓰기·조회 제거, "왜 회원가입 때 안 만드냐" 반론에 그 자체로 답</p>
+        <p class="cons"><b>단점</b> · 회원가입·Flyway 마이그레이션 수정으로 변경 범위 큼, 백필 마이그레이션 1회 검증 필요</p>
+      </div>
+      <div class="card opt1">
+        <h4>② 락 순서 통일 + INSERT IGNORE 스킵<span class="tag">임시안</span></h4>
+        <p style="font-size:14px; color:var(--text-dim)">모든 락 단계를 <code>member_id</code> 오름차순으로 고정 + 존재 선확인으로 <code>INSERT IGNORE</code> 생략. (1차로 적용해 급한 불은 껐던 방식)</p>
+        <p class="pros"><b>장점</b> · 변경 범위가 <code>WalletService</code> 단일 클래스로 국소적, 마이그레이션·회원가입 무수정</p>
+        <p class="cons"><b>단점</b> · <code>INSERT IGNORE</code>의 구조적 함정 잔존 → 락 순서 규칙을 개발자가 지속 준수해야 하는 암묵적 컨벤션 의존</p>
+      </div>
+    </div>
+    <div class="callout">
+      <strong>의사결정 —</strong> 임시안(②)으로 급한 불을 끈 뒤, <strong>도메인적으로 옳은 근본 해결(①)을 최종 채택</strong>했다.
+      지갑은 회원과 1:1이므로 <strong>회원가입 시 생성하는 것이 정석</strong>이고, 이렇게 하면 <code>INSERT IGNORE</code>가 사라져 S락 데드락의 뿌리가 제거된다.
+      남은 두 지갑 X락 교차는 <code>lockWalletsInOrder</code>로 막고, <strong>Testcontainers 동시성 테스트(<code>settleTrade</code> 거래 방향 엇갈림)를 CI에 두어 회귀를 방지</strong>했다.
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2><span class="num">09</span> 정리</h2>
+    <div class="table-scroll">
+      <table>
+        <tbody>
+          <tr><td style="width:90px"><strong>증상</strong></td><td>X락 순서 정렬 후에도 데드락 지속</td></tr>
+          <tr><td><strong>단서</strong></td><td>InnoDB 로그의 <code>HOLDS: lock mode S</code> + <code>WAITING: lock_mode X</code></td></tr>
+          <tr><td><strong>원인</strong></td><td>lazy 생성 → <code>INSERT IGNORE</code>의 S락 승격(lock upgrade deadlock)</td></tr>
+          <tr><td><strong>임시</strong></td><td>락 순서 통일 + 존재 선확인으로 <code>INSERT IGNORE</code> 스킵 (급한 불 끄기)</td></tr>
+          <tr><td><strong>근본</strong></td><td>회원가입 시 지갑 eager 생성 + Flyway 백필 → <code>INSERT IGNORE</code> 제거로 S락 원인 소멸</td></tr>
+          <tr><td><strong>유지</strong></td><td>두 지갑 X락은 <code>lockWalletsInOrder</code>(member_id 오름차순)로 교차 데드락 방지</td></tr>
+          <tr><td><strong>결과</strong></td><td class="good">데드락 N → 0, Testcontainers 회귀 테스트로 고정</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="quote">
+      X락 순서를 정렬했는데도 데드락이 계속 나, InnoDB의 <code>LATEST DETECTED DEADLOCK</code> 로그를 분석했습니다.
+      두 트랜잭션이 <code>lock mode S</code>로 같은 행을 쥔 채 <code>lock_mode X</code>로 승격하려다 충돌하는 걸 확인했고,
+      추적하니 lazy 생성의 <code>INSERT IGNORE</code>가 S락의 원인이었습니다. 임시로 막은 뒤,
+      지갑은 회원과 1:1이라는 도메인 본질에 맞춰 <strong>회원가입 시 eager 생성</strong>으로 <code>INSERT IGNORE</code>를 없애 근본 해결했고,
+      남은 두 지갑 X락은 <code>member_id</code> 오름차순 정렬로 막아 데드락을 0으로 만들었습니다.
+    </div>
+    나눔터 · 다중 지갑 락 데드락 개선 · 최태선
+  </div>
+</footer>
+
+</body>
+</html>

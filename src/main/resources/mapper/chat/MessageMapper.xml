@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.chat.repository.MessageMapper">
+
+	<resultMap id="MessageResultMap" type="com.ssafy.nanum.chat.domain.Message">
+		<id property="messageId" column="message_id"/>
+		<result property="chatRoomId" column="chat_room_id"/>
+		<result property="senderId" column="sender_id"/>
+		<result property="content" column="content"/>
+		<result property="messageType" column="message_type"/>
+		<result property="deletedAt" column="deleted_at"/>
+		<result property="createdAt" column="created_at"/>
+		<association property="location" javaType="com.ssafy.nanum.chat.domain.MessageLocation" notNullColumn="location_name">
+			<id property="messageId" column="location_message_id"/>
+			<result property="name" column="location_name"/>
+			<result property="address" column="location_address"/>
+			<result property="latitude" column="location_latitude"/>
+			<result property="longitude" column="location_longitude"/>
+			<result property="provider" column="location_provider"/>
+			<result property="placeId" column="location_place_id"/>
+		</association>
+	</resultMap>
+
+	<sql id="MessageColumns">
+		m.message_id,
+		m.chat_room_id,
+		m.sender_id,
+		m.content,
+		m.message_type,
+		m.deleted_at,
+		m.created_at,
+		ml.message_id AS location_message_id,
+		ml.name AS location_name,
+		ml.address AS location_address,
+		ml.latitude AS location_latitude,
+		ml.longitude AS location_longitude,
+		ml.provider AS location_provider,
+		ml.place_id AS location_place_id
+	</sql>
+
+	<insert id="insert" parameterType="com.ssafy.nanum.chat.domain.Message"
+			useGeneratedKeys="true" keyProperty="messageId">
+		INSERT INTO message (
+			chat_room_id,
+			sender_id,
+			content,
+			message_type
+		) VALUES (
+			#{chatRoomId},
+			#{senderId},
+			#{content},
+			#{messageType}
+		)
+	</insert>
+
+	<insert id="insertLocation" parameterType="com.ssafy.nanum.chat.domain.MessageLocation">
+		INSERT INTO message_location (
+			message_id,
+			name,
+			address,
+			latitude,
+			longitude,
+			provider,
+			place_id
+		) VALUES (
+			#{messageId},
+			#{name},
+			#{address},
+			#{latitude},
+			#{longitude},
+			#{provider},
+			#{placeId}
+		)
+	</insert>
+
+	<select id="findById" resultMap="MessageResultMap">
+		SELECT
+			<include refid="MessageColumns"/>
+		FROM message m
+		LEFT JOIN message_location ml ON ml.message_id = m.message_id
+		WHERE m.message_id = #{messageId}
+	</select>
+
+	<select id="findLatestMessageId" resultType="long">
+		SELECT message_id
+		FROM message
+		WHERE chat_room_id = #{chatRoomId}
+			AND deleted_at IS NULL
+		ORDER BY message_id DESC
+		LIMIT 1
+	</select>
+
+	<select id="listByRoom" resultMap="MessageResultMap">
+		SELECT
+			<include refid="MessageColumns"/>
+		FROM (
+			SELECT
+				m.message_id,
+				m.chat_room_id,
+				m.sender_id,
+				m.content,
+				m.message_type,
+				m.deleted_at,
+				m.created_at
+			FROM message m
+			WHERE m.chat_room_id = #{chatRoomId}
+				AND m.deleted_at IS NULL
+				<if test="cursor != null">
+					AND m.message_id <![CDATA[<]]> #{cursor}
+				</if>
+			ORDER BY m.message_id DESC
+			LIMIT #{size}
+		) m
+		LEFT JOIN message_location ml ON ml.message_id = m.message_id
+		ORDER BY m.message_id ASC
+	</select>
+
+	<select id="listByRoomAfter" resultMap="MessageResultMap">
+		SELECT
+			<include refid="MessageColumns"/>
+		FROM message m
+		LEFT JOIN message_location ml ON ml.message_id = m.message_id
+		WHERE m.chat_room_id = #{chatRoomId}
+			AND m.deleted_at IS NULL
+			AND m.message_id <![CDATA[>]]> #{afterMessageId}
+		ORDER BY m.message_id ASC
+		LIMIT #{size}
+	</select>
+
+</mapper>

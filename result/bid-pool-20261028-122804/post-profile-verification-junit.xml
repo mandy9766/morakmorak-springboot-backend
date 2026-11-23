@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ssafy.nanum.auction.benchmark.AuctionBidPoolDiagnosticTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-28T03:33:21.273Z" hostname="DESKTOP-MR7IIH9" time="38.38">
+  <properties/>
+  <testcase name="tracePoolWaitsToMysqlAndCompareRedisGate()" classname="com.ssafy.nanum.auction.benchmark.AuctionBidPoolDiagnosticTest" time="27.017"/>
+  <system-out><![CDATA[2026-10-28T12:33:21.280+09:00  INFO 44908 --- [nanum] [    Test worker] tc.mysql:8.4                             : Creating container for image: mysql:8.4
+2026-10-28T12:33:21.357+09:00  INFO 44908 --- [nanum] [    Test worker] tc.mysql:8.4                             : Container mysql:8.4 is starting: ba345fa8ba89c107ba142f3bcb05963a4d9342e87f15e0f428993f309b81d51b
+2026-10-28T12:33:21.539+09:00  INFO 44908 --- [nanum] [    Test worker] tc.mysql:8.4                             : Waiting for database connection to become available at jdbc:mysql://localhost:49975/bid_diagnostic using query 'SELECT 1'
+2026-10-28T12:33:28.670+09:00  INFO 44908 --- [nanum] [    Test worker] tc.mysql:8.4                             : Container mysql:8.4 started in PT7.3905993S
+2026-10-28T12:33:28.670+09:00  INFO 44908 --- [nanum] [    Test worker] tc.mysql:8.4                             : Container is started (JDBC URL: jdbc:mysql://localhost:49975/bid_diagnostic)
+2026-10-28T12:33:28.671+09:00  INFO 44908 --- [nanum] [    Test worker] tc.redis:7.4.11                          : Creating container for image: redis:7.4.11
+2026-10-28T12:33:28.724+09:00  INFO 44908 --- [nanum] [    Test worker] tc.redis:7.4.11                          : Container redis:7.4.11 is starting: baaead0256aac20eb56f54b5f1562b316d6040fab60e4c60c4d4528262a7deab
+2026-10-28T12:33:28.961+09:00  INFO 44908 --- [nanum] [    Test worker] tc.redis:7.4.11                          : Container redis:7.4.11 started in PT0.2901253S
+2026-10-28T12:33:28.996+09:00  INFO 44908 --- [nanum] [    Test worker] o.s.m.s.b.SimpleBrokerMessageHandler     : Stopping...
+2026-10-28T12:33:28.996+09:00  INFO 44908 --- [nanum] [    Test worker] o.s.m.s.b.SimpleBrokerMessageHandler     : BrokerAvailabilityEvent[available=false, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@1c0697c9]]
+2026-10-28T12:33:28.996+09:00  INFO 44908 --- [nanum] [    Test worker] o.s.m.s.b.SimpleBrokerMessageHandler     : Stopped.
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-10-28T12:33:30.044+09:00  WARN 44908 --- [nanum] [    Test worker] o.f.c.internal.database.base.Database    : Using MySQL 8.4 which is newer than the version Flyway has been verified with. The latest verified version of MySQL is 8.1.
+2026-10-28T12:33:32.377+09:00  WARN 44908 --- [nanum] [    Test worker] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 7804aefe-4d48-469f-ad1e-baa85eb9ec35
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-10-28T12:33:32.631+09:00  WARN 44908 --- [nanum] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-10-28T12:33:32.631+09:00  WARN 44908 --- [nanum] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+BID_DIAGNOSTIC output=C:\Users\SSAFY\Desktop\morka\morak\nanum\result\bid-pool-20261028-123332
+BID_DIAGNOSTIC {"name":"warmup-mysql","auctionId":1,"startedAt":"2026-10-28T03:33:36.923668Z","vus":30,"offeredLoadSeconds":4,"completionMs":4583,"bid":{"maxMs":879.6038,"p99Ms":871.067,"p50Ms":647.1352,"statuses":{"400:BID_PRICE_INVALID":36,"200:OK":177},"count":213,"p95Ms":826.5679},"list":{"maxMs":468.4825,"p99Ms":468.4825,"p50Ms":360.4634,"statuses":{"200:OK":20},"count":20,"p95Ms":452.186},"bidSuccess":{"maxMs":879.6038,"p99Ms":878.2422,"p50Ms":665.8229,"statuses":{"200:OK":177},"count":177,"p95Ms":832.1219},"bidRejected":{"maxMs":719.4972,"p99Ms":719.4972,"p50Ms":362.4206,"statuses":{"400:BID_PRICE_INVALID":36},"count":36,"p95Ms":700.8941},"bidsPerSecondIncludingRejections":46.47610735326205,"peakActive":10,"peakPending":22,"poolSamples":184,"saturatedSamples":167,"firstPoolSaturation":{"at":"2026-10-28T03:33:37.095040100Z","elapsedMs":187,"active":10,"idle":0,"total":10,"max":10,"pending":20},"firstDatabaseInspectionAt":"2026-10-28T03:33:37.531643300Z","maxAuctionLockWaiters":9,"mysqlSnapshots":8,"serverErrors":0,"transportErrors":0,"observerErrors":0}
+BID_DIAGNOSTIC {"name":"warmup-redis","auctionId":2,"startedAt":"2026-10-28T03:33:41.577756800Z","vus":30,"offeredLoadSeconds":4,"completionMs":4134,"bid":{"maxMs":194.6899,"p99Ms":191.3006,"p50Ms":163.9865,"statuses":{"200:OK":72,"400:BID_PRICE_INVALID":50,"409:AUCTION_BID_BUSY":663},"count":785,"p95Ms":175.2544},"list":{"maxMs":35.4648,"p99Ms":35.4648,"p50Ms":11.8939,"statuses":{"200:OK":68},"count":68,"p95Ms":16.8337},"bidSuccess":{"maxMs":76.0811,"p99Ms":76.0811,"p50Ms":53.0721,"statuses":{"200:OK":72},"count":72,"p95Ms":67.3317},"bidRejected":{"maxMs":194.6899,"p99Ms":191.3006,"p50Ms":164.6402,"statuses":{"400:BID_PRICE_INVALID":50,"409:AUCTION_BID_BUSY":663},"count":713,"p95Ms":175.4264},"bidsPerSecondIncludingRejections":189.88872762457666,"peakActive":10,"peakPending":4,"poolSamples":166,"saturatedSamples":4,"firstPoolSaturation":{"at":"2026-10-28T03:33:41.599968200Z","elapsedMs":40,"active":10,"idle":0,"total":10,"max":10,"pending":4},"firstDatabaseInspectionAt":"2026-10-28T03:33:41.684630Z","maxAuctionLockWaiters":0,"mysqlSnapshots":9,"serverErrors":0,"transportErrors":0,"observerErrors":0}
+BID_DIAGNOSTIC {"name":"run1-mysql","auctionId":3,"startedAt":"2026-10-28T03:33:45.799111100Z","vus":200,"offeredLoadSeconds":5,"completionMs":8527,"bid":{"maxMs":4106.679,"p99Ms":4081.1158,"p50Ms":1506.1904,"statuses":{"400:BID_PRICE_INVALID":321,"200:OK":349},"count":670,"p95Ms":3930.8632},"list":{"maxMs":2193.8481,"p99Ms":2193.8481,"p50Ms":772.8586,"statuses":{"200:OK":11},"count":11,"p95Ms":2193.8481},"bidSuccess":{"maxMs":4106.679,"p99Ms":4093.8611,"p50Ms":3226.0031,"statuses":{"200:OK":349},"count":349,"p95Ms":4038.7699},"bidRejected":{"maxMs":4019.7204,"p99Ms":3887.0541,"p50Ms":1037.7655,"statuses":{"400:BID_PRICE_INVALID":321},"count":321,"p95Ms":1539.3551},"bidsPerSecondIncludingRejections":78.57394159727924,"peakActive":10,"peakPending":192,"poolSamples":342,"saturatedSamples":327,"firstPoolSaturation":{"at":"2026-10-28T03:33:45.865803200Z","elapsedMs":90,"active":10,"idle":0,"total":10,"max":10,"pending":123},"firstDatabaseInspectionAt":"2026-10-28T03:33:45.895318500Z","maxAuctionLockWaiters":9,"mysqlSnapshots":17,"serverErrors":0,"transportErrors":0,"observerErrors":0}
+BID_DIAGNOSTIC {"name":"run1-redis","auctionId":4,"startedAt":"2026-10-28T03:33:54.392685900Z","vus":200,"offeredLoadSeconds":5,"completionMs":5198,"bid":{"maxMs":330.8216,"p99Ms":309.7776,"p50Ms":218.4894,"statuses":{"409:AUCTION_BID_BUSY":4551,"200:OK":44},"count":4595,"p95Ms":273.4864},"list":{"maxMs":133.5592,"p99Ms":133.5592,"p50Ms":67.8745,"statuses":{"200:OK":60},"count":60,"p95Ms":107.7728},"bidSuccess":{"maxMs":277.9074,"p99Ms":277.9074,"p50Ms":175.123,"statuses":{"200:OK":44},"count":44,"p95Ms":255.7721},"bidRejected":{"maxMs":330.8216,"p99Ms":309.7776,"p50Ms":218.6416,"statuses":{"409:AUCTION_BID_BUSY":4551},"count":4551,"p95Ms":273.5065},"bidsPerSecondIncludingRejections":883.9938437860715,"peakActive":10,"peakPending":174,"poolSamples":209,"saturatedSamples":192,"firstPoolSaturation":{"at":"2026-10-28T03:33:54.405663800Z","elapsedMs":39,"active":10,"idle":0,"total":10,"max":10,"pending":3},"firstDatabaseInspectionAt":"2026-10-28T03:33:54.482417300Z","maxAuctionLockWaiters":0,"mysqlSnapshots":11,"serverErrors":0,"transportErrors":0,"observerErrors":0}
+2026-10-28T12:33:59.657+09:00  WARN 44908 --- [nanum] [    Test worker] o.j.j.e.d.AbstractExtensionContext       : Type implements CloseableResource but not AutoCloseable: org.testcontainers.junit.jupiter.TestcontainersExtension$StoreAdapter
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

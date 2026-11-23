@@ -1,0 +1,25 @@
+{
+  "artificialTransactionDelay" : false,
+  "comparison" : "same HTTP endpoint; baseline removes only Redis AOP advisor; DB FOR UPDATE retained",
+  "readerVus" : 2,
+  "timezone" : "Asia/Seoul",
+  "scheduledJobsEnabled" : false,
+  "seconds" : 5,
+  "hikariSampleMs" : 25,
+  "databaseObserver" : "dedicated root connection outside application pool",
+  "startedAt" : "2026-10-28T03:33:36.880063600Z",
+  "databaseSampleMs" : 500,
+  "logicalProcessors" : 22,
+  "mysqlImage" : "mysql:8.4",
+  "redisImage" : "redis:7.4.11",
+  "os" : "Windows 11",
+  "readerThinkTimeMs" : 100,
+  "repeats" : 1,
+  "poolMax" : 10,
+  "mysql" : [ {
+    "version" : "8.4.13",
+    "performance_schema" : "1"
+  } ],
+  "vus" : 200,
+  "java" : "17.0.19"
+}

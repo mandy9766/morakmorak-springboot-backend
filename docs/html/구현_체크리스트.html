@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>구현 체크리스트 — 나눔터</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Malgun Gothic','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;line-height:1.75;color:#2c2c2c;background:#f4f3ef}
+a{color:#7a5c1e;text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Layout */
+.layout{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{width:250px;flex-shrink:0;background:#1e1e1e;color:#ccc;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100}
+.sb-title{padding:20px 18px 14px;font-size:13px;font-weight:700;color:#f0c040;border-bottom:1px solid #333;letter-spacing:.03em}
+.sb-sub{padding:14px 18px 4px;font-size:10.5px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.09em}
+.sidebar nav a{display:block;padding:7px 18px;font-size:13px;color:#b0b0b0;transition:background .15s,color .15s}
+.sidebar nav a:hover{background:#2a2a2a;color:#f0c040;text-decoration:none}
+.sidebar nav a.active{background:#2a2a2a;color:#f0c040;border-left:3px solid #f0c040}
+
+/* Main */
+.main{margin-left:250px;flex:1;min-width:0}
+.ph{background:linear-gradient(135deg,#3d3523 0%,#6b5a2e 100%);color:#fff;padding:38px 48px}
+.ph h1{font-size:26px;font-weight:700;margin-bottom:6px}
+.ph .psub{font-size:13px;opacity:.7}
+.content{max-width:920px;padding:40px 48px}
+
+/* Headings */
+h1{font-size:24px;margin:40px 0 14px;color:#1a1a1a;border-bottom:2px solid #c8a84b;padding-bottom:8px}
+h2{font-size:19px;margin:34px 0 12px;color:#2a2a2a;padding-left:12px;border-left:4px solid #c8a84b}
+h3{font-size:16px;margin:26px 0 10px;color:#333;font-weight:700}
+h4{font-size:15px;margin:20px 0 8px;color:#444}
+h5,h6{font-size:14px;margin:16px 0 6px;color:#555}
+p{margin:8px 0}
+
+/* Code */
+code{background:#f0ede6;border:1px solid #d4cfc4;border-radius:3px;padding:1px 5px;font-family:'D2Coding','Consolas','Courier New',monospace;font-size:13px;color:#c0392b}
+.code-block{background:#1a1a1a;border-radius:8px;margin:16px 0;overflow:hidden;border:1px solid #333}
+.code-lang{display:block;background:#262626;color:#888;font-family:monospace;font-size:11px;padding:5px 14px;border-bottom:1px solid #333}
+.code-block pre{padding:16px 18px;overflow-x:auto;margin:0;-webkit-overflow-scrolling:touch}
+.code-block code{background:none;border:none;color:#d4d4d4;font-size:13px;padding:0;line-height:1.6}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:16px 0;border-radius:8px;border:1px solid #ddd8ce}
+table{border-collapse:collapse;width:100%;min-width:400px}
+th{background:#3d3523;color:#f0e8d0;text-align:left;padding:10px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+td{padding:9px 14px;font-size:13px;border-bottom:1px solid #ede8e0;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#faf8f5}
+tr:hover td{background:#f5f0e8}
+
+/* Lists */
+.lst{padding-left:20px;margin:8px 0}
+.lst li{margin:4px 0;line-height:1.7}
+ul.lst{list-style:none;padding-left:0}
+ul.lst>li{padding-left:18px;position:relative}
+ul.lst>li::before{content:'▸';color:#c8a84b;position:absolute;left:0;font-size:12px;top:2px}
+ul.lst li.cb{padding-left:0}
+ul.lst li.cb::before{content:none}
+ol.lst{padding-left:22px}
+
+/* Checkboxes */
+.cb{list-style:none}
+.ci{font-size:15px;margin-right:6px}
+.cb.done{color:#276d30}
+.cb.done .ci{color:#276d30}
+.cb:not(.done) .ci{color:#999}
+
+/* Blockquote */
+blockquote{border-left:4px solid #c8a84b;background:#faf8f2;padding:12px 18px;margin:16px 0;font-size:14px;color:#555;border-radius:0 6px 6px 0;line-height:1.7}
+
+/* HR */
+hr{border:none;border-top:1px solid #ddd;margin:32px 0}
+
+strong{font-weight:700}
+em{font-style:italic}
+
+@media(max-width:768px){.sidebar{display:none}.main{margin-left:0}.content,.ph{padding:24px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-title">🏪 나눔터<br>개발 문서</div>
+    <nav>
+      <div class="sb-sub">문서 목록</div>
+      <a href="index.html">🏠 홈 (인덱스)</a>
+<a href="기능명세서_수정본.html">📋 기능명세서</a>
+<a href="ERD_수정본.html">🗄️ ERD 설계서</a>
+<a href="DDD_설계.html">🏗️ DDD 설계서</a>
+<a href="백엔드_아키텍처.html">⚙️ 백엔드 아키텍처</a>
+<a href="구현_체크리스트.html" class="active">✅ 구현 체크리스트</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <div class="ph">
+      <h1>구현 체크리스트</h1>
+      <div class="psub">나눔·경매 기반 중고거래 플랫폼 — 설계 문서</div>
+    </div>
+    <div class="content">
+<h1 id="백엔드-구현-체크리스트">백엔드 구현 체크리스트</h1>
+<blockquote>본 체크리스트는 <code>기능명세서_수정본.md</code>, <code>ERD_수정본.md</code>, <code>DDD_설계.md</code>, <code>백엔드_아키텍처.md</code> 를 통합해<br>
+실제 구현 단위로 잘게 쪼갠 작업 목록이다.<br>
+각 항목 옆 <code>- [ ]</code> 를 <code>- [x]</code> 로 바꾸면 완료 처리된다.<br>
+우측 라벨은 명세서의 기능 번호(F##), ERD 테이블, 비즈니스 규칙(R##) 을 참조한다.</blockquote>
+<p><strong>설계 방식 (DDD 선택적 적용)</strong></p>
+<ul class="lst">
+<li><strong>핵심 4개 도메인</strong>(경매·나눔·거래·결제): 전술적 DDD. 패키지 <code>controller / application / domain / infrastructure / dto</code>.</li>
+</ul>
+<p>  애그리거트 루트·엔티티·값 객체·도메인 이벤트·리포지토리 인터페이스를 <code>domain/</code> 에, 리포지토리 구현·Mapper를 <code>infrastructure/</code> 에 둔다.</p>
+<ul class="lst">
+<li><strong>나머지 도메인</strong>(회원·카탈로그·채팅·평판·알림·운영): 계층형. 패키지 <code>controller / service / repository / domain / dto</code>.</li>
+<li>도메인 모델 정의의 단일 소스는 <code>DDD_설계.md</code>. 본 체크리스트와 충돌 시 <code>DDD_설계.md</code> 우선.</li>
+</ul>
+<p><strong>범례</strong></p>
+<ul class="lst">
+<li><code>F##</code> : 기능명세서 §3 기능 번호</li>
+<li><code>R##</code> : 기능명세서 §4 비즈니스 규칙</li>
+<li><code>ERD</code> : ERD 의 테이블 이름</li>
+</ul>
+<p><strong>담당 분담</strong> (2인 — 최태선 / 전성환)</p>
+<ul class="lst">
+<li><strong>최태선</strong>(나) : 회원/인증 · 게시글/이미지/찜 · 나눔 · 경매 · 거래 · 온도/감사메시지</li>
+<li><strong>전성환</strong>(팀원) : 기반 인프라 · 채팅 · 결제/에스크로 · 알림 · 신고 · 공지 · 관리자</li>
+<li>각 Sprint 제목 옆에 <code>〔담당: …〕</code> 표기. 최태선 담당분만 순서대로 모은 작업 문서: <code>docs_taesun/구현_체크리스트_최태선.md</code></li>
+<li>경계 규칙: 최태선은 <code>payment/</code> 를 만지지 않고, 전성환은 <code>auction/</code>·<code>trade/</code> 를 만지지 않는다. 결제 연동은 <code>PaymentService</code> 인터페이스로만 (Sprint 0 에 둘이 함께 확정).</li>
+</ul>
+<hr>
+<h2 id="sprint-0-프로젝트-기반-세팅-담당-전성환-">Sprint 0 — 프로젝트 기반 세팅  〔담당: 전성환〕</h2>
+<h3 id="0-1-빌드-의존성">0.1 빌드 / 의존성</h3>
+<ul class="lst">
+<li class="cb done"><span class="ci">☑</span> <code>build.gradle</code> 의 주석 처리된 의존성 활성화 (<code>spring-boot-starter-security</code>, <code>mybatis-spring-boot-starter</code>, <code>mysql-connector-j</code>)</li>
+<li class="cb done"><span class="ci">☑</span> JWT 라이브러리 추가 (<code>jjwt-api</code>, <code>jjwt-impl</code>, <code>jjwt-jackson</code> 0.12.6)</li>
+<li class="cb done"><span class="ci">☑</span> Flyway 의존성 추가 (<code>flyway-core</code>, <code>flyway-mysql</code>)</li>
+<li class="cb done"><span class="ci">☑</span> ShedLock 의존성 추가 (<code>shedlock-spring</code>, <code>shedlock-provider-jdbc-template</code>)</li>
+<li class="cb done"><span class="ci">☑</span> springdoc-openapi 의존성 추가</li>
+<li class="cb done"><span class="ci">☑</span> Testcontainers 의존성 추가 (<code>junit-jupiter</code>, <code>mysql</code>)</li>
+<li class="cb done"><span class="ci">☑</span> 의존성 정리 후 <code>./gradlew build</code> 성공 확인</li>
+<ul class="lst">
+<li>완료: <code>application-test.yaml</code> 기반 테스트용 DataSource를 추가하고 Java 17 환경에서 <code>./gradlew build</code> 성공 확인.</li>
+</ul>
+</ul>
+<h3 id="0-2-애플리케이션-골격">0.2 애플리케이션 골격</h3>
+<ul class="lst">
+<li class="cb done"><span class="ci">☑</span> <code>com.ssafy.nanum.NanumApplication</code> 생성 (<code>@SpringBootApplication</code>, <code>@EnableScheduling</code>, <code>@MapperScan("com.ssafy.nanum")</code>)</li>
+<li class="cb done"><span class="ci">☑</span> 패키지 구조 생성: <code>global/{config,security,error,response,storage}</code>, 도메인 패키지 13개</li>
+<li class="cb done"><span class="ci">☑</span> 잔여 <code>com.example.nanum</code> 디렉토리 잔재 제거 확인</li>
+</ul>
+<h3 id="0-3-설정-프로파일">0.3 설정 / 프로파일</h3>
+<ul class="lst">
+<li class="cb done"><span class="ci">☑</span> <code>application.yaml</code> — base 설정 (DataSource, MyBatis, multipart, server.port 8081)</li>
+<li class="cb done"><span class="ci">☑</span> <code>application-dev.yaml</code> — 로컬 DB/스토리지</li>
+<li class="cb done"><span class="ci">☑</span> <code>application-prod.yaml</code> — 운영 (env 기반)</li>
+<li class="cb done"><span class="ci">☑</span> <code>application-test.yaml</code> — Testcontainers 연결</li>
+<li class="cb done"><span class="ci">☑</span> <code>jwt.secret</code>, <code>jwt.access-validity</code>, <code>jwt.refresh-validity</code> 환경변수 매핑</li>
+<li class="cb done"><span class="ci">☑</span> <code>app.storage</code>, <code>app.pg</code> 프로퍼티 클래스 (<code>@ConfigurationProperties</code>)</li>
+</ul>
+<h3 id="0-4-db-마이그레이션-erd-">0.4 DB 마이그레이션 (ERD)</h3>
+<ul class="lst">
+<li class="cb done"><span class="ci">☑</span> <code>src/main/resources/db/migration/V1__init_schema.sql</code> — <code>ERD_수정본.md</code> 의 17개 테이블 + <code>auction.winning_bid_id</code> FK</li>
+<li class="cb done"><span class="ci">☑</span> 온도 컬럼은 소수 단위 저장을 위해 <code>DECIMAL(4,1)</code> 로 생성 (<code>member.temperature</code>, <code>temperature_history.change_value</code>)</li>
+<li class="cb done"><span class="ci">☑</span> 상태/타입 enum CHECK 제약 생성 (<code>member</code>, <code>post</code>, <code>donation_candidate</code>, <code>auction</code>, <code>bid</code>, <code>trade</code>, <code>chat_room</code>, <code>payment</code>, <code>message</code>, <code>report</code>, <code>notice</code>)</li>
+<li class="cb done"><span class="ci">☑</span> 순서 검증: member → post → post_image → post_favorite → donation_candidate → auction → bid → trade → chat_room → chat_room_read → message → payment → temperature_history → thanks_message → notification → report → notice → ALTER auction</li>
+<li class="cb done"><span class="ci">☑</span> <code>V2__seed_admin.sql</code> — 초기 관리자 계정 1건 (<code>role=ADMIN</code>)</li>
+<li class="cb done"><span class="ci">☑</span> 로컬 MySQL 띄우고 <code>flyway migrate</code> 성공 확인</li>
+</ul>
+<h3 id="0-5-공통-인프라">0.5 공통 인프라</h3>
+<ul class="lst">
+<li class="cb done"><span class="ci">☑</span> <code>global/error/ErrorCode.java</code> — 명세서 + 아키텍처 §10 의 모든 코드 enum 화</li>
+<li class="cb done"><span class="ci">☑</span> <code>global/error/BusinessException.java</code></li>
+<li class="cb done"><span class="ci">☑</span> <code>global/error/ErrorResponse.java</code> — <code>{code, message, field?}</code></li>
+<li class="cb done"><span class="ci">☑</span> <code>global/error/GlobalExceptionHandler.java</code> — <code>@RestControllerAdvice</code> (Business / Validation / 그 외 500)</li>
+<li class="cb done"><span class="ci">☑</span> <code>global/response/PageResponse&lt;T&gt;</code> — 프론트 <code>PageResponse</code> 와 동일 구조</li>
+<li class="cb done"><span class="ci">☑</span> <code>global/common/Money.java</code> — Shared Kernel 값 객체 (경매·거래·결제 공유. 원 단위 <code>long</code>, 음수 불가, <code>plus</code>/<code>isGreaterThan</code>/<code>differenceFrom</code>)</li>
+<li class="cb done"><span class="ci">☑</span> CORS 설정 (<code>http://localhost:5173</code> 허용)</li>
+<li class="cb done"><span class="ci">☑</span> <code>OpenApiConfig</code> — <code>/swagger-ui.html</code> 활성화</li>
+</ul>
+<h3 id="0-6-인증-인프라">0.6 인증 인프라</h3>
+<ul class="lst">
+<li class="cb done"><span class="ci">☑</span> <code>global/security/jwt/JwtProvider</code> — access/refresh 발급, 파싱, 검증</li>
+<li class="cb done"><span class="ci">☑</span> <code>global/security/jwt/JwtAuthenticationFilter</code></li>
+<li class="cb done"><span class="ci">☑</span> <code>global/security/jwt/JwtAuthenticationEntryPoint</code> — 401 응답을 ErrorResponse 포맷으로</li>
+<li class="cb done"><span class="ci">☑</span> <code>global/security/UserPrincipal</code> — <code>Authentication.getPrincipal()</code></li>
+<li class="cb done"><span class="ci">☑</span> <code>global/security/annotation/@AuthMember</code> + <code>ArgumentResolver</code></li>
+<li class="cb done"><span class="ci">☑</span> <code>global/config/SecurityConfig</code> — 화이트리스트, <code>@PreAuthorize</code> 활성화</li>
+<li class="cb done"><span class="ci">☑</span> <code>PasswordEncoder</code> 빈 등록 (BCrypt)</li>
+</ul>
+<h3 id="0-7-파일-스토리지">0.7 파일 스토리지</h3>
+<ul class="lst">
+<li class="cb done"><span class="ci">☑</span> <code>global/storage/FileStorage</code> 인터페이스 (<code>store</code>, <code>delete</code>, <code>resolveUrl</code>)</li>
+<li class="cb done"><span class="ci">☑</span> <code>global/storage/LocalFileStorage</code> 구현</li>
+<li class="cb done"><span class="ci">☑</span> <code>/static/uploads/**</code> 정적 자원 매핑</li>
+<li class="cb done"><span class="ci">☑</span> 업로드 검증 (MIME 화이트리스트, 5MB/장, 10장)</li>
+</ul>
+<hr>
+<h2 id="sprint-1-회원-인증-f01-f08-담당-최태선-">Sprint 1 — 회원 / 인증 (F01 ~ F08)  〔담당: 최태선〕</h2>
+<h3 id="1-1-member-도메인">1.1 Member 도메인</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>member/domain/Member.java</code> POJO</li>
+<li class="cb"><span class="ci">☐</span> <code>member/repository/MemberMapper.java</code> + xml — <code>insert</code>, <code>findByEmail</code>, <code>findById</code>, <code>existsByEmail</code>, <code>existsByNickname</code>, <code>updateProfile</code>, <code>updateStatus</code>, <code>updateLastLoginAt</code></li>
+<li class="cb"><span class="ci">☐</span> <code>member/service/MemberService.java</code></li>
+</ul>
+<h3 id="1-2-회원가입-f01-">1.2 회원가입 (F01)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>auth/controller/AuthController</code> — <code>POST /api/members</code></li>
+<li class="cb"><span class="ci">☐</span> <code>auth/dto/SignupRequest</code> (email, password, nickname) + Bean Validation</li>
+<li class="cb"><span class="ci">☐</span> 이메일/닉네임 중복 → <code>EMAIL_DUPLICATED</code>, <code>NICKNAME_DUPLICATED</code></li>
+<li class="cb"><span class="ci">☐</span> 비번 BCrypt 저장</li>
+<li class="cb"><span class="ci">☐</span> 응답: 가입된 member 요약</li>
+</ul>
+<h3 id="1-3-로그인-로그아웃-f02-f03-">1.3 로그인 / 로그아웃 (F02, F03)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>POST /api/auth/login</code> — 이메일/비번 검증 → <code>INVALID_CREDENTIALS</code></li>
+<li class="cb"><span class="ci">☐</span> 응답: <code>{ accessToken, refreshToken, user }</code></li>
+<li class="cb"><span class="ci">☐</span> <code>last_login_at</code> 갱신</li>
+<li class="cb"><span class="ci">☐</span> <code>status != ACTIVE</code> 시 <code>MEMBER_NOT_ACTIVE</code></li>
+<li class="cb"><span class="ci">☐</span> <code>POST /api/auth/logout</code> — 클라이언트 토큰 삭제 응답 (서버 무상태)</li>
+<li class="cb"><span class="ci">☐</span> <code>POST /api/auth/refresh</code> — refresh 검증 후 access 재발급</li>
+</ul>
+<h3 id="1-4-마이페이지-f04-f06-">1.4 마이페이지 (F04 ~ F06)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>GET /api/members/me</code> — 내 정보 (email, nickname, temperature, 거래 요약)</li>
+<li class="cb"><span class="ci">☐</span> <code>PATCH /api/members/me</code> — 닉네임/프로필 이미지 수정 (multipart)</li>
+<li class="cb"><span class="ci">☐</span> <code>DELETE /api/members/me</code> — <code>status=WITHDRAWN</code>, <code>withdrawn_at=now</code> (논리 삭제)</li>
+</ul>
+<h3 id="1-5-권한-상태-가드-f07-f08-">1.5 권한 / 상태 가드 (F07, F08)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>SUSPENDED</code> 회원은 게시글/거래/채팅 API 호출 시 차단</li>
+<li class="cb"><span class="ci">☐</span> <code>@PreAuthorize("hasRole('ADMIN')")</code> 가 <code>/api/admin/**</code> 에 정상 작동</li>
+<li class="cb"><span class="ci">☐</span> 인증 통합 테스트 (회원가입 → 로그인 → 보호 API 호출 → 401/200 케이스)</li>
+</ul>
+<hr>
+<h2 id="sprint-2-게시글-이미지-찜-f09-f22-담당-최태선-">Sprint 2 — 게시글 / 이미지 / 찜 (F09 ~ F22)  〔담당: 최태선〕</h2>
+<h3 id="2-1-post-도메인">2.1 Post 도메인</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>post/domain/{Post, PostImage, PostFavorite}</code> POJO</li>
+<li class="cb"><span class="ci">☐</span> <code>post/repository/PostMapper</code> + xml — list (필터/검색/정렬), find, insert, update, updateStatus, incrementView, syncFavoriteCount</li>
+<li class="cb"><span class="ci">☐</span> <code>post/repository/PostImageMapper</code> + xml — insertAll, findByPostId, deleteByPostId</li>
+<li class="cb"><span class="ci">☐</span> <code>post/repository/FavoriteMapper</code> + xml — insert, delete, exists, listByMember</li>
+</ul>
+<h3 id="2-2-게시글-등록-f09-f10-">2.2 게시글 등록 (F09, F10)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>POST /api/posts</code> (multipart) — metadata + images</li>
+</ul>
+<div class="tbl-wrap"><table>
+<thead><tr><th>- [ ] 거래방식 `DONATION</th><th>AUCTION` 검증</th></tr></thead>
+<tbody></tbody></table></div>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> 트랜잭션 1번에 post insert → post_image insert(N) → thumbnail 동기화</li>
+<li class="cb"><span class="ci">☐</span> <code>AUCTION</code> 인 경우 같은 트랜잭션에서 <code>auction</code> row 생성 (start_price, current_price, buy_now_price, end_at)</li>
+<li class="cb"><span class="ci">☐</span> 이미지 첨부 검증 (최소 1장 권장 / MIME / 용량)</li>
+</ul>
+<h3 id="2-3-게시글-목록-상세-f11-f12-f16-f17-">2.3 게시글 목록 / 상세 (F11, F12, F16, F17)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>GET /api/posts?type=&amp;category=&amp;location=&amp;q=&amp;sort=&amp;page=&amp;size=</code></li>
+<li class="cb"><span class="ci">☐</span> 응답 항목: thumbnail, 제목, trade_type, status, 작성일, 찜수, 경매 시 현재가/마감시간</li>
+<li class="cb"><span class="ci">☐</span> <code>GET /api/posts/{postId}</code> — 작성자/이미지 목록/나눔or경매 정보 포함</li>
+<li class="cb"><span class="ci">☐</span> 상세 조회 시 <code>view_count += 1</code> (동일 세션 중복 방지는 후순위)</li>
+<li class="cb"><span class="ci">☐</span> 익명 접근 허용 (Security 화이트리스트)</li>
+</ul>
+<h3 id="2-4-게시글-수정-삭제-상태-f13-f15-">2.4 게시글 수정 / 삭제 / 상태 (F13 ~ F15)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>PUT /api/posts/{postId}</code> — 본인 + <code>status=OPEN</code> 만 허용 → 아니면 <code>POST_NOT_EDITABLE</code></li>
+<li class="cb"><span class="ci">☐</span> 이미지 교체 처리 (추가/삭제 diff)</li>
+<li class="cb"><span class="ci">☐</span> <code>DELETE /api/posts/{postId}</code> — <code>status=DELETED</code> 논리 삭제 (본인만)</li>
+<li class="cb"><span class="ci">☐</span> 상태 전이표(아키 §5.2) 강제하는 <code>PostService.changeStatus(postId, newStatus)</code> 단일 진입점</li>
+</ul>
+<h3 id="2-5-찜-f18-f22-">2.5 찜 (F18 ~ F22)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>POST /api/posts/{postId}/favorites</code> — <code>uk_post_favorite</code> 위반 → <code>FAVORITE_DUPLICATED</code></li>
+<li class="cb"><span class="ci">☐</span> <code>DELETE /api/posts/{postId}/favorites</code></li>
+<li class="cb"><span class="ci">☐</span> <code>post.favorite_count</code> 같은 트랜잭션 동기화 (<code>R</code> 없음, ERD 주석 기준)</li>
+<li class="cb"><span class="ci">☐</span> <code>GET /api/members/me/favorites?page=&amp;size=</code> — <code>idx_post_favorite_member_created</code> 활용</li>
+</ul>
+<hr>
+<h2 id="sprint-3-나눔-f23-f32-담당-최태선-">Sprint 3 — 나눔 (F23 ~ F32)  〔담당: 최태선〕</h2>
+<blockquote><strong>핵심 도메인 — 전술적 DDD.</strong> 패키지: <code>controller / application / domain / infrastructure / dto</code>.<br>
+도메인 모델 단일 소스: <code>DDD_설계.md</code> §7.2 (DonationBoard 애그리거트).</blockquote>
+<h3 id="3-1-나눔-애그리거트-donationboard-">3.1 나눔 애그리거트 (DonationBoard)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>donation/domain/DonationBoard.java</code> — 애그리거트 루트 (나눔글별 신청 현황 전체. 전용 테이블 없이 <code>donation_candidate</code> 행을 <code>post_id</code> 로 묶어 재구성하는 모델)</li>
+<li class="cb"><span class="ci">☐</span> <code>donation/domain/DonationCandidate.java</code> — 엔티티 (후보. 루트를 통해서만 변경)</li>
+<li class="cb"><span class="ci">☐</span> 불변식을 루트 메서드에서 강제: 회원당 후보 1건(R02), SELECTED 최대 1명(R05), WAITING→SELECTED만, 작성자 후보 불가(R03)</li>
+<li class="cb"><span class="ci">☐</span> 도메인 메서드: <code>of</code>(재구성 팩토리), <code>apply(memberId, ownerId)</code>, <code>select(candidateId)</code>, <code>cancelApplication(memberId)</code></li>
+<li class="cb"><span class="ci">☐</span> <code>donation/domain/DonationRepository.java</code> — 리포지토리 인터페이스 (domain 패키지)</li>
+<li class="cb"><span class="ci">☐</span> <code>donation/domain/event/{CandidateApplied, CandidateSelected}</code> — 도메인 이벤트 (과거형)</li>
+<li class="cb"><span class="ci">☐</span> <code>donation/infrastructure/DonationRepositoryImpl.java</code> — <code>findByPostIdForUpdate</code>(후보군 FOR UPDATE), <code>save</code></li>
+<li class="cb"><span class="ci">☐</span> <code>donation/infrastructure/DonationCandidateMapper.java</code> + xml — insert, listByPost(WAITING ORDER BY created_at), updateStatus, selectOneAndRejectRest</li>
+<li class="cb"><span class="ci">☐</span> <code>donation/application/DonationService.java</code> — 애플리케이션 서비스 (트랜잭션 경계·루트 로드/호출·이벤트 발행·오케스트레이션)</li>
+</ul>
+<h3 id="3-2-나눔-신청-f24-f27-r01-r04-">3.2 나눔 신청 (F24 ~ F27, R01 ~ R04)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>POST /api/posts/{postId}/share-applications</code></li>
+<li class="cb"><span class="ci">☐</span> <code>DonationBoard.apply(memberId, ownerId)</code> 가 규칙 강제 — <code>ownerId</code> 는 서비스가 <code>PostService</code> 에서 조회해 인자로 주입</li>
+<li class="cb"><span class="ci">☐</span> post.status == OPEN 검증</li>
+<li class="cb"><span class="ci">☐</span> 작성자 본인 신청 → <code>DONATION_SELF_APPLY_FORBIDDEN</code> (R03)</li>
+<li class="cb"><span class="ci">☐</span> 중복 신청 → <code>DONATION_ALREADY_APPLIED</code> (R02, <code>uk_donation_candidate</code>)</li>
+<li class="cb"><span class="ci">☐</span> 도메인 이벤트 <code>CandidateApplied</code> 발행</li>
+</ul>
+<h3 id="3-3-신청자-대기열-조회-f28-">3.3 신청자 대기열 조회 (F28)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>GET /api/posts/{postId}/share-applications</code></li>
+<li class="cb"><span class="ci">☐</span> 작성자만 호출 가능 → 아니면 403</li>
+<li class="cb"><span class="ci">☐</span> 신청 순서대로 (<code>status='WAITING' ORDER BY created_at ASC</code>)</li>
+</ul>
+<h3 id="3-4-신청자-선택-f29-f31-r05-r06-">3.4 신청자 선택 (F29 ~ F31, R05 ~ R06)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>POST /api/posts/{postId}/share-applications/{applicationId}/select</code></li>
+<li class="cb"><span class="ci">☐</span> <code>DonationService</code> 가 오케스트레이션 — <strong>DDD §9.2 의도적 예외 1</strong> (단일 트랜잭션 cross-aggregate). 다른 컨텍스트는 애플리케이션 서비스로 호출 (Mapper 직접 접근 금지)</li>
+<li class="cb"><span class="ci">☐</span> 단일 트랜잭션:</li>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>DonationBoard.select(candidateId)</code> — 해당 candidate → <code>SELECTED</code>, 나머지 WAITING → <code>REJECTED</code> (루트가 강제)</li>
+<li class="cb"><span class="ci">☐</span> <code>PostService</code> 호출 → <code>post.status = RESERVED</code></li>
+<li class="cb"><span class="ci">☐</span> <code>TradeService</code> 호출 → <code>Trade.forDonation</code> 생성 (<code>status=IN_TRADE</code>, donationCandidateId, provider=작성자, receiver=선택자, finalPrice=0)</li>
+<li class="cb"><span class="ci">☐</span> <code>ChatRoomService</code> 호출 → <code>chat_room</code> 생성 (provider→seller_id, receiver→buyer_id 컨텍스트 번역)</li>
+</ul>
+<li class="cb"><span class="ci">☐</span> 도메인 이벤트 <code>CandidateSelected</code> 발행 → AFTER_COMMIT: 알림 <code>DONATION_SELECTED</code>, 채팅 시스템 메시지 "거래가 시작되었어요."</li>
+</ul>
+<h3 id="3-5-나눔-완료-f32-r07-r08-">3.5 나눔 완료 (F32, R07 ~ R08)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>PATCH /api/posts/{postId}/share/complete</code> — <code>Trade.completeByDonation(callerId)</code> 가 작성자(provider) 검증</li>
+<li class="cb"><span class="ci">☐</span> <code>TradeService</code> 오케스트레이션: trade <code>COMPLETED</code>(+completed_at), <code>PostService</code> 호출로 <code>post.status=COMPLETED</code></li>
+<li class="cb"><span class="ci">☐</span> 같은 트랜잭션에서 <code>TemperatureService</code> 호출 → 양측 온도 +0.5 + <code>temperature_history</code> 2건</li>
+<li class="cb"><span class="ci">☐</span> 도메인 이벤트 <code>TradeCompleted</code> 발행 → AFTER_COMMIT: <code>chat_room.status=COMPLETED</code> + 시스템 메시지</li>
+<li class="cb"><span class="ci">☐</span> 감사 메시지 작성 가능 상태로 전환</li>
+</ul>
+<hr>
+<h2 id="sprint-4-경매-입찰-f33-f51-r09-r19-담당-최태선-">Sprint 4 — 경매 / 입찰 (F33 ~ F51, R09 ~ R19)  〔담당: 최태선〕</h2>
+<blockquote><strong>핵심 도메인 — 전술적 DDD.</strong> 패키지: <code>controller / application / domain / infrastructure / dto</code>.<br>
+도메인 모델 단일 소스: <code>DDD_설계.md</code> §7.1 (Auction 애그리거트).</blockquote>
+<h3 id="4-1-경매-애그리거트-auction-">4.1 경매 애그리거트 (Auction)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>auction/domain/Auction.java</code> — 애그리거트 루트</li>
+<li class="cb"><span class="ci">☐</span> <code>auction/domain/Bid.java</code> — 엔티티 (루트를 통해서만 변경)</li>
+<li class="cb"><span class="ci">☐</span> <code>auction/domain/AuctionPeriod.java</code> — 값 객체 (startAt, endAt)</li>
+<li class="cb"><span class="ci">☐</span> 가격은 <code>Money</code> 값 객체로 표현 (start/current/buyNow/bidPrice) — Shared Kernel 사용</li>
+<li class="cb"><span class="ci">☐</span> 불변식을 루트 메서드에서 강제: currentPrice=최고 WINNING가, WINNING 단 1건, 입찰가 검증(R10/R11), OPEN&amp;미마감만 입찰(R13/R18), 낙찰 외 전부 LOST(R19)</li>
+<li class="cb"><span class="ci">☐</span> 도메인 메서드: <code>open</code>(팩토리), <code>placeBid</code>, <code>buyNow</code>, <code>close</code>, <code>markInTrade</code>/<code>markSold</code>/<code>cancel</code></li>
+<li class="cb"><span class="ci">☐</span> <code>auction/domain/AuctionRepository.java</code> — 리포지토리 인터페이스</li>
+<li class="cb"><span class="ci">☐</span> <code>auction/domain/event/{BidPlaced, BidOutbid, BuyNowConfirmed, AuctionWon, AuctionFailed}</code> — 도메인 이벤트 (과거형)</li>
+<li class="cb"><span class="ci">☐</span> <code>auction/infrastructure/AuctionRepositoryImpl.java</code> — <code>findByIdForUpdate</code>(auction FOR UPDATE + 직전 WINNING bid만 로드), <code>save</code>(변경분만 반영)</li>
+<li class="cb"><span class="ci">☐</span> <code>auction/infrastructure/AuctionMapper.java</code> + xml — findByIdForUpdate, findOpenEndedBefore, updateAfterBid, close</li>
+<li class="cb"><span class="ci">☐</span> <code>auction/infrastructure/BidMapper.java</code> + xml — insert, markOutbid, markLost, markWon, listByAuction</li>
+<li class="cb"><span class="ci">☐</span> <code>auction/application/AuctionService.java</code> — 애플리케이션 서비스 (트랜잭션 경계·루트 로드/호출·이벤트 발행)</li>
+<li class="cb"><span class="ci">☐</span> 입찰·즉시구매는 입찰가 결제(에스크로)를 동반 — <code>AuctionService</code> 가 <code>PaymentService</code>(결제 컨텍스트)와 오케스트레이션 (DDD §9.2 예외 3)</li>
+</ul>
+<h3 id="4-2-입찰-f38-f42-f52-r10-r12-r20-">4.2 입찰 (F38 ~ F42, F52, R10 ~ R12, R20)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>POST /api/auctions/{auctionId}/bids</code> — 입찰 요청: <code>findByIdForUpdate</code> 후 입찰 규칙 선검증 → 통과 시 PG 결제창 정보 반환 (bid·payment row 미생성)</li>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> status != OPEN 또는 마감 시각 경과 → <code>AUCTION_NOT_OPEN</code></li>
+<li class="cb"><span class="ci">☐</span> 판매자 본인 입찰 → <code>AUCTION_OWNER_BID_FORBIDDEN</code> (R12)</li>
+<li class="cb"><span class="ci">☐</span> 입찰가 &gt; 현재가, 차액 ≥ 100, 100원 단위 → 아니면 <code>BID_PRICE_INVALID</code> (R10, R11)</li>
+</ul>
+<li class="cb"><span class="ci">☐</span> <code>POST /api/auctions/{auctionId}/bids/confirm</code> — 결제 승인: 트랜잭션 + <code>findByIdForUpdate</code></li>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>PgClient.approve</code> 호출 → 실패 시 입찰 미성립 (<code>BID_PAYMENT_FAILED</code>)</li>
+<li class="cb"><span class="ci">☐</span> 승인 시점 재검증 — 그 사이 상위 입찰/마감이면 PG 결제 즉시 취소, 입찰 미성립</li>
+<li class="cb"><span class="ci">☐</span> <code>Auction.placeBid</code> — 기존 WINNING → OUTBID, 신규 Bid(WINNING) 추가, currentPrice/bidCount/winningBidId 갱신</li>
+<li class="cb"><span class="ci">☐</span> <code>PaymentService.hold()</code> 호출 → 신규 입찰 <code>payment</code> <code>HELD</code> 생성 (입찰 단위, amount==입찰가 검증 R20)</li>
+</ul>
+<li class="cb"><span class="ci">☐</span> 도메인 이벤트 <code>BidPlaced</code> → AFTER_COMMIT: WebSocket <code>/topic/auction/{auctionId}</code> 현재가/입찰수 브로드캐스트</li>
+<li class="cb"><span class="ci">☐</span> 도메인 이벤트 <code>BidOutbid</code> → AFTER_COMMIT: 직전 최고 입찰자 <code>payment</code> 환불(<code>REFUNDED</code>, 사유 <code>OUTBID</code>) + 알림 <code>BID_OUTBID</code> (PG 환불 실패 시 재시도)</li>
+</ul>
+<h3 id="4-3-즉시구매-f43-f45-f53-r13-r14-">4.3 즉시구매 (F43 ~ F45, F53, R13 ~ R14)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>POST /api/auctions/{auctionId}/buy-now</code> — 즉시구매 요청: 규칙 검증(buyNowPrice 없으면 <code>BUY_NOW_NOT_ALLOWED</code>) → PG 결제창 정보 반환</li>
+<li class="cb"><span class="ci">☐</span> <code>POST /api/auctions/{auctionId}/buy-now/confirm</code> — 결제 승인: 트랜잭션 + <code>findByIdForUpdate</code></li>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>PgClient.approve</code>(즉시구매가) → 실패 시 미성립</li>
+<li class="cb"><span class="ci">☐</span> <code>Auction.buyNow</code> — status → RESERVED(이후 입찰 차단 R13), 신규 Bid(WON) 추가, 기존 모든 Bid → LOST (R19), winningBidId/currentPrice=buyNowPrice/closedAt 갱신</li>
+<li class="cb"><span class="ci">☐</span> <code>PaymentService.hold()</code> → 즉시구매자 <code>payment</code> <code>HELD</code> 생성</li>
+<li class="cb"><span class="ci">☐</span> <code>TradeService</code> 호출 → <code>Trade.forAuction</code> 생성 (<code>IN_TRADE</code>, finalPrice=buyNowPrice), 낙찰 <code>payment.linkTrade(tradeId)</code></li>
+<li class="cb"><span class="ci">☐</span> <code>ChatRoomService</code> 호출 → <code>chat_room</code> 생성</li>
+</ul>
+<li class="cb"><span class="ci">☐</span> 기존 WINNING 입찰자 <code>payment</code> 환불 (<code>REFUNDED</code>, 사유 <code>OUTBID</code>)</li>
+<li class="cb"><span class="ci">☐</span> 도메인 이벤트 <code>BuyNowConfirmed</code> → AFTER_COMMIT: 알림 <code>BUY_NOW_CONFIRMED</code>(판매자/구매자), WebSocket 종료 알림</li>
+</ul>
+<h3 id="4-4-마감-스케줄러-f46-f50-r15-r16-">4.4 마감 스케줄러 (F46 ~ F50, R15 ~ R16)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>auction/application/AuctionCloseScheduler</code> — <code>@Scheduled(fixedDelayString="PT1M")</code></li>
+<li class="cb"><span class="ci">☐</span> ShedLock 으로 다중 인스턴스 중복 실행 방지</li>
+<li class="cb"><span class="ci">☐</span> <code>status='OPEN' AND end_at &lt;= now()</code> 조회 후 각 auction 별 별도 트랜잭션 (단일 실패가 전체 중단 금지)</li>
+<li class="cb"><span class="ci">☐</span> <code>Auction.close()</code> 호출 → <code>AuctionWon</code> 또는 <code>AuctionFailed</code>:</li>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> 낙찰: WINNING → WON, 나머지 → LOST, <code>status=RESERVED</code>, <code>TradeService</code> 호출로 trade(<code>IN_TRADE</code>)/chat_room 생성, 낙찰 입찰 <code>payment.linkTrade(tradeId)</code> (낙찰 결제는 <code>HELD</code> 유지)</li>
+<li class="cb"><span class="ci">☐</span> 유찰: <code>status=FAILED</code></li>
+</ul>
+<li class="cb"><span class="ci">☐</span> 도메인 이벤트 <code>AuctionWon</code> → AFTER_COMMIT: 알림 <code>AUCTION_WON</code></li>
+<li class="cb"><span class="ci">☐</span> 작업 결과 로깅</li>
+</ul>
+<h3 id="4-5-입찰-내역-f37-">4.5 입찰 내역 (F37)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>GET /api/auctions/{auctionId}/bids?page=&amp;size=</code> — 최신순</li>
+<li class="cb"><span class="ci">☐</span> <code>idx_bid_auction_created</code> 활용</li>
+</ul>
+<h3 id="4-6-동시성-테스트">4.6 동시성 테스트</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> N 스레드 동시 입찰 통합 테스트 — 단일 WINNING, 단일 최고가, 모든 OUTBID 일관성 검증</li>
+<li class="cb"><span class="ci">☐</span> 마감 + 입찰 레이스 테스트 — 마감 직후 입찰 → <code>AUCTION_NOT_OPEN</code></li>
+</ul>
+<hr>
+<h2 id="sprint-5-거래-채팅-f64-f68-f69-f84-담당-분담-거래-최태선-채팅-전성환-">Sprint 5 — 거래 / 채팅 (F64 ~ F68, F69 ~ F84)  〔담당: 분담 — 거래 최태선 / 채팅 전성환〕</h2>
+<h3 id="5-1-거래-애그리거트-trade-핵심-도메인-전술적-ddd-최태선-">5.1 거래 애그리거트 (Trade) — 핵심 도메인, 전술적 DDD  〔최태선〕</h3>
+<blockquote>패키지: <code>controller / application / domain / infrastructure / dto</code>. 단일 소스: <code>DDD_설계.md</code> §7.3.<br>
+- [ ] <code>trade/domain/Trade.java</code> — 애그리거트 루트 (내부 엔티티 없음)<br>
+- [ ] <code>trade/domain/TradeParticipants.java</code> — 값 객체 (providerId, receiverId, <code>provider≠receiver</code> 불변식)<br>
+- [ ] <code>trade/domain/Cancellation.java</code> — 값 객체 (취소 사유 enum + 상세)<br>
+- [ ] finalPrice 는 <code>Money</code> 값 객체로 표현 (Shared Kernel)<br>
+- [ ] 불변식을 루트에서 강제: finalPrice ≥ 0, DONATION이면 donationCandidateId만·AUCTION이면 auctionId만, 상태 전이 <code>CREATED→IN_TRADE→COMPLETED</code> / <code>IN_TRADE→CANCELED</code> 준수<br>
+- [ ] 도메인 메서드: <code>forDonation</code>/<code>forAuction</code>(팩토리, IN_TRADE), <code>completeByDonation(callerId)</code>(나눔), <code>completeByBuyer(callerId)</code>(경매 구매 확정), <code>cancel(callerId, cancellation)</code><br>
+- [ ] <code>trade/domain/TradeRepository.java</code> — 리포지토리 인터페이스<br>
+- [ ] <code>trade/domain/event/{TradeCompleted, TradeCanceled}</code> — 도메인 이벤트 (과거형)<br>
+- [ ] <code>trade/infrastructure/TradeRepositoryImpl.java</code> — <code>findByIdForUpdate</code>, <code>save</code><br>
+- [ ] <code>trade/infrastructure/TradeMapper.java</code> + xml — find, insert, updateStatus, updateCancellation<br>
+- [ ] <code>trade/application/TradeService.java</code> — 애플리케이션 서비스 (상태 전이 오케스트레이션, 컨텍스트 간 호출)<br>
+- [ ] 거래 개시(신청자 선택/낙찰/즉시구매) 시 trade 는 <code>status=IN_TRADE</code> 로 생성</blockquote>
+<h3 id="5-1b-경매-거래-완료-거래-취소-f82-f84-f64-f68-최태선-">5.1b 경매 거래 완료 / 거래 취소 (F82 ~ F84, F64 ~ F68)  〔최태선〕</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>PATCH /api/trades/{tradeId}/complete</code> — 경매: <code>Trade.completeByBuyer(callerId)</code> 가 구매자(receiver) 검증 (구매 확정)</li>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <strong>DDD §9.2 예외 2</strong> — 같은 트랜잭션에서: <code>PaymentService.settle()</code>(에스크로 <code>HELD</code>→<code>SETTLED</code>, 판매자 정산), <code>PostService</code>→post COMPLETED, <code>AuctionService</code>→auction SOLD, <code>TemperatureService</code>→양측 온도 +0.5</li>
+<li class="cb"><span class="ci">☐</span> 도메인 이벤트 <code>TradeCompleted</code> → AFTER_COMMIT: 알림 <code>PAYMENT_COMPLETED</code>(구매자)·<code>SETTLEMENT_COMPLETED</code>(판매자), <code>chat_room.status=COMPLETED</code> + 시스템 메시지</li>
+<li class="cb"><span class="ci">☐</span> (나눔 거래 완료는 §3.5 참조 — <code>Trade.completeByDonation</code>)</li>
+</ul>
+<li class="cb"><span class="ci">☐</span> <code>PATCH /api/trades/{tradeId}/cancel</code> — <code>Trade.cancel(callerId, cancellation)</code> — caller ∈ {provider, receiver}</li>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> trade.status=CANCELED (Cancellation 값 객체에 사유+상세 저장)</li>
+<li class="cb"><span class="ci">☐</span> <code>PaymentService.refund()</code> 호출 → 에스크로 <code>HELD</code> 결제를 구매자에게 환불 (<code>REFUNDED</code>, 사유 <code>TRADE_CANCELED</code>)</li>
+<li class="cb"><span class="ci">☐</span> <code>PostService</code>/<code>AuctionService</code> 호출로 post·auction(경매 시) 연쇄 <code>CANCELED</code> (즉시 일관성 필요 → 동기 호출)</li>
+<li class="cb"><span class="ci">☐</span> 도메인 이벤트 <code>TradeCanceled</code> → AFTER_COMMIT: 알림 <code>TRADE_CANCELED</code>, <code>chat_room.status=CANCELED</code> + 시스템 메시지</li>
+</ul>
+</ul>
+<h3 id="5-2-chatroom-message-read-전성환-">5.2 ChatRoom / Message / Read  〔전성환〕</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>chat/domain/{ChatRoom, Message, ChatRoomRead}</code></li>
+<li class="cb"><span class="ci">☐</span> <code>chat/repository/ChatRoomMapper</code> + xml — listByMember(마지막 메시지/시간 + 안 읽은 수 포함), findById, updateLastMessage, updateStatus</li>
+<li class="cb"><span class="ci">☐</span> <code>chat/repository/MessageMapper</code> + xml — insert, listByRoom(커서 기반)</li>
+<li class="cb"><span class="ci">☐</span> <code>chat/repository/ChatRoomReadMapper</code> + xml — upsert (<code>uk_chat_room_read</code>)</li>
+</ul>
+<h3 id="5-3-채팅-rest-f70-f71-f78-f80-전성환-">5.3 채팅 REST (F70, F71, F78 ~ F80)  〔전성환〕</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>GET /api/chat-rooms</code> — 내 방 목록 (마지막 메시지/시간/안 읽은 수)</li>
+<li class="cb"><span class="ci">☐</span> <code>GET /api/chat-rooms/{id}</code> — 채팅방 상세 (상대 정보, trade 요약, 거래 완료 버튼 노출 여부)</li>
+<li class="cb"><span class="ci">☐</span> <code>GET /api/chat-rooms/{id}/messages?cursor=&amp;size=</code> — 커서 페이지네이션</li>
+<li class="cb"><span class="ci">☐</span> <code>PATCH /api/chat-rooms/{id}/read</code> — <code>last_read_message_id</code> 갱신</li>
+<li class="cb"><span class="ci">☐</span> 모든 채팅 API 에서 참여자 검증 (F75) → 아니면 <code>FORBIDDEN</code></li>
+</ul>
+<h3 id="5-4-websocket-실시간-f72-f77-f79-r27-r32-전성환-">5.4 WebSocket 실시간 (F72 ~ F77, F79, R27 ~ R32)  〔전성환〕</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>WebSocketConfig</code> — <code>/ws-stomp</code>, <code>/topic</code>, <code>/queue</code>, <code>/pub</code>, user prefix <code>/user</code></li>
+<li class="cb"><span class="ci">☐</span> STOMP CONNECT 시 JWT 헤더 검증 (<code>JwtHandshakeHandler</code> or <code>ChannelInterceptor.preSend</code>)</li>
+<li class="cb"><span class="ci">☐</span> SUBSCRIBE/SEND 시 채팅방 참여자 검증</li>
+<li class="cb"><span class="ci">☐</span> <code>@MessageMapping("/chat/{chatRoomId}")</code> — DB insert → last_message 갱신 → 알림 → <code>/topic/chat/{chatRoomId}</code> 브로드캐스트</li>
+<li class="cb"><span class="ci">☐</span> 시스템 메시지 헬퍼 <code>MessageService.sendSystem(roomId, content)</code> — <code>sender_id=NULL, type=SYSTEM</code> CHECK 와 정합</li>
+<li class="cb"><span class="ci">☐</span> 채팅방 상태가 COMPLETED/CANCELED/BLOCKED 면 전송 거절 → <code>CHAT_ROOM_CLOSED</code></li>
+</ul>
+<hr>
+<h2 id="sprint-6-결제-에스크로-f52-f63-r20-r26-담당-전성환-">Sprint 6 — 결제 / 에스크로 (F52 ~ F63, R20 ~ R26)  〔담당: 전성환〕</h2>
+<blockquote><strong>핵심 도메인 — 전술적 DDD.</strong> 패키지: <code>controller / application / domain / infrastructure / dto</code>.<br>
+도메인 모델 단일 소스: <code>DDD_설계.md</code> §7.4 (Payment 애그리거트).<br>
+결제는 <strong>입찰(bid) 단위</strong>. 입찰 시 결제·보관(<code>HELD</code>) → 상위 입찰/거래 취소 시 환불(<code>REFUNDED</code>) → 거래 완료 시 판매자 정산(<code>SETTLED</code>).</blockquote>
+<h3 id="6-1-pg-추상화">6.1 PG 추상화</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>payment/infrastructure/pg/PgClient</code> 인터페이스 (<code>approve</code> 결제 승인, <code>refund</code> 환불, <code>payout</code> 판매자 정산 송금)</li>
+<li class="cb"><span class="ci">☐</span> <code>payment/infrastructure/pg/MockPgClient</code> (테스트/개발)</li>
+<li class="cb"><span class="ci">☐</span> <code>payment/infrastructure/pg/TossPgClient</code> (운영)</li>
+<li class="cb"><span class="ci">☐</span> <code>app.pg.provider</code> 프로퍼티로 빈 분기</li>
+</ul>
+<h3 id="6-2-결제-애그리거트-payment-">6.2 결제 애그리거트 (Payment)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>payment/domain/Payment.java</code> — 애그리거트 루트 (내부 엔티티 없음). <strong>입찰(bid) 단위</strong>로 생성</li>
+<li class="cb"><span class="ci">☐</span> <code>payment/domain/PgTransaction.java</code> — 값 객체 (pgProvider, pgPaymentKey, pgOrderId, pgRefundKey)</li>
+<li class="cb"><span class="ci">☐</span> <code>payment/domain/RefundReason.java</code> — 값 객체 (<code>OUTBID</code> / <code>TRADE_CANCELED</code> / <code>BID_REJECTED</code>)</li>
+<li class="cb"><span class="ci">☐</span> amount 는 <code>Money</code> 값 객체로 표현 (Shared Kernel)</li>
+<li class="cb"><span class="ci">☐</span> 불변식을 루트에서 강제: amount &gt; 0 且 amount == 입찰가(R20), 입찰당 결제 1건(<code>uk_payment_bid</code>), 상태 전이 <code>HELD→REFUNDED</code>/<code>HELD→SETTLED</code>, 거래당 <code>SETTLED</code> 1회(R26)</li>
+<li class="cb"><span class="ci">☐</span> 도메인 메서드: <code>hold</code>(팩토리, HELD — PG 승인 성공 후), <code>linkTrade(tradeId)</code>, <code>refund(reason)</code>(R22/R25), <code>settle()</code>(R24)</li>
+<li class="cb"><span class="ci">☐</span> <code>payment/domain/PaymentRepository.java</code> — 리포지토리 인터페이스</li>
+<li class="cb"><span class="ci">☐</span> <code>payment/domain/event/{PaymentRefunded, PaymentSettled}</code> — 도메인 이벤트 (과거형)</li>
+<li class="cb"><span class="ci">☐</span> <code>payment/infrastructure/PaymentRepositoryImpl.java</code> — <code>findByBidIdForUpdate</code>, <code>findByTradeId</code>, <code>save</code></li>
+<li class="cb"><span class="ci">☐</span> <code>payment/infrastructure/PaymentMapper.java</code> + xml — insert, findByBidIdForUpdate, findByTradeId, linkTrade, markRefunded, markSettled</li>
+<li class="cb"><span class="ci">☐</span> <code>payment/application/PaymentService.java</code> — 애플리케이션 서비스 (<code>hold</code>/<code>refund</code>/<code>settle</code> 오케스트레이션, PgClient 호출)</li>
+</ul>
+<h3 id="6-3-결제-플로우-에스크로-">6.3 결제 플로우 (에스크로)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <strong>입찰 결제</strong> — <code>AuctionService</code> 의 입찰 confirm 흐름에서 <code>PaymentService.hold()</code> 호출 (Sprint 4.2 / 4.3)</li>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>PgClient.approve</code> 성공 → <code>Payment.hold(bidId, auctionId, payer, payee, amount, pgTx)</code> — <code>HELD</code> 생성</li>
+<li class="cb"><span class="ci">☐</span> amount == 입찰가 검증 (R20) → 아니면 <code>PAYMENT_AMOUNT_MISMATCH</code></li>
+<li class="cb"><span class="ci">☐</span> PG 승인 실패 → <code>BID_PAYMENT_FAILED</code>, 입찰 미성립 (payment row 미생성)</li>
+</ul>
+<li class="cb"><span class="ci">☐</span> <strong>상위 입찰 환불</strong> — <code>PaymentService.refund(bidId, OUTBID)</code> → 직전 WINNING 입찰의 <code>HELD</code> 결제 → <code>PgClient.refund</code> → <code>REFUNDED</code></li>
+<li class="cb"><span class="ci">☐</span> <strong>낙찰 시 거래 연결</strong> — 낙찰/즉시구매로 trade 생성 시 낙찰 입찰 <code>payment.linkTrade(tradeId)</code></li>
+<li class="cb"><span class="ci">☐</span> <strong>거래 완료 정산</strong> — <code>PaymentService.settle(tradeId)</code> → <code>HELD</code> → <code>PgClient.payout</code>(판매자 송금) → <code>SETTLED</code> (Sprint 5.1b, R24)</li>
+<li class="cb"><span class="ci">☐</span> <strong>거래 취소 환불</strong> — <code>PaymentService.refund(bidId, TRADE_CANCELED)</code> → <code>HELD</code> 결제 → <code>REFUNDED</code> (Sprint 5.1b, R25)</li>
+<li class="cb"><span class="ci">☐</span> <code>GET /api/payments/{paymentId}</code> — 결제 상세 (payer/payee 만 조회)</li>
+<li class="cb"><span class="ci">☐</span> <code>GET /api/payments/me</code> — 내 입찰 결제·환불·정산 내역 (F62)</li>
+</ul>
+<h3 id="6-4-pg-외부-호출-이벤트-처리">6.4 PG 외부 호출 / 이벤트 처리</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> 환불(<code>refund</code>)·정산(<code>payout</code>)은 PG 외부 호출 — 트랜잭션 커밋 이후(AFTER_COMMIT)에 호출하고 실패 시 재시도</li>
+<li class="cb"><span class="ci">☐</span> <code>PgRetryScheduler</code>(선택) — 실패한 PG 환불/정산 호출 재시도 (백엔드 §8)</li>
+<li class="cb"><span class="ci">☐</span> 도메인 이벤트 <code>PaymentRefunded</code>/<code>PaymentSettled</code> 정의 + <code>@TransactionalEventListener(AFTER_COMMIT)</code></li>
+<li class="cb"><span class="ci">☐</span> <code>PaymentSettled</code> → AFTER_COMMIT: 알림 <code>SETTLEMENT_COMPLETED</code>(판매자)</li>
+<li class="cb"><span class="ci">☐</span> 정산에 따른 핵심 상태 전이(Trade/Post/Auction, 온도)는 거래 완료 트랜잭션 안에서 처리 (Sprint 5.1b 참조)</li>
+</ul>
+<h3 id="6-5-결제-동시성-검증">6.5 결제 동시성 / 검증</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> 동시 입찰 → 결제 승인 테스트 — 단일 시점 <code>HELD</code> 결제는 현재 WINNING 1건, 나머지는 <code>REFUNDED</code></li>
+<li class="cb"><span class="ci">☐</span> 거래당 정산 1회 테스트 — 동시 거래 완료 호출 시 <code>SETTLED</code> 단 1건 (R26)</li>
+<li class="cb"><span class="ci">☐</span> 입찰 결제 금액 변조 테스트 — <code>PAYMENT_AMOUNT_MISMATCH</code></li>
+</ul>
+<hr>
+<h2 id="sprint-7-온도-감사-메시지-f88-f91-담당-최태선-">Sprint 7 — 온도 / 감사 메시지 (F88 ~ F91)  〔담당: 최태선〕</h2>
+<h3 id="7-1-temperaturehistory">7.1 TemperatureHistory</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>temperature/domain/TemperatureHistory</code></li>
+<li class="cb"><span class="ci">☐</span> <code>temperature/repository/TemperatureHistoryMapper</code> + xml — insert, listByMember</li>
+<li class="cb"><span class="ci">☐</span> <code>temperature/service/TemperatureService.recordChange(memberId, tradeId, change, reason)</code> — <code>BigDecimal</code> 기반 소수 단위 기록, 0 변동은 skip (CHECK 보호)</li>
+<li class="cb"><span class="ci">☐</span> member.temperature 동기화 (같은 트랜잭션)</li>
+</ul>
+<h3 id="7-2-thanksmessage">7.2 ThanksMessage</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>temperature/domain/ThanksMessage</code></li>
+<li class="cb"><span class="ci">☐</span> <code>temperature/repository/ThanksMessageMapper</code> + xml — insert, listByReceiver</li>
+<li class="cb"><span class="ci">☐</span> <code>POST /api/trades/{tradeId}/thanks</code> — 거래 완료 후 1회만 (<code>uk_thanks_message_trade_sender</code>)</li>
+<li class="cb"><span class="ci">☐</span> <code>GET /api/members/me/thanks-messages</code> — 내가 받은 감사 메시지 (F91)</li>
+</ul>
+<hr>
+<h2 id="sprint-8-알림-f92-f96-담당-전성환-">Sprint 8 — 알림 (F92 ~ F96)  〔담당: 전성환〕</h2>
+<h3 id="8-1-인프라-단순-도메인-계층형-유지-">8.1 인프라 — 단순 도메인 (계층형 유지)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>notification/domain/Notification</code></li>
+<li class="cb"><span class="ci">☐</span> <code>notification/repository/NotificationMapper</code> + xml — insert, listByMember(cursor), unreadCount, markRead, markAllRead</li>
+<li class="cb"><span class="ci">☐</span> <code>notification/service/NotificationService.create(memberId, type, title, content, targets)</code></li>
+<li class="cb"><span class="ci">☐</span> <code>notification/event/NotificationEventListener</code> — <code>@TransactionalEventListener(AFTER_COMMIT)</code> 로 각 핵심 컨텍스트의 도메인 이벤트(DDD §8 카탈로그) 구독 → 알림 생성</li>
+<li class="cb"><span class="ci">☐</span> WebSocket <code>/user/queue/notifications</code> push (<code>convertAndSendToUser</code>)</li>
+</ul>
+<h3 id="8-2-도메인-이벤트-알림-매핑-f92-ddd-8-카탈로그-">8.2 도메인 이벤트 → 알림 매핑 (F92, DDD §8 카탈로그)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>CandidateSelected</code> → 알림 <code>DONATION_SELECTED</code></li>
+<li class="cb"><span class="ci">☐</span> <code>BidOutbid</code> → 알림 <code>BID_OUTBID</code> (입찰 밀림 + 입찰금 환불 안내)</li>
+<li class="cb"><span class="ci">☐</span> <code>AuctionWon</code> → 알림 <code>AUCTION_WON</code></li>
+<li class="cb"><span class="ci">☐</span> <code>BuyNowConfirmed</code> → 알림 <code>BUY_NOW_CONFIRMED</code></li>
+<li class="cb"><span class="ci">☐</span> <code>TradeCompleted</code> → 알림 <code>PAYMENT_COMPLETED</code> (구매자, 거래 완료)</li>
+<li class="cb"><span class="ci">☐</span> <code>PaymentSettled</code> → 알림 <code>SETTLEMENT_COMPLETED</code> (판매자, 입찰금 정산 완료)</li>
+<li class="cb"><span class="ci">☐</span> <code>TradeCanceled</code> → 알림 <code>TRADE_CANCELED</code></li>
+<li class="cb"><span class="ci">☐</span> 채팅 새 메시지 → 알림 <code>CHAT_NEW_MESSAGE</code> (상대방 미접속 시에만 발행 권장)</li>
+<li class="cb"><span class="ci">☐</span> 신고 처리 → 알림 <code>REPORT_PROCESSED</code></li>
+</ul>
+<h3 id="8-3-rest-api-f93-f96-">8.3 REST API (F93 ~ F96)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>GET /api/notifications?cursor=&amp;size=</code></li>
+<li class="cb"><span class="ci">☐</span> <code>GET /api/notifications/unread-count</code></li>
+<li class="cb"><span class="ci">☐</span> <code>PATCH /api/notifications/{notificationId}/read</code></li>
+<li class="cb"><span class="ci">☐</span> <code>PATCH /api/notifications/read-all</code></li>
+<li class="cb"><span class="ci">☐</span> 응답에 <code>target_post_id</code>, <code>target_trade_id</code>, <code>target_chat_room_id</code> 포함 → 클라이언트 라우팅 가능</li>
+</ul>
+<hr>
+<h2 id="sprint-9-신고-f97-f103-담당-전성환-">Sprint 9 — 신고 (F97 ~ F103)  〔담당: 전성환〕</h2>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>report/domain/Report</code></li>
+<li class="cb"><span class="ci">☐</span> <code>report/repository/ReportMapper</code> + xml</li>
+<li class="cb"><span class="ci">☐</span> <code>POST /api/reports</code> — 게시글/사용자/채팅/메시지 중 정확히 1개 target (CHECK 와 정합)</li>
+<li class="cb"><span class="ci">☐</span> 사유 enum (욕설/사기 의심/부적절한 게시글/거래 불이행/기타)</li>
+<li class="cb"><span class="ci">☐</span> 자기 자신 신고 차단</li>
+<li class="cb"><span class="ci">☐</span> 동일 (reporter, target) 중복 신고 제한 (선택)</li>
+</ul>
+<hr>
+<h2 id="sprint-10-공지사항-f104-f108-담당-전성환-">Sprint 10 — 공지사항 (F104 ~ F108)  〔담당: 전성환〕</h2>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>notice/domain/Notice</code></li>
+<li class="cb"><span class="ci">☐</span> <code>notice/repository/NoticeMapper</code> + xml</li>
+<li class="cb"><span class="ci">☐</span> <code>GET /api/notices?page=&amp;size=</code> — <code>status=VISIBLE</code> 만</li>
+<li class="cb"><span class="ci">☐</span> <code>GET /api/notices/{noticeId}</code></li>
+<li class="cb"><span class="ci">☐</span> 관리자 CRUD: <code>POST/PUT/DELETE /api/admin/notices/...</code></li>
+<li class="cb"><span class="ci">☐</span> 삭제는 <code>status=DELETED</code> 논리 삭제</li>
+</ul>
+<hr>
+<h2 id="sprint-11-관리자-f109-f121-담당-전성환-">Sprint 11 — 관리자 (F109 ~ F121)  〔담당: 전성환〕</h2>
+<h3 id="11-1-가드">11.1 가드</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>/api/admin/**</code> 전 구간 <code>hasRole('ADMIN')</code> (<code>SecurityConfig</code>)</li>
+<li class="cb"><span class="ci">☐</span> 비ADMIN 접근 → 403 (<code>FORBIDDEN</code>)</li>
+</ul>
+<h3 id="11-2-대시보드-f110-">11.2 대시보드 (F110)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>GET /api/admin/dashboard</code> — 회원 수 / 게시글 수 / 진행 중 경매 수 / 신고 대기 수 / 결제 요약</li>
+</ul>
+<h3 id="11-3-회원-관리-f111-f113-">11.3 회원 관리 (F111 ~ F113)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>GET /api/admin/members?status=&amp;q=&amp;page=&amp;size=</code></li>
+<li class="cb"><span class="ci">☐</span> <code>PATCH /api/admin/members/{memberId}/suspend</code></li>
+<li class="cb"><span class="ci">☐</span> <code>PATCH /api/admin/members/{memberId}/restore</code></li>
+</ul>
+<h3 id="11-4-게시글-관리-f114-f115-">11.4 게시글 관리 (F114, F115)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>GET /api/admin/posts?status=&amp;q=&amp;page=&amp;size=</code></li>
+<li class="cb"><span class="ci">☐</span> <code>PATCH /api/admin/posts/{postId}/hide</code> — <code>status=HIDDEN</code></li>
+</ul>
+<h3 id="11-5-신고-처리-f116-f118-">11.5 신고 처리 (F116 ~ F118)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>GET /api/admin/reports?status=&amp;page=&amp;size=</code></li>
+<li class="cb"><span class="ci">☐</span> <code>GET /api/admin/reports/{reportId}</code></li>
+<li class="cb"><span class="ci">☐</span> <code>PATCH /api/admin/reports/{reportId}</code> — status=ACCEPTED/REJECTED + 처리 메모</li>
+<li class="cb"><span class="ci">☐</span> 승인 시 옵션으로 게시글 HIDDEN / 회원 SUSPENDED 연계</li>
+<li class="cb"><span class="ci">☐</span> 알림 <code>REPORT_PROCESSED</code> 발행</li>
+</ul>
+<h3 id="11-6-경매-결제-조회-f119-f120-">11.6 경매 / 결제 조회 (F119, F120)</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>GET /api/admin/auctions?status=&amp;page=&amp;size=</code></li>
+<li class="cb"><span class="ci">☐</span> <code>GET /api/admin/payments?status=&amp;page=&amp;size=</code></li>
+</ul>
+<hr>
+<h2 id="sprint-12-마무리-담당-공통-">Sprint 12 — 마무리  〔담당: 공통〕</h2>
+<h3 id="12-1-문서">12.1 문서</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> OpenAPI 스펙이 모든 컨트롤러에서 정상 생성되는지 확인</li>
+<li class="cb"><span class="ci">☐</span> <code>README.md</code> — 로컬 실행 방법, 프로파일, 환경변수</li>
+<li class="cb"><span class="ci">☐</span> 에러 코드 표 최신화 (<code>docs/에러코드.md</code> 신설 검토)</li>
+</ul>
+<h3 id="12-2-품질">12.2 품질</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> 핵심 서비스 단위 테스트 커버리지 확보 (Auction/Trade/Payment)</li>
+<li class="cb"><span class="ci">☐</span> 통합 테스트 (Testcontainers MySQL) — 회원가입→경매→채팅→결제→완료 happy path</li>
+<li class="cb"><span class="ci">☐</span> 동시성 시나리오 테스트 통과 (입찰, 결제)</li>
+<li class="cb"><span class="ci">☐</span> <code>./gradlew test</code> CI 통과</li>
+</ul>
+<h3 id="12-3-운영-준비">12.3 운영 준비</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> <code>application-prod.yaml</code> 환경변수만으로 기동 가능</li>
+<li class="cb"><span class="ci">☐</span> 로그 포맷 (JSON or 표준) 정리</li>
+<li class="cb"><span class="ci">☐</span> CORS 운영 도메인 화이트리스트</li>
+<li class="cb"><span class="ci">☐</span> JWT 시크릿 회전 절차 메모</li>
+</ul>
+<hr>
+<h2 id="횡단-관심사-체크">횡단 관심사 체크</h2>
+<blockquote>스프린트 진행 중 수시로 확인하는 항목.</blockquote>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> 모든 controller 는 try/catch 없음 (전역 핸들러 위임)</li>
+<li class="cb"><span class="ci">☐</span> 모든 service 는 <code>@Transactional</code> 적정 적용</li>
+<li class="cb"><span class="ci">☐</span> 다른 도메인의 Mapper 직접 호출 없음 (도메인 Service 통해서만)</li>
+<li class="cb"><span class="ci">☐</span> 상태 전이는 단일 진입점 메서드를 통해서만 수행</li>
+<li class="cb"><span class="ci">☐</span> <code>SELECT ... FOR UPDATE</code> 가 필요한 경로(경매/결제) 명시적 사용</li>
+<li class="cb"><span class="ci">☐</span> WebSocket 메시지에 참여자 검증 누락 없음</li>
+<li class="cb"><span class="ci">☐</span> 응답 DTO 가 비밀번호/내부 키 노출하지 않음</li>
+<li class="cb"><span class="ci">☐</span> 모든 에러는 <code>{code, message, field?}</code> 포맷</li>
+<li class="cb"><span class="ci">☐</span> N+1 쿼리 점검 (목록 API)</li>
+<li class="cb"><span class="ci">☐</span> 페이지네이션은 <code>PageResponse&lt;T&gt;</code> 통일</li>
+</ul>
+<h3 id="핵심-도메인-ddd-전용-점검-auction-donation-trade-payment">핵심 도메인(DDD) 전용 점검 — auction · donation · trade · payment</h3>
+<ul class="lst">
+<li class="cb"><span class="ci">☐</span> 비즈니스 규칙(R##)을 애플리케이션 서비스가 아니라 애그리거트 루트 메서드에서 검증</li>
+<li class="cb"><span class="ci">☐</span> 애그리거트 외부에서 내부 엔티티(<code>Bid</code>, <code>DonationCandidate</code>)를 직접 변경하지 않음 (루트 경유)</li>
+<li class="cb"><span class="ci">☐</span> 다른 애그리거트를 객체가 아닌 ID로 참조</li>
+<li class="cb"><span class="ci">☐</span> 애플리케이션 서비스가 다른 컨텍스트의 Mapper를 직접 호출하지 않음 (서비스 호출 또는 도메인 이벤트)</li>
+<li class="cb"><span class="ci">☐</span> 리포지토리 인터페이스는 <code>domain/</code>, 구현체·Mapper는 <code>infrastructure/</code> 에 위치</li>
+<li class="cb"><span class="ci">☐</span> 한 트랜잭션은 한 애그리거트만 수정 (§9.2 의도적 예외 2건 제외: 신청자 선택, 결제 성공)</li>
+<li class="cb"><span class="ci">☐</span> 도메인 이벤트 이름은 과거형 (<code>BidPlaced</code>, <code>PaymentCompleted</code> ...)</li>
+<li class="cb"><span class="ci">☐</span> 부가 효과(알림/WebSocket push)는 <code>@TransactionalEventListener(AFTER_COMMIT)</code> 로 분리</li>
+<li class="cb"><span class="ci">☐</span> <code>Money</code> Shared Kernel 변경 시 경매·거래·결제 세 컨텍스트 모두 검토</li>
+</ul>
+<hr>
+<h2 id="진행-요약">진행 요약</h2>
+<blockquote>스프린트 단위 진척률을 한눈에 보기 위한 표. 항목을 모두 체크하면 [x] 로 갱신.</blockquote>
+<div class="tbl-wrap"><table>
+<thead><tr><th>스프린트</th><th>범위</th><th>담당</th><th>상태</th></tr></thead>
+<tbody><tr><td>Sprint 0</td><td>기반 세팅 / Flyway / 보안 / 스토리지</td><td>전성환</td><td>[ ]</td></tr>
+<tr><td>Sprint 1</td><td>회원 / 인증</td><td>최태선</td><td>[ ]</td></tr>
+<tr><td>Sprint 2</td><td>게시글 / 이미지 / 찜</td><td>최태선</td><td>[ ]</td></tr>
+<tr><td>Sprint 3</td><td>나눔</td><td>최태선</td><td>[ ]</td></tr>
+<tr><td>Sprint 4</td><td>경매 / 입찰 / 마감</td><td>최태선</td><td>[ ]</td></tr>
+<tr><td>Sprint 5</td><td>거래 / 채팅</td><td>분담 (거래 최태선 / 채팅 전성환)</td><td>[ ]</td></tr>
+<tr><td>Sprint 6</td><td>결제 / 에스크로</td><td>전성환</td><td>[ ]</td></tr>
+<tr><td>Sprint 7</td><td>온도 / 감사 메시지</td><td>최태선</td><td>[ ]</td></tr>
+<tr><td>Sprint 8</td><td>알림</td><td>전성환</td><td>[ ]</td></tr>
+<tr><td>Sprint 9</td><td>신고</td><td>전성환</td><td>[ ]</td></tr>
+<tr><td>Sprint 10</td><td>공지사항</td><td>전성환</td><td>[ ]</td></tr>
+<tr><td>Sprint 11</td><td>관리자</td><td>전성환</td><td>[ ]</td></tr>
+<tr><td>Sprint 12</td><td>마무리 / 운영 준비</td><td>공통</td><td>[ ]</td></tr>
+</tbody></table></div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

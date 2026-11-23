@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.post.repository.FavoriteMapper">
+
+	<insert id="insert" parameterType="com.ssafy.nanum.post.domain.PostFavorite"
+			useGeneratedKeys="true" keyProperty="favoriteId">
+		INSERT INTO post_favorite (
+			post_id,
+			member_id
+		) VALUES (
+			#{postId},
+			#{memberId}
+		)
+	</insert>
+
+	<delete id="delete">
+		DELETE FROM post_favorite
+		WHERE post_id = #{postId}
+		  AND member_id = #{memberId}
+	</delete>
+
+	<select id="exists" resultType="boolean">
+		SELECT EXISTS (
+			SELECT 1
+			FROM post_favorite
+			WHERE post_id = #{postId}
+			  AND member_id = #{memberId}
+		)
+	</select>
+
+	<select id="listByMember" resultMap="com.ssafy.nanum.post.repository.PostMapper.PostResultMap">
+		SELECT
+			p.post_id,
+			p.member_id,
+			p.title,
+			p.content,
+			p.trade_type,
+			p.status,
+			p.category,
+			p.location,
+			p.thumbnail_image_url,
+			p.view_count,
+			p.favorite_count,
+			p.created_at,
+			p.updated_at
+		FROM post_favorite pf
+		INNER JOIN post p ON p.post_id = pf.post_id
+		WHERE pf.member_id = #{memberId}
+		AND p.status NOT IN ('DELETED', 'HIDDEN')
+		<if test="condition != null and condition.tradeType != null">
+			AND p.trade_type = #{condition.tradeType}
+		</if>
+		<if test="condition != null and condition.status != null">
+			AND p.status = #{condition.status}
+		</if>
+		<if test="condition != null and condition.category != null and condition.category != '' and condition.category != '전체'">
+			AND p.category = #{condition.category}
+		</if>
+		<if test="condition != null and condition.location != null and condition.location != '' and condition.location != '전체'">
+			AND p.location = #{condition.location}
+		</if>
+		<if test="condition != null and condition.keyword != null and condition.keyword != ''">
+			AND (
+				p.title LIKE CONCAT('%', #{condition.keyword}, '%')
+				OR p.content LIKE CONCAT('%', #{condition.keyword}, '%')
+			)
+		</if>
+		ORDER BY pf.created_at DESC, pf.favorite_id DESC
+		<choose>
+			<when test="condition != null">
+				LIMIT #{condition.limit}
+				OFFSET #{condition.offset}
+			</when>
+			<otherwise>
+				LIMIT 20
+				OFFSET 0
+			</otherwise>
+		</choose>
+	</select>
+
+	<select id="countByMember" resultType="long">
+		SELECT COUNT(*)
+		FROM post_favorite pf
+		INNER JOIN post p ON p.post_id = pf.post_id
+		WHERE pf.member_id = #{memberId}
+		AND p.status NOT IN ('DELETED', 'HIDDEN')
+		<if test="condition != null and condition.tradeType != null">
+			AND p.trade_type = #{condition.tradeType}
+		</if>
+		<if test="condition != null and condition.status != null">
+			AND p.status = #{condition.status}
+		</if>
+		<if test="condition != null and condition.category != null and condition.category != '' and condition.category != '전체'">
+			AND p.category = #{condition.category}
+		</if>
+		<if test="condition != null and condition.location != null and condition.location != '' and condition.location != '전체'">
+			AND p.location = #{condition.location}
+		</if>
+		<if test="condition != null and condition.keyword != null and condition.keyword != ''">
+			AND (
+				p.title LIKE CONCAT('%', #{condition.keyword}, '%')
+				OR p.content LIKE CONCAT('%', #{condition.keyword}, '%')
+			)
+		</if>
+	</select>
+
+</mapper>

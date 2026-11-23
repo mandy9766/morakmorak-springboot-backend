@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ERD 설계서 — 나눔터</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Malgun Gothic','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;line-height:1.75;color:#2c2c2c;background:#f4f3ef}
+a{color:#7a5c1e;text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Layout */
+.layout{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{width:250px;flex-shrink:0;background:#1e1e1e;color:#ccc;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100}
+.sb-title{padding:20px 18px 14px;font-size:13px;font-weight:700;color:#f0c040;border-bottom:1px solid #333;letter-spacing:.03em}
+.sb-sub{padding:14px 18px 4px;font-size:10.5px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.09em}
+.sidebar nav a{display:block;padding:7px 18px;font-size:13px;color:#b0b0b0;transition:background .15s,color .15s}
+.sidebar nav a:hover{background:#2a2a2a;color:#f0c040;text-decoration:none}
+.sidebar nav a.active{background:#2a2a2a;color:#f0c040;border-left:3px solid #f0c040}
+
+/* Main */
+.main{margin-left:250px;flex:1;min-width:0}
+.ph{background:linear-gradient(135deg,#3d3523 0%,#6b5a2e 100%);color:#fff;padding:38px 48px}
+.ph h1{font-size:26px;font-weight:700;margin-bottom:6px}
+.ph .psub{font-size:13px;opacity:.7}
+.content{max-width:920px;padding:40px 48px}
+
+/* Headings */
+h1{font-size:24px;margin:40px 0 14px;color:#1a1a1a;border-bottom:2px solid #c8a84b;padding-bottom:8px}
+h2{font-size:19px;margin:34px 0 12px;color:#2a2a2a;padding-left:12px;border-left:4px solid #c8a84b}
+h3{font-size:16px;margin:26px 0 10px;color:#333;font-weight:700}
+h4{font-size:15px;margin:20px 0 8px;color:#444}
+h5,h6{font-size:14px;margin:16px 0 6px;color:#555}
+p{margin:8px 0}
+
+/* Code */
+code{background:#f0ede6;border:1px solid #d4cfc4;border-radius:3px;padding:1px 5px;font-family:'D2Coding','Consolas','Courier New',monospace;font-size:13px;color:#c0392b}
+.code-block{background:#1a1a1a;border-radius:8px;margin:16px 0;overflow:hidden;border:1px solid #333}
+.code-lang{display:block;background:#262626;color:#888;font-family:monospace;font-size:11px;padding:5px 14px;border-bottom:1px solid #333}
+.code-block pre{padding:16px 18px;overflow-x:auto;margin:0;-webkit-overflow-scrolling:touch}
+.code-block code{background:none;border:none;color:#d4d4d4;font-size:13px;padding:0;line-height:1.6}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:16px 0;border-radius:8px;border:1px solid #ddd8ce}
+table{border-collapse:collapse;width:100%;min-width:400px}
+th{background:#3d3523;color:#f0e8d0;text-align:left;padding:10px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+td{padding:9px 14px;font-size:13px;border-bottom:1px solid #ede8e0;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#faf8f5}
+tr:hover td{background:#f5f0e8}
+
+/* Lists */
+.lst{padding-left:20px;margin:8px 0}
+.lst li{margin:4px 0;line-height:1.7}
+ul.lst{list-style:none;padding-left:0}
+ul.lst>li{padding-left:18px;position:relative}
+ul.lst>li::before{content:'▸';color:#c8a84b;position:absolute;left:0;font-size:12px;top:2px}
+ul.lst li.cb{padding-left:0}
+ul.lst li.cb::before{content:none}
+ol.lst{padding-left:22px}
+
+/* Checkboxes */
+.cb{list-style:none}
+.ci{font-size:15px;margin-right:6px}
+.cb.done{color:#276d30}
+.cb.done .ci{color:#276d30}
+.cb:not(.done) .ci{color:#999}
+
+/* Blockquote */
+blockquote{border-left:4px solid #c8a84b;background:#faf8f2;padding:12px 18px;margin:16px 0;font-size:14px;color:#555;border-radius:0 6px 6px 0;line-height:1.7}
+
+/* HR */
+hr{border:none;border-top:1px solid #ddd;margin:32px 0}
+
+strong{font-weight:700}
+em{font-style:italic}
+
+@media(max-width:768px){.sidebar{display:none}.main{margin-left:0}.content,.ph{padding:24px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-title">🏪 나눔터<br>개발 문서</div>
+    <nav>
+      <div class="sb-sub">문서 목록</div>
+      <a href="index.html">🏠 홈 (인덱스)</a>
+<a href="기능명세서_수정본.html">📋 기능명세서</a>
+<a href="ERD_수정본.html" class="active">🗄️ ERD 설계서</a>
+<a href="DDD_설계.html">🏗️ DDD 설계서</a>
+<a href="백엔드_아키텍처.html">⚙️ 백엔드 아키텍처</a>
+<a href="구현_체크리스트.html">✅ 구현 체크리스트</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <div class="ph">
+      <h1>ERD 설계서</h1>
+      <div class="psub">나눔·경매 기반 중고거래 플랫폼 — 설계 문서</div>
+    </div>
+    <div class="content">
+<h1 id="erd-설계서-수정본-">ERD 설계서 (수정본)</h1>
+<h1 id="최종-실행-순서">최종 실행 순서</h1>
+<div class="code-block"><pre><code>1. member
+2. post
+3. post_image
+4. post_favorite
+5. donation_candidate
+6. auction
+7. bid
+8. trade
+9. chat_room
+10. chat_room_read
+11. message
+12. payment
+13. temperature_history
+14. thanks_message
+15. notification
+16. report
+17. notice
+18. auction.winning_bid_id FK 추가</code></pre></div>
+<h2 id="member">Member</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE member (
+    member_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    nickname VARCHAR(50) NOT NULL UNIQUE,
+    profile_image_url VARCHAR(500),
+    temperature DECIMAL(4,1) NOT NULL DEFAULT 36.5,
+    role VARCHAR(20) NOT NULL DEFAULT 'USER',
+    status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+    last_login_at DATETIME,
+    withdrawn_at DATETIME,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT chk_member_role
+        CHECK (role IN ('USER', 'ADMIN')),
+
+    CONSTRAINT chk_member_status
+        CHECK (status IN ('ACTIVE', 'SUSPENDED', 'WITHDRAWN'))
+);</code></pre></div>
+<h2 id="post">Post</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE post (
+    post_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    member_id BIGINT NOT NULL,
+
+    title VARCHAR(100) NOT NULL,
+    content TEXT NOT NULL,
+
+    trade_type VARCHAR(20) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'OPEN',
+
+    category VARCHAR(50) NOT NULL DEFAULT '기타',
+    location VARCHAR(100),
+
+    thumbnail_image_url VARCHAR(500),
+
+    view_count INT NOT NULL DEFAULT 0,
+    favorite_count INT NOT NULL DEFAULT 0,
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT chk_post_trade_type
+        CHECK (trade_type IN ('DONATION', 'AUCTION')),
+
+    CONSTRAINT chk_post_status
+        CHECK (status IN ('OPEN', 'RESERVED', 'IN_TRADE', 'COMPLETED', 'CANCELED', 'HIDDEN', 'DELETED')),
+
+    CONSTRAINT fk_post_member
+        FOREIGN KEY (member_id)
+        REFERENCES member(member_id),
+
+    INDEX idx_post_status_created (status, created_at)
+);</code></pre></div>
+<h2 id="post-image">Post Image</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE post_image (
+    image_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    post_id BIGINT NOT NULL,
+
+    image_url VARCHAR(500) NOT NULL,
+    original_file_name VARCHAR(255),
+    stored_file_name VARCHAR(255),
+
+    sort_order INT NOT NULL DEFAULT 0,
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_post_image_post
+        FOREIGN KEY (post_id)
+        REFERENCES post(post_id),
+
+    INDEX idx_post_image_post_sort (post_id, sort_order)
+);</code></pre></div>
+<h2 id="post-favorite">Post Favorite</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE post_favorite (
+    favorite_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    post_id BIGINT NOT NULL,
+    member_id BIGINT NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_post_favorite_post
+        FOREIGN KEY (post_id)
+        REFERENCES post(post_id),
+
+    CONSTRAINT fk_post_favorite_member
+        FOREIGN KEY (member_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT uk_post_favorite
+        UNIQUE (post_id, member_id),
+
+    INDEX idx_post_favorite_member_created (member_id, created_at)
+);</code></pre></div>
+<blockquote><code>post.favorite_count</code>는 어플리케이션 레벨에서 찜 추가/취소 시 동기화한다.</blockquote>
+<h2 id="donation-candidate">Donation Candidate</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE donation_candidate (
+    candidate_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    post_id BIGINT NOT NULL,
+    member_id BIGINT NOT NULL,
+
+    status VARCHAR(20) NOT NULL DEFAULT 'WAITING',
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    selected_at DATETIME,
+    canceled_at DATETIME,
+
+    CONSTRAINT chk_donation_candidate_status
+        CHECK (status IN ('WAITING', 'SELECTED', 'REJECTED', 'CANCELED')),
+
+    CONSTRAINT fk_donation_candidate_post
+        FOREIGN KEY (post_id)
+        REFERENCES post(post_id),
+
+    CONSTRAINT fk_donation_candidate_member
+        FOREIGN KEY (member_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT uk_donation_candidate
+        UNIQUE (post_id, member_id)
+);</code></pre></div>
+<h2 id="auction">Auction</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE auction (
+    auction_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    post_id BIGINT NOT NULL UNIQUE,
+
+    start_price BIGINT NOT NULL,
+    current_price BIGINT NOT NULL,
+    buy_now_price BIGINT,
+
+    bid_unit BIGINT NOT NULL DEFAULT 100,
+
+    start_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    end_at DATETIME NOT NULL,
+    closed_at DATETIME,
+
+    status VARCHAR(20) NOT NULL DEFAULT 'OPEN',
+
+    winning_bid_id BIGINT,
+
+    bid_count INT NOT NULL DEFAULT 0,
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT chk_auction_status
+        CHECK (status IN ('OPEN', 'RESERVED', 'IN_TRADE', 'SOLD', 'FAILED', 'CANCELED')),
+
+    CONSTRAINT fk_auction_post
+        FOREIGN KEY (post_id)
+        REFERENCES post(post_id),
+
+    INDEX idx_auction_status_end_at (status, end_at)
+);</code></pre></div>
+<blockquote><code>winner_id</code>는 <code>winning_bid_id</code>로 조회 가능하므로 중복 컬럼을 제거함.<br>
+<code>winning_bid_id</code> FK는 순환 참조 때문에 <code>auction</code>, <code>bid</code> 생성 후 따로 추가.</blockquote>
+<h2 id="bid">Bid</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE bid (
+    bid_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    auction_id BIGINT NOT NULL,
+    member_id BIGINT NOT NULL,
+
+    bid_price BIGINT NOT NULL,
+
+    status VARCHAR(20) NOT NULL DEFAULT 'WINNING',
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT chk_bid_status
+        CHECK (status IN ('WINNING', 'OUTBID', 'WON', 'LOST', 'CANCELED')),
+
+    CONSTRAINT fk_bid_auction
+        FOREIGN KEY (auction_id)
+        REFERENCES auction(auction_id),
+
+    CONSTRAINT fk_bid_member
+        FOREIGN KEY (member_id)
+        REFERENCES member(member_id),
+
+    INDEX idx_bid_auction_created (auction_id, created_at),
+    INDEX idx_bid_auction_price (auction_id, bid_price DESC)
+);</code></pre></div>
+<blockquote>입찰 1건마다 결제(<code>payment</code>)가 1건 생성되어 입찰가가 에스크로로 보관된다.<br>
+<code>OUTBID</code>로 밀린 입찰의 결제는 즉시 환불되고, 최종 <code>WON</code> 입찰의 결제만 거래 완료 시 판매자에게 정산된다.</blockquote>
+<h2 id="trade">Trade</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE trade (
+    trade_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    post_id BIGINT NOT NULL,
+
+    auction_id BIGINT,
+    donation_candidate_id BIGINT,
+
+    provider_id BIGINT NOT NULL,
+    receiver_id BIGINT NOT NULL,
+
+    trade_type VARCHAR(20) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'CREATED',
+
+    final_price BIGINT NOT NULL DEFAULT 0,
+
+    canceled_reason VARCHAR(50),
+    canceled_detail TEXT,
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    completed_at DATETIME,
+    canceled_at DATETIME,
+
+    CONSTRAINT fk_trade_post
+        FOREIGN KEY (post_id)
+        REFERENCES post(post_id),
+
+    CONSTRAINT fk_trade_auction
+        FOREIGN KEY (auction_id)
+        REFERENCES auction(auction_id),
+
+    CONSTRAINT fk_trade_donation_candidate
+        FOREIGN KEY (donation_candidate_id)
+        REFERENCES donation_candidate(candidate_id),
+
+    CONSTRAINT fk_trade_provider
+        FOREIGN KEY (provider_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT fk_trade_receiver
+        FOREIGN KEY (receiver_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT uk_trade_auction
+        UNIQUE (auction_id),
+
+    CONSTRAINT uk_trade_donation_candidate
+        UNIQUE (donation_candidate_id),
+
+    CONSTRAINT chk_trade_different_members
+        CHECK (provider_id &lt;&gt; receiver_id),
+
+    CONSTRAINT chk_trade_type
+        CHECK (trade_type IN ('DONATION', 'AUCTION')),
+
+    CONSTRAINT chk_trade_status
+        CHECK (status IN ('CREATED', 'IN_TRADE', 'COMPLETED', 'CANCELED')),
+
+    CONSTRAINT chk_trade_final_price
+        CHECK (final_price &gt;= 0),
+
+    CONSTRAINT chk_trade_reference_by_type
+        CHECK (
+            (
+                trade_type = 'DONATION'
+                AND donation_candidate_id IS NOT NULL
+                AND auction_id IS NULL
+            )
+            OR
+            (
+                trade_type = 'AUCTION'
+                AND auction_id IS NOT NULL
+                AND donation_candidate_id IS NULL
+            )
+        ),
+
+    INDEX idx_trade_provider_status (provider_id, status),
+    INDEX idx_trade_receiver_status (receiver_id, status),
+    INDEX idx_trade_post_status (post_id, status)
+);</code></pre></div>
+<h2 id="chat-room">Chat Room</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE chat_room (
+    chat_room_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    trade_id BIGINT NOT NULL,
+
+    seller_id BIGINT NOT NULL,
+    buyer_id BIGINT NOT NULL,
+
+    status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+
+    last_message_content VARCHAR(500),
+    last_message_at DATETIME,
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT chk_chat_room_status
+        CHECK (status IN ('ACTIVE', 'COMPLETED', 'CANCELED', 'BLOCKED')),
+
+    CONSTRAINT fk_chat_room_trade
+        FOREIGN KEY (trade_id)
+        REFERENCES trade(trade_id),
+
+    CONSTRAINT fk_chat_room_seller
+        FOREIGN KEY (seller_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT fk_chat_room_buyer
+        FOREIGN KEY (buyer_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT uk_chat_room_trade
+        UNIQUE (trade_id),
+
+    CONSTRAINT chk_chat_room_different_members
+        CHECK (seller_id &lt;&gt; buyer_id),
+
+    INDEX idx_chat_room_seller_last_message (seller_id, last_message_at),
+    INDEX idx_chat_room_buyer_last_message (buyer_id, last_message_at)
+);</code></pre></div>
+<blockquote>네이밍을 <code>owner_id</code> / <code>partner_id</code>에서 <code>seller_id</code> / <code>buyer_id</code>로 변경.<br>
+나눔의 경우 나눔자가 <code>seller_id</code>, 받는 사람이 <code>buyer_id</code>로 매핑된다.<br>
+<code>trade.provider_id</code> → <code>seller_id</code>, <code>trade.receiver_id</code> → <code>buyer_id</code>로 일관성 유지.</blockquote>
+<h2 id="chat-room-read">Chat Room Read</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE chat_room_read (
+    chat_room_read_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    chat_room_id BIGINT NOT NULL,
+    member_id BIGINT NOT NULL,
+
+    last_read_message_id BIGINT,
+    last_read_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_chat_room_read_chat_room
+        FOREIGN KEY (chat_room_id)
+        REFERENCES chat_room(chat_room_id),
+
+    CONSTRAINT fk_chat_room_read_member
+        FOREIGN KEY (member_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT uk_chat_room_read
+        UNIQUE (chat_room_id, member_id)
+);</code></pre></div>
+<blockquote>채팅방 참여자별로 마지막으로 읽은 메시지 ID를 기록.<br>
+안 읽은 메시지 수는 <code>message_id &gt; last_read_message_id</code> 조건으로 계산.</blockquote>
+<h2 id="message">Message</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE message (
+    message_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    chat_room_id BIGINT NOT NULL,
+    sender_id BIGINT,
+
+    content TEXT NOT NULL,
+    message_type VARCHAR(20) NOT NULL DEFAULT 'TEXT',
+
+    deleted_at DATETIME,
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_message_chat_room
+        FOREIGN KEY (chat_room_id)
+        REFERENCES chat_room(chat_room_id),
+
+    CONSTRAINT fk_message_sender
+        FOREIGN KEY (sender_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT chk_message_type
+        CHECK (message_type IN ('TEXT', 'IMAGE', 'SYSTEM')),
+
+    CONSTRAINT chk_message_sender
+        CHECK (
+            (message_type = 'SYSTEM' AND sender_id IS NULL)
+            OR (message_type &lt;&gt; 'SYSTEM' AND sender_id IS NOT NULL)
+        ),
+
+    INDEX idx_message_chat_room_created_id (chat_room_id, created_at, message_id)
+);</code></pre></div>
+<blockquote>시스템 메시지는 sender_id가 NULL이며 message_type이 'SYSTEM'인 경우만 허용.</blockquote>
+<h2 id="payment">Payment</h2>
+<blockquote>경매 에스크로 결제 모델: 결제는 <strong>입찰(bid) 단위</strong>로 생성된다. 입찰 시 입찰가가 결제되어 플랫폼이 보관(<code>HELD</code>)하고,<br>
+상위 입찰/거래 취소 시 환불(<code>REFUNDED</code>), 거래 완료 시 판매자에게 정산(<code>SETTLED</code>)된다.</blockquote>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE payment (
+    payment_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+    bid_id BIGINT NOT NULL,
+    auction_id BIGINT NOT NULL,
+    trade_id BIGINT,
+
+    payer_id BIGINT NOT NULL,
+    payee_id BIGINT NOT NULL,
+
+    amount BIGINT NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'HELD',
+
+    pg_provider VARCHAR(50),
+    pg_payment_key VARCHAR(255),
+    pg_order_id VARCHAR(255),
+    pg_refund_key VARCHAR(255),
+
+    refund_reason VARCHAR(50),
+
+    held_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    refunded_at DATETIME,
+    settled_at DATETIME,
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_payment_bid
+        FOREIGN KEY (bid_id)
+        REFERENCES bid(bid_id),
+
+    CONSTRAINT fk_payment_auction
+        FOREIGN KEY (auction_id)
+        REFERENCES auction(auction_id),
+
+    CONSTRAINT fk_payment_trade
+        FOREIGN KEY (trade_id)
+        REFERENCES trade(trade_id),
+
+    CONSTRAINT fk_payment_payer
+        FOREIGN KEY (payer_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT fk_payment_payee
+        FOREIGN KEY (payee_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT uk_payment_bid
+        UNIQUE (bid_id),
+
+    CONSTRAINT uk_payment_trade
+        UNIQUE (trade_id),
+
+    CONSTRAINT chk_payment_status
+        CHECK (status IN ('HELD', 'REFUNDED', 'SETTLED')),
+
+    CONSTRAINT chk_payment_amount
+        CHECK (amount &gt; 0),
+
+    INDEX idx_payment_auction_status (auction_id, status),
+    INDEX idx_payment_payer_status (payer_id, status),
+    INDEX idx_payment_status_created (status, created_at)
+);</code></pre></div>
+<blockquote><code>uk_payment_bid</code>: 입찰 1건당 결제 1건. <code>payer_id</code>=입찰자, <code>payee_id</code>=판매자.<br>
+<code>status</code> 흐름: <code>HELD</code>(입찰 성공·에스크로 보관) → <code>REFUNDED</code>(상위 입찰/거래 취소) 또는 <code>SETTLED</code>(거래 완료·판매자 정산).<br>
+<code>trade_id</code>는 낙찰·즉시구매로 거래가 생성될 때 <strong>낙찰 입찰의 결제 건에만</strong> 채워진다. <code>uk_payment_trade</code>가 거래당 정산 결제 1건을 보장한다.<br>
+<code>refund_reason</code>: 환불 사유 (<code>OUTBID</code> 상위 입찰 / <code>TRADE_CANCELED</code> 거래 취소 / <code>BID_REJECTED</code> 입찰 무효).<br>
+PG 승인이 실패한 입찰은 입찰 자체가 성립하지 않으므로 payment row를 남기지 않는다.</blockquote>
+<h2 id="temperature-history">Temperature History</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE temperature_history (
+    temperature_history_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    member_id BIGINT NOT NULL,
+    trade_id BIGINT NOT NULL,
+
+    change_value DECIMAL(4,1) NOT NULL,
+    reason VARCHAR(50) NOT NULL,
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_temperature_history_member
+        FOREIGN KEY (member_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT fk_temperature_history_trade
+        FOREIGN KEY (trade_id)
+        REFERENCES trade(trade_id),
+
+    CONSTRAINT chk_temperature_change_value
+        CHECK (change_value &lt;&gt; 0),
+
+    INDEX idx_temperature_history_member_created (member_id, created_at)
+);</code></pre></div>
+<h2 id="thanks-message">Thanks Message</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE thanks_message (
+    thanks_message_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    trade_id BIGINT NOT NULL,
+
+    sender_id BIGINT NOT NULL,
+    receiver_id BIGINT NOT NULL,
+
+    content TEXT NOT NULL,
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_thanks_message_trade
+        FOREIGN KEY (trade_id)
+        REFERENCES trade(trade_id),
+
+    CONSTRAINT fk_thanks_message_sender
+        FOREIGN KEY (sender_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT fk_thanks_message_receiver
+        FOREIGN KEY (receiver_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT uk_thanks_message_trade_sender
+        UNIQUE (trade_id, sender_id),
+
+    CONSTRAINT chk_thanks_message_different_members
+        CHECK (sender_id &lt;&gt; receiver_id),
+
+    INDEX idx_thanks_message_receiver_created (receiver_id, created_at)
+);</code></pre></div>
+<h2 id="notification">Notification</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE notification (
+    notification_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    member_id BIGINT NOT NULL,
+
+    type VARCHAR(50) NOT NULL,
+    title VARCHAR(200) NOT NULL,
+    content VARCHAR(500),
+
+    target_post_id BIGINT,
+    target_trade_id BIGINT,
+    target_chat_room_id BIGINT,
+    target_url VARCHAR(500),
+
+    is_read BOOLEAN NOT NULL DEFAULT FALSE,
+    read_at DATETIME,
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_notification_member
+        FOREIGN KEY (member_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT fk_notification_target_post
+        FOREIGN KEY (target_post_id)
+        REFERENCES post(post_id),
+
+    CONSTRAINT fk_notification_target_trade
+        FOREIGN KEY (target_trade_id)
+        REFERENCES trade(trade_id),
+
+    CONSTRAINT fk_notification_target_chat_room
+        FOREIGN KEY (target_chat_room_id)
+        REFERENCES chat_room(chat_room_id),
+
+    CONSTRAINT chk_notification_type
+        CHECK (type IN (
+            'DONATION_SELECTED',
+            'BID_OUTBID',
+            'AUCTION_WON',
+            'BUY_NOW_CONFIRMED',
+            'PAYMENT_COMPLETED',
+            'SETTLEMENT_COMPLETED',
+            'TRADE_CANCELED',
+            'CHAT_NEW_MESSAGE',
+            'REPORT_PROCESSED'
+        )),
+
+    INDEX idx_notification_member_created (member_id, created_at DESC),
+    INDEX idx_notification_member_unread (member_id, is_read, created_at DESC)
+);</code></pre></div>
+<blockquote>알림 발송 대상 이벤트: 나눔 신청자 선택, 입찰 밀림(환불), 낙찰 확정, 즉시구매 확정, 거래 완료, 판매자 정산, 거래 취소, 채팅 새 메시지, 신고 처리 결과.</blockquote>
+<h2 id="report">Report</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE report (
+    report_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+    reporter_id BIGINT NOT NULL,
+
+    target_member_id BIGINT,
+    target_post_id BIGINT,
+    target_chat_room_id BIGINT,
+    target_message_id BIGINT,
+
+    reason VARCHAR(50) NOT NULL,
+    content TEXT,
+
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+
+    processed_by BIGINT,
+    processed_at DATETIME,
+    process_memo TEXT,
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_report_reporter
+        FOREIGN KEY (reporter_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT fk_report_target_member
+        FOREIGN KEY (target_member_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT fk_report_target_post
+        FOREIGN KEY (target_post_id)
+        REFERENCES post(post_id),
+
+    CONSTRAINT fk_report_target_chat_room
+        FOREIGN KEY (target_chat_room_id)
+        REFERENCES chat_room(chat_room_id),
+
+    CONSTRAINT fk_report_target_message
+        FOREIGN KEY (target_message_id)
+        REFERENCES message(message_id),
+
+    CONSTRAINT fk_report_processed_by
+        FOREIGN KEY (processed_by)
+        REFERENCES member(member_id),
+
+    CONSTRAINT chk_report_status
+        CHECK (status IN ('PENDING', 'ACCEPTED', 'REJECTED')),
+
+    CONSTRAINT chk_report_target_exactly_one
+        CHECK (
+            (CASE WHEN target_member_id IS NOT NULL THEN 1 ELSE 0 END) +
+            (CASE WHEN target_post_id IS NOT NULL THEN 1 ELSE 0 END) +
+            (CASE WHEN target_chat_room_id IS NOT NULL THEN 1 ELSE 0 END) +
+            (CASE WHEN target_message_id IS NOT NULL THEN 1 ELSE 0 END) = 1
+        ),
+
+    INDEX idx_report_status_created (status, created_at),
+    INDEX idx_report_reporter_created (reporter_id, created_at)
+);</code></pre></div>
+<h2 id="notice">Notice</h2>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>CREATE TABLE notice (
+    notice_id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    admin_id BIGINT NOT NULL,
+
+    title VARCHAR(100) NOT NULL,
+    content TEXT NOT NULL,
+
+    status VARCHAR(20) NOT NULL DEFAULT 'VISIBLE',
+
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    deleted_at DATETIME,
+
+    CONSTRAINT fk_notice_admin
+        FOREIGN KEY (admin_id)
+        REFERENCES member(member_id),
+
+    CONSTRAINT chk_notice_status
+        CHECK (status IN ('VISIBLE', 'HIDDEN', 'DELETED')),
+
+    INDEX idx_notice_status_created (status, created_at)
+);</code></pre></div>
+<h2 id="auction-winning_bid_id-fk-추가">auction.winning_bid_id FK 추가</h2>
+<p><code>auction.winning_bid_id</code> FK는 순환 참조 때문에 <code>auction</code>, <code>bid</code> 생성 후 따로 추가.</p>
+<div class="code-block"><span class="code-lang">sql</span><pre><code>ALTER TABLE auction
+ADD CONSTRAINT fk_auction_winning_bid
+FOREIGN KEY (winning_bid_id)
+REFERENCES bid(bid_id);</code></pre></div>
+<hr>
+<h1 id="변경-사항-요약">변경 사항 요약</h1>
+<div class="tbl-wrap"><table>
+<thead><tr><th>변경</th><th>내용</th></tr></thead>
+<tbody><tr><td><code>auction.winner_id</code> 제거</td><td><code>winning_bid_id</code>로 조회 가능하여 중복 컬럼 삭제</td></tr>
+<tr><td><code>chat_room</code> 컬럼명 변경</td><td><code>owner_id</code> → <code>seller_id</code>, <code>partner_id</code> → <code>buyer_id</code></td></tr>
+<tr><td><code>chat_room</code> CHECK 추가</td><td>seller와 buyer가 동일 회원이 될 수 없음</td></tr>
+<tr><td><code>chat_room_read</code> 신규</td><td>채팅방 참여자별 마지막 읽은 메시지 추적</td></tr>
+<tr><td><code>message</code> CHECK 추가</td><td>SYSTEM 메시지는 sender_id NULL, 그 외는 NOT NULL</td></tr>
+<tr><td><code>message</code> 타입 CHECK</td><td>TEXT, IMAGE, SYSTEM만 허용</td></tr>
+<tr><td><code>상태값 CHECK 추가</code></td><td>member/post/donation_candidate/auction/bid/chat_room 상태 및 타입 제약 추가</td></tr>
+<tr><td><code>payment</code> 에스크로 모델 전환</td><td>결제를 거래 단위 → <strong>입찰 단위</strong>로 변경. 입찰 시 결제·보관, 상위 입찰 시 환불, 거래 완료 시 판매자 정산</td></tr>
+<tr><td><code>payment</code> 상태값 변경</td><td><code>READY/PAID/FAILED/CANCELED</code> → <code>HELD/REFUNDED/SETTLED</code></td></tr>
+<tr><td><code>payment</code> 컬럼 개편</td><td><code>bid_id</code>/<code>auction_id</code> FK 추가, <code>pg_refund_key</code>/<code>refund_reason</code>/<code>held_at</code>/<code>refunded_at</code>/<code>settled_at</code> 추가, <code>retry_count</code>/<code>fail_reason</code>/<code>cancel_reason</code>/<code>requested_at</code> 제거</td></tr>
+<tr><td><code>trade</code> 상태값 축소</td><td><code>PAYMENT_READY</code> 제거 (입찰 시 결제되므로 판매자 결제 요청 단계 불필요)</td></tr>
+<tr><td><code>notification</code> 타입 변경</td><td><code>PAYMENT_REQUESTED</code> 제거, <code>SETTLEMENT_COMPLETED</code>(판매자 정산 완료) 추가</td></tr>
+<tr><td><code>notification</code> 신규</td><td>알림 기능 테이블 추가</td></tr>
+<tr><td><code>report</code> 대상 제약 강화</td><td>신고 대상은 회원/게시글/채팅방/메시지 중 정확히 1개만 허용</td></tr>
+<tr><td><code>post_favorite</code> 인덱스 추가</td><td>내 찜 목록 조회용 <code>idx_post_favorite_member_created</code></td></tr>
+<tr><td><code>bid</code> 인덱스 추가</td><td>최고가 조회용 <code>idx_bid_auction_price</code></td></tr>
+</tbody></table></div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

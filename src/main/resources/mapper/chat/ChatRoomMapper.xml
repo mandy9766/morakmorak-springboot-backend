@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.chat.repository.ChatRoomMapper">
+
+	<resultMap id="ChatRoomResultMap" type="com.ssafy.nanum.chat.domain.ChatRoom">
+		<id property="chatRoomId" column="chat_room_id"/>
+		<result property="tradeId" column="trade_id"/>
+		<result property="sellerId" column="seller_id"/>
+		<result property="buyerId" column="buyer_id"/>
+		<result property="status" column="status"/>
+		<result property="lastMessageId" column="last_message_id"/>
+		<result property="lastMessageContent" column="last_message_content"/>
+		<result property="lastMessageAt" column="last_message_at"/>
+		<result property="createdAt" column="created_at"/>
+		<result property="updatedAt" column="updated_at"/>
+	</resultMap>
+
+	<sql id="ChatRoomColumns">
+		chat_room_id,
+		trade_id,
+		seller_id,
+		buyer_id,
+		status,
+		last_message_id,
+		last_message_content,
+		last_message_at,
+		created_at,
+		updated_at
+	</sql>
+
+	<resultMap id="ChatRoomSummaryResultMap" type="com.ssafy.nanum.chat.dto.ChatRoomSummary">
+		<id property="chatRoomId" column="chat_room_id"/>
+		<result property="tradeId" column="trade_id"/>
+		<result property="postId" column="post_id"/>
+		<result property="postTitle" column="post_title"/>
+		<result property="thumbnailImageUrl" column="thumbnail_image_url"/>
+		<result property="tradeType" column="trade_type"/>
+		<result property="tradeStatus" column="trade_status"/>
+		<result property="roomStatus" column="room_status"/>
+		<result property="sellerId" column="seller_id"/>
+		<result property="buyerId" column="buyer_id"/>
+		<result property="counterpartId" column="counterpart_id"/>
+		<result property="counterpartNickname" column="counterpart_nickname"/>
+		<result property="counterpartProfileImageUrl" column="counterpart_profile_image_url"/>
+		<result property="counterpartTemperature" column="counterpart_temperature"/>
+		<result property="finalPrice" column="final_price"/>
+		<result property="lastMessageContent" column="last_message_content"/>
+		<result property="lastMessageAt" column="last_message_at"/>
+		<result property="unreadCount" column="unread_count"/>
+	</resultMap>
+
+	<resultMap id="ChatRoomDetailResultMap" type="com.ssafy.nanum.chat.dto.ChatRoomDetailResponse">
+		<id property="chatRoomId" column="chat_room_id"/>
+		<result property="tradeId" column="trade_id"/>
+		<result property="postId" column="post_id"/>
+		<result property="postTitle" column="post_title"/>
+		<result property="thumbnailImageUrl" column="thumbnail_image_url"/>
+		<result property="tradeType" column="trade_type"/>
+		<result property="tradeStatus" column="trade_status"/>
+		<result property="roomStatus" column="room_status"/>
+		<result property="sellerId" column="seller_id"/>
+		<result property="buyerId" column="buyer_id"/>
+		<result property="counterpartId" column="counterpart_id"/>
+		<result property="counterpartNickname" column="counterpart_nickname"/>
+		<result property="counterpartProfileImageUrl" column="counterpart_profile_image_url"/>
+		<result property="counterpartTemperature" column="counterpart_temperature"/>
+		<result property="finalPrice" column="final_price"/>
+		<result property="createdAt" column="created_at"/>
+		<result property="updatedAt" column="updated_at"/>
+	</resultMap>
+
+	<sql id="UnreadCountExpression">
+		(
+			SELECT COUNT(*)
+			FROM message msg
+			LEFT JOIN chat_room_read crr
+				ON crr.chat_room_id = msg.chat_room_id
+				AND crr.member_id = #{memberId}
+			WHERE msg.chat_room_id = cr.chat_room_id
+				AND msg.deleted_at IS NULL
+				AND (msg.sender_id IS NULL OR msg.sender_id <![CDATA[<>]]> #{memberId})
+				AND msg.message_id <![CDATA[>]]> COALESCE(crr.last_read_message_id, 0)
+		)
+	</sql>
+
+	<insert id="insert" parameterType="com.ssafy.nanum.chat.domain.ChatRoom"
+			useGeneratedKeys="true" keyProperty="chatRoomId">
+		INSERT INTO chat_room (
+			trade_id,
+			seller_id,
+			buyer_id,
+			status
+		) VALUES (
+			#{tradeId},
+			#{sellerId},
+			#{buyerId},
+			#{status}
+		)
+	</insert>
+
+	<select id="findByTradeId" resultMap="ChatRoomResultMap">
+		SELECT
+		<include refid="ChatRoomColumns"/>
+		FROM chat_room
+		WHERE trade_id = #{tradeId}
+	</select>
+
+	<select id="findByPostId" resultMap="ChatRoomResultMap">
+		SELECT
+			cr.chat_room_id,
+			cr.trade_id,
+			cr.seller_id,
+			cr.buyer_id,
+			cr.status,
+			cr.last_message_id,
+			cr.last_message_content,
+			cr.last_message_at,
+			cr.created_at,
+			cr.updated_at
+		FROM chat_room cr
+		INNER JOIN trade t ON t.trade_id = cr.trade_id
+		WHERE t.post_id = #{postId}
+		ORDER BY cr.chat_room_id DESC
+		LIMIT 1
+	</select>
+
+	<select id="findById" resultMap="ChatRoomResultMap">
+		SELECT
+		<include refid="ChatRoomColumns"/>
+		FROM chat_room
+		WHERE chat_room_id = #{chatRoomId}
+	</select>
+
+	<select id="findDetailById" resultMap="ChatRoomDetailResultMap">
+		SELECT
+			cr.chat_room_id,
+			cr.trade_id,
+			t.post_id,
+			p.title AS post_title,
+			p.thumbnail_image_url,
+			t.trade_type,
+			t.status AS trade_status,
+			t.final_price,
+			cr.status AS room_status,
+			cr.seller_id,
+			cr.buyer_id,
+			counterpart.member_id AS counterpart_id,
+			counterpart.nickname AS counterpart_nickname,
+			counterpart.profile_image_url AS counterpart_profile_image_url,
+			counterpart.temperature AS counterpart_temperature,
+			cr.created_at,
+			cr.updated_at
+		FROM chat_room cr
+		INNER JOIN trade t ON t.trade_id = cr.trade_id
+		INNER JOIN post p ON p.post_id = t.post_id
+		INNER JOIN member counterpart
+			ON counterpart.member_id = CASE
+				WHEN cr.seller_id = #{memberId} THEN cr.buyer_id
+				ELSE cr.seller_id
+			END
+		WHERE cr.chat_room_id = #{chatRoomId}
+			AND (cr.seller_id = #{memberId} OR cr.buyer_id = #{memberId})
+	</select>
+
+	<select id="listByMember" resultMap="ChatRoomSummaryResultMap">
+		SELECT
+			cr.chat_room_id,
+			cr.trade_id,
+			t.post_id,
+			p.title AS post_title,
+			p.thumbnail_image_url,
+			t.trade_type,
+			t.status AS trade_status,
+			t.final_price,
+			cr.status AS room_status,
+			cr.seller_id,
+			cr.buyer_id,
+			counterpart.member_id AS counterpart_id,
+			counterpart.nickname AS counterpart_nickname,
+			counterpart.profile_image_url AS counterpart_profile_image_url,
+			counterpart.temperature AS counterpart_temperature,
+			cr.last_message_content,
+			cr.last_message_at,
+			<include refid="UnreadCountExpression"/> AS unread_count
+		FROM chat_room cr
+		INNER JOIN trade t ON t.trade_id = cr.trade_id
+		INNER JOIN post p ON p.post_id = t.post_id
+		INNER JOIN member counterpart
+			ON counterpart.member_id = CASE
+				WHEN cr.seller_id = #{memberId} THEN cr.buyer_id
+				ELSE cr.seller_id
+			END
+		WHERE cr.seller_id = #{memberId} OR cr.buyer_id = #{memberId}
+		ORDER BY COALESCE(cr.last_message_at, cr.created_at) DESC, cr.chat_room_id DESC
+	</select>
+
+	<select id="findSummaryById" resultMap="ChatRoomSummaryResultMap">
+		SELECT
+			cr.chat_room_id,
+			cr.trade_id,
+			t.post_id,
+			p.title AS post_title,
+			p.thumbnail_image_url,
+			t.trade_type,
+			t.status AS trade_status,
+			t.final_price,
+			cr.status AS room_status,
+			cr.seller_id,
+			cr.buyer_id,
+			counterpart.member_id AS counterpart_id,
+			counterpart.nickname AS counterpart_nickname,
+			counterpart.profile_image_url AS counterpart_profile_image_url,
+			counterpart.temperature AS counterpart_temperature,
+			cr.last_message_content,
+			cr.last_message_at,
+			<include refid="UnreadCountExpression"/> AS unread_count
+		FROM chat_room cr
+		INNER JOIN trade t ON t.trade_id = cr.trade_id
+		INNER JOIN post p ON p.post_id = t.post_id
+		INNER JOIN member counterpart
+			ON counterpart.member_id = CASE
+				WHEN cr.seller_id = #{memberId} THEN cr.buyer_id
+				ELSE cr.seller_id
+			END
+		WHERE cr.chat_room_id = #{chatRoomId}
+			AND (cr.seller_id = #{memberId} OR cr.buyer_id = #{memberId})
+	</select>
+
+	<select id="countUnread" resultType="long">
+		SELECT
+			<include refid="UnreadCountExpression"/>
+		FROM chat_room cr
+		WHERE cr.chat_room_id = #{chatRoomId}
+			AND (cr.seller_id = #{memberId} OR cr.buyer_id = #{memberId})
+	</select>
+
+	<update id="updateStatus">
+		UPDATE chat_room
+		SET status = #{status},
+			updated_at = CURRENT_TIMESTAMP
+		WHERE chat_room_id = #{chatRoomId}
+	</update>
+
+	<update id="updateLastMessageIfNewer">
+		UPDATE chat_room
+		SET last_message_id = #{lastMessageId},
+			last_message_content = #{lastMessageContent},
+			last_message_at = #{lastMessageAt},
+			updated_at = CURRENT_TIMESTAMP
+		WHERE chat_room_id = #{chatRoomId}
+			AND (last_message_id IS NULL OR last_message_id <![CDATA[<]]> #{lastMessageId})
+	</update>
+
+</mapper>

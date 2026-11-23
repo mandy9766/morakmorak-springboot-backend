@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>기능명세서 — 나눔터</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Malgun Gothic','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,sans-serif;font-size:15px;line-height:1.75;color:#2c2c2c;background:#f4f3ef}
+a{color:#7a5c1e;text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Layout */
+.layout{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{width:250px;flex-shrink:0;background:#1e1e1e;color:#ccc;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:100}
+.sb-title{padding:20px 18px 14px;font-size:13px;font-weight:700;color:#f0c040;border-bottom:1px solid #333;letter-spacing:.03em}
+.sb-sub{padding:14px 18px 4px;font-size:10.5px;font-weight:700;color:#666;text-transform:uppercase;letter-spacing:.09em}
+.sidebar nav a{display:block;padding:7px 18px;font-size:13px;color:#b0b0b0;transition:background .15s,color .15s}
+.sidebar nav a:hover{background:#2a2a2a;color:#f0c040;text-decoration:none}
+.sidebar nav a.active{background:#2a2a2a;color:#f0c040;border-left:3px solid #f0c040}
+
+/* Main */
+.main{margin-left:250px;flex:1;min-width:0}
+.ph{background:linear-gradient(135deg,#3d3523 0%,#6b5a2e 100%);color:#fff;padding:38px 48px}
+.ph h1{font-size:26px;font-weight:700;margin-bottom:6px}
+.ph .psub{font-size:13px;opacity:.7}
+.content{max-width:920px;padding:40px 48px}
+
+/* Headings */
+h1{font-size:24px;margin:40px 0 14px;color:#1a1a1a;border-bottom:2px solid #c8a84b;padding-bottom:8px}
+h2{font-size:19px;margin:34px 0 12px;color:#2a2a2a;padding-left:12px;border-left:4px solid #c8a84b}
+h3{font-size:16px;margin:26px 0 10px;color:#333;font-weight:700}
+h4{font-size:15px;margin:20px 0 8px;color:#444}
+h5,h6{font-size:14px;margin:16px 0 6px;color:#555}
+p{margin:8px 0}
+
+/* Code */
+code{background:#f0ede6;border:1px solid #d4cfc4;border-radius:3px;padding:1px 5px;font-family:'D2Coding','Consolas','Courier New',monospace;font-size:13px;color:#c0392b}
+.code-block{background:#1a1a1a;border-radius:8px;margin:16px 0;overflow:hidden;border:1px solid #333}
+.code-lang{display:block;background:#262626;color:#888;font-family:monospace;font-size:11px;padding:5px 14px;border-bottom:1px solid #333}
+.code-block pre{padding:16px 18px;overflow-x:auto;margin:0;-webkit-overflow-scrolling:touch}
+.code-block code{background:none;border:none;color:#d4d4d4;font-size:13px;padding:0;line-height:1.6}
+
+/* Tables */
+.tbl-wrap{overflow-x:auto;margin:16px 0;border-radius:8px;border:1px solid #ddd8ce}
+table{border-collapse:collapse;width:100%;min-width:400px}
+th{background:#3d3523;color:#f0e8d0;text-align:left;padding:10px 14px;font-size:13px;font-weight:600;white-space:nowrap}
+td{padding:9px 14px;font-size:13px;border-bottom:1px solid #ede8e0;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:#faf8f5}
+tr:hover td{background:#f5f0e8}
+
+/* Lists */
+.lst{padding-left:20px;margin:8px 0}
+.lst li{margin:4px 0;line-height:1.7}
+ul.lst{list-style:none;padding-left:0}
+ul.lst>li{padding-left:18px;position:relative}
+ul.lst>li::before{content:'▸';color:#c8a84b;position:absolute;left:0;font-size:12px;top:2px}
+ul.lst li.cb{padding-left:0}
+ul.lst li.cb::before{content:none}
+ol.lst{padding-left:22px}
+
+/* Checkboxes */
+.cb{list-style:none}
+.ci{font-size:15px;margin-right:6px}
+.cb.done{color:#276d30}
+.cb.done .ci{color:#276d30}
+.cb:not(.done) .ci{color:#999}
+
+/* Blockquote */
+blockquote{border-left:4px solid #c8a84b;background:#faf8f2;padding:12px 18px;margin:16px 0;font-size:14px;color:#555;border-radius:0 6px 6px 0;line-height:1.7}
+
+/* HR */
+hr{border:none;border-top:1px solid #ddd;margin:32px 0}
+
+strong{font-weight:700}
+em{font-style:italic}
+
+@media(max-width:768px){.sidebar{display:none}.main{margin-left:0}.content,.ph{padding:24px}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sb-title">🏪 나눔터<br>개발 문서</div>
+    <nav>
+      <div class="sb-sub">문서 목록</div>
+      <a href="index.html">🏠 홈 (인덱스)</a>
+<a href="기능명세서_수정본.html" class="active">📋 기능명세서</a>
+<a href="ERD_수정본.html">🗄️ ERD 설계서</a>
+<a href="DDD_설계.html">🏗️ DDD 설계서</a>
+<a href="백엔드_아키텍처.html">⚙️ 백엔드 아키텍처</a>
+<a href="구현_체크리스트.html">✅ 구현 체크리스트</a>
+    </nav>
+  </aside>
+  <div class="main">
+    <div class="ph">
+      <h1>기능명세서</h1>
+      <div class="psub">나눔·경매 기반 중고거래 플랫폼 — 설계 문서</div>
+    </div>
+    <div class="content">
+<h1 id="기능명세서-나눔-경매-기반-중고거래-플랫폼">기능명세서: 나눔·경매 기반 중고거래 플랫폼</h1>
+<h2 id="1-프로젝트-개요">1. 프로젝트 개요</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>항목</th><th>내용</th></tr></thead>
+<tbody><tr><td>프로젝트명</td><td>나눔·경매 기반 중고거래 플랫폼</td></tr>
+<tr><td>서비스 목적</td><td>사용자가 물품을 나눔 또는 경매 방식으로 등록하고, 선택된 거래 상대와 실시간 채팅을 통해 거래를 진행할 수 있는 플랫폼 제공</td></tr>
+<tr><td>핵심 기능</td><td>나눔 신청, 신청자 선택, 경매 입찰, 즉시구매, 입찰 시 에스크로 결제, 상위 입찰 환불, 거래 상대 확정, 실시간 채팅, 거래 완료, 판매자 정산, 온도 증가, 감사 메시지, 찜하기, 알림, 신고, 관리자 관리</td></tr>
+<tr><td>주요 사용자</td><td>비회원, 일반 사용자, 게시글 작성자, 나눔자, 경매 판매자, 관리자</td></tr>
+<tr><td>MVP 목표</td><td>나눔 거래는 게시글 등록부터 채팅, 완료까지 동작하고, 경매 거래는 게시글 등록부터 입찰 결제(에스크로), 채팅, 정산, 완료까지 동작하는 서비스 구현</td></tr>
+</tbody></table></div>
+<hr>
+<h1 id="2-전체-서비스-흐름">2. 전체 서비스 흐름</h1>
+<h2 id="2-1-나눔-거래-흐름">2.1 나눔 거래 흐름</h2>
+<div class="code-block"><pre><code>회원가입 / 로그인
+→ 나눔 게시글 등록
+→ 다른 사용자가 나눔 신청
+→ 나눔자가 신청자 대기열 조회
+→ 신청자 1명 선택
+→ 채팅방 자동 생성
+→ 실시간 채팅으로 거래 장소/시간 협의
+→ 실제 물품 전달
+→ 나눔 완료 처리
+→ 온도 증가
+→ 감사 메시지 작성</code></pre></div>
+<p>나눔은 금전 거래가 없으므로 결제 기능을 사용하지 않는다.</p>
+<hr>
+<h2 id="2-2-경매-거래-흐름">2.2 경매 거래 흐름</h2>
+<div class="code-block"><pre><code>회원가입 / 로그인
+→ 경매 게시글 등록
+→ 구매자 입찰 (입찰가를 PG로 결제 → 플랫폼이 에스크로로 보관)
+→ 더 높은 입찰 발생 시 직전 최고 입찰자에게 입찰금 자동 환불
+→ 즉시구매(즉시구매가 결제) 또는 경매 마감으로 구매자 확정
+→ 판매자와 구매자 간 채팅방 자동 생성
+→ 거래 상태 IN_TRADE 로 변경
+→ 실시간 채팅으로 거래 장소/시간 협의
+→ 실제 만남 거래 진행
+→ 구매자가 물품 확인 후 "거래 완료(구매 확정)" 클릭
+→ 에스크로에 보관된 입찰금을 판매자에게 정산
+→ 거래 완료 처리
+→ 온도 증가
+→ 감사 메시지 작성</code></pre></div>
+<p>경매는 입찰 시점에 입찰가가 결제되어 플랫폼이 에스크로로 보관한다. 더 높은 입찰이 들어오면 직전 입찰자에게 즉시 환불하고, 거래가 완료되면 보관금을 판매자에게 정산한다. 별도의 판매자 결제 요청 단계는 없으며, 에스크로가 만남·검수까지 구매자를 보호한다.</p>
+<hr>
+<h1 id="3-기능적-요구사항">3. 기능적 요구사항</h1>
+<h2 id="3-1-회원-인증-기능">3.1 회원 / 인증 기능</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>번호</th><th>분류</th><th>요구사항명</th><th>요구사항 상세</th><th>우선순위</th></tr></thead>
+<tbody><tr><td>F01</td><td>회원</td><td>회원가입</td><td>사용자는 이메일, 비밀번호, 닉네임을 입력하여 회원가입할 수 있다. 이메일은 중복될 수 없다.</td><td>필수</td></tr>
+<tr><td>F02</td><td>회원</td><td>로그인</td><td>사용자는 이메일과 비밀번호로 로그인할 수 있다. 로그인 성공 시 인증 토큰 또는 세션이 발급된다.</td><td>필수</td></tr>
+<tr><td>F03</td><td>회원</td><td>로그아웃</td><td>로그인한 사용자는 로그아웃할 수 있다. 로그아웃 시 인증 상태가 해제된다.</td><td>필수</td></tr>
+<tr><td>F04</td><td>회원</td><td>마이페이지 조회</td><td>사용자는 자신의 이메일, 닉네임, 온도, 거래 내역 요약을 조회할 수 있다.</td><td>필수</td></tr>
+<tr><td>F05</td><td>회원</td><td>내 정보 수정</td><td>사용자는 닉네임, 프로필 이미지 등 기본 정보를 수정할 수 있다.</td><td>추가</td></tr>
+<tr><td>F06</td><td>회원</td><td>회원 탈퇴</td><td>회원 탈퇴 시 물리 삭제하지 않고 상태를 <code>WITHDRAWN</code>으로 변경한다.</td><td>추가</td></tr>
+<tr><td>F07</td><td>회원</td><td>회원 상태 관리</td><td>회원은 <code>ACTIVE</code>, <code>SUSPENDED</code>, <code>WITHDRAWN</code> 상태를 가진다. 정지/탈퇴 회원은 주요 기능 이용이 제한된다.</td><td>필수</td></tr>
+<tr><td>F08</td><td>회원</td><td>관리자 권한 구분</td><td>회원은 <code>USER</code>, <code>ADMIN</code> 권한을 가진다. 관리자 기능은 <code>ADMIN</code>만 접근할 수 있다.</td><td>필수</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-2-게시글-기능">3.2 게시글 기능</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>번호</th><th>분류</th><th>요구사항명</th><th>요구사항 상세</th><th>우선순위</th></tr></thead>
+<tbody><tr><td>F09</td><td>게시글</td><td>게시글 등록</td><td>로그인한 사용자는 제목, 내용, 카테고리, 지역, 거래방식, 이미지를 입력하여 게시글을 등록할 수 있다.</td><td>필수</td></tr>
+<tr><td>F10</td><td>게시글</td><td>거래방식 선택</td><td>게시글 등록 시 거래방식을 <code>나눔</code> 또는 <code>경매</code> 중 하나로 선택할 수 있다.</td><td>필수</td></tr>
+<tr><td>F11</td><td>게시글</td><td>게시글 목록 조회</td><td>사용자는 전체 게시글 목록을 조회할 수 있다. 목록에는 썸네일, 제목, 거래방식, 상태, 작성일이 표시된다.</td><td>필수</td></tr>
+<tr><td>F12</td><td>게시글</td><td>게시글 상세 조회</td><td>사용자는 게시글 상세에서 작성자, 물품 정보, 나눔/경매 정보, 상태를 확인할 수 있다.</td><td>필수</td></tr>
+<tr><td>F13</td><td>게시글</td><td>게시글 수정</td><td>작성자는 자신의 게시글을 수정할 수 있다. 단, 거래 상대가 확정되거나 거래가 진행 중인 게시글은 수정할 수 없다.</td><td>필수</td></tr>
+<tr><td>F14</td><td>게시글</td><td>게시글 삭제</td><td>작성자는 자신의 게시글을 삭제할 수 있다. 삭제 시 물리 삭제하지 않고 <code>DELETED</code> 상태로 변경한다.</td><td>필수</td></tr>
+<tr><td>F15</td><td>게시글</td><td>게시글 상태 관리</td><td>게시글은 <code>OPEN</code>, <code>RESERVED</code>, <code>IN_TRADE</code>, <code>COMPLETED</code>, <code>CANCELED</code>, <code>HIDDEN</code>, <code>DELETED</code> 상태를 가진다.</td><td>필수</td></tr>
+<tr><td>F16</td><td>게시글</td><td>게시글 검색</td><td>사용자는 키워드로 게시글을 검색할 수 있다.</td><td>추가</td></tr>
+<tr><td>F17</td><td>게시글</td><td>카테고리/지역 필터</td><td>사용자는 카테고리 또는 지역 조건으로 게시글을 필터링할 수 있다.</td><td>추가</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-3-찜하기-기능">3.3 찜하기 기능</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>번호</th><th>분류</th><th>요구사항명</th><th>요구사항 상세</th><th>우선순위</th></tr></thead>
+<tbody><tr><td>F18</td><td>찜</td><td>찜하기</td><td>로그인한 사용자는 게시글을 찜할 수 있다.</td><td>필수</td></tr>
+<tr><td>F19</td><td>찜</td><td>찜 취소</td><td>사용자는 이미 찜한 게시글의 찜을 취소할 수 있다.</td><td>필수</td></tr>
+<tr><td>F20</td><td>찜</td><td>중복 찜 제한</td><td>한 사용자는 같은 게시글을 한 번만 찜할 수 있다.</td><td>필수</td></tr>
+<tr><td>F21</td><td>찜</td><td>찜 수 표시</td><td>게시글 상세에서 찜 수를 표시한다.</td><td>필수</td></tr>
+<tr><td>F22</td><td>찜</td><td>내 찜 목록 조회</td><td>사용자는 마이페이지에서 자신이 찜한 게시글 목록을 조회할 수 있다.</td><td>필수</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-4-나눔-기능">3.4 나눔 기능</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>번호</th><th>분류</th><th>요구사항명</th><th>요구사항 상세</th><th>우선순위</th></tr></thead>
+<tbody><tr><td>F23</td><td>나눔</td><td>나눔글 등록</td><td>사용자는 게시글 등록 시 거래방식을 <code>나눔</code>으로 선택하여 나눔글을 등록할 수 있다.</td><td>필수</td></tr>
+<tr><td>F24</td><td>나눔</td><td>나눔 신청</td><td>로그인한 사용자는 <code>OPEN</code> 상태의 나눔글에 신청할 수 있다.</td><td>필수</td></tr>
+<tr><td>F25</td><td>나눔</td><td>중복 신청 제한</td><td>한 사용자는 같은 나눔글에 한 번만 신청할 수 있다.</td><td>필수</td></tr>
+<tr><td>F26</td><td>나눔</td><td>작성자 신청 제한</td><td>나눔글 작성자는 자신의 글에 신청할 수 없다.</td><td>필수</td></tr>
+<tr><td>F27</td><td>나눔</td><td>신청 순서 저장</td><td>나눔 신청은 신청한 순서대로 저장된다.</td><td>필수</td></tr>
+<tr><td>F28</td><td>나눔</td><td>신청자 대기열 조회</td><td>나눔자는 해당 게시글에 신청한 사용자 목록을 신청 순서대로 조회할 수 있다.</td><td>필수</td></tr>
+<tr><td>F29</td><td>나눔</td><td>신청자 선택</td><td>나눔자는 신청자 중 1명을 선택할 수 있다. 선택자는 <code>SELECTED</code>, 나머지는 <code>REJECTED</code> 상태가 된다.</td><td>필수</td></tr>
+<tr><td>F30</td><td>나눔</td><td>나눔 채팅방 생성</td><td>신청자 선택 시 나눔자와 선택된 신청자 사이에 채팅방이 자동 생성된다.</td><td>필수</td></tr>
+<tr><td>F31</td><td>나눔</td><td>나눔 상태 변경</td><td>신청자 선택 시 게시글 상태는 <code>RESERVED</code>, 채팅 거래 진행 시 <code>IN_TRADE</code>, 완료 시 <code>COMPLETED</code>가 된다.</td><td>필수</td></tr>
+<tr><td>F32</td><td>나눔</td><td>나눔 완료 처리</td><td>나눔자는 실제 전달 완료 후 나눔 완료 버튼을 누를 수 있다.</td><td>필수</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-5-경매-기능">3.5 경매 기능</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>번호</th><th>분류</th><th>요구사항명</th><th>요구사항 상세</th><th>우선순위</th></tr></thead>
+<tbody><tr><td>F33</td><td>경매</td><td>경매글 등록</td><td>사용자는 게시글 등록 시 거래방식을 <code>경매</code>로 선택할 수 있다.</td><td>필수</td></tr>
+<tr><td>F34</td><td>경매</td><td>최소 입찰가 설정</td><td>판매자는 경매 시작가를 설정할 수 있다.</td><td>필수</td></tr>
+<tr><td>F35</td><td>경매</td><td>즉시구매가 설정</td><td>판매자는 즉시구매가를 설정할 수 있다. 즉시구매가는 최소 입찰가보다 커야 한다.</td><td>필수</td></tr>
+<tr><td>F36</td><td>경매</td><td>마감 시간 설정</td><td>판매자는 경매 마감 시간을 설정할 수 있다.</td><td>필수</td></tr>
+<tr><td>F37</td><td>경매</td><td>경매 상세 조회</td><td>사용자는 현재 최고가, 입찰 수, 마감 시간, 즉시구매가를 조회할 수 있다.</td><td>필수</td></tr>
+<tr><td>F38</td><td>경매</td><td>입찰하기</td><td>사용자는 <code>OPEN</code> 상태의 경매글에 입찰할 수 있다. 입찰 시 입찰가 결제가 성공해야 입찰이 성립한다(F52).</td><td>필수</td></tr>
+<tr><td>F39</td><td>경매</td><td>입찰 금액 검증</td><td>입찰가는 현재 최고가보다 최소 100원 이상 높아야 한다.</td><td>필수</td></tr>
+<tr><td>F40</td><td>경매</td><td>100원 단위 제한</td><td>입찰 금액은 100원 단위여야 한다.</td><td>필수</td></tr>
+<tr><td>F41</td><td>경매</td><td>작성자 입찰 제한</td><td>판매자는 자신의 경매글에 입찰할 수 없다.</td><td>필수</td></tr>
+<tr><td>F42</td><td>경매</td><td>최고 입찰가 갱신</td><td>새로운 최고 입찰이 발생하면 기존 최고 입찰은 <code>OUTBID</code>, 신규 입찰은 <code>WINNING</code> 상태가 되고, 기존 최고 입찰자의 입찰금은 자동 환불된다(F54).</td><td>필수</td></tr>
+<tr><td>F43</td><td>경매</td><td>즉시구매 요청</td><td>사용자는 즉시구매가를 결제하여 즉시 구매 의사를 확정할 수 있다(F53).</td><td>필수</td></tr>
+<tr><td>F44</td><td>경매</td><td>즉시구매 시 입찰 차단</td><td>즉시구매가 발생하면 해당 경매는 다른 사용자가 입찰할 수 없도록 잠금 처리된다.</td><td>필수</td></tr>
+<tr><td>F45</td><td>경매</td><td>즉시구매 채팅방 생성</td><td>즉시구매 시 판매자와 구매자 사이에 채팅방이 자동 생성된다.</td><td>필수</td></tr>
+<tr><td>F46</td><td>경매</td><td>경매 마감 자동 처리</td><td>경매 마감 시간 도달 시 스케줄러(1분 단위)가 자동으로 마감 처리를 수행한다.</td><td>필수</td></tr>
+<tr><td>F47</td><td>경매</td><td>낙찰자 확정</td><td>최고 입찰자가 존재하면 해당 사용자를 낙찰자로 확정한다.</td><td>필수</td></tr>
+<tr><td>F48</td><td>경매</td><td>낙찰 채팅방 생성</td><td>낙찰자 확정 시 판매자와 낙찰자 사이에 채팅방이 자동 생성된다.</td><td>필수</td></tr>
+<tr><td>F49</td><td>경매</td><td>유찰 처리</td><td>입찰자가 없으면 경매를 <code>FAILED</code> 상태로 변경한다.</td><td>필수</td></tr>
+<tr><td>F50</td><td>경매</td><td>미낙찰 입찰 처리</td><td>즉시구매 또는 낙찰 확정 시, 최종 낙찰자 외 모든 입찰을 <code>LOST</code> 상태로 변경한다.</td><td>필수</td></tr>
+<tr><td>F51</td><td>경매</td><td>경매 상태 관리</td><td>경매는 <code>OPEN</code>, <code>RESERVED</code>, <code>IN_TRADE</code>, <code>SOLD</code>, <code>FAILED</code>, <code>CANCELED</code> 상태를 가진다.</td><td>필수</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-6-결제-에스크로-기능">3.6 결제 / 에스크로 기능</h2>
+<blockquote>경매는 입찰 시점에 입찰가를 결제하여 플랫폼이 에스크로로 보관하는 방식이다. 별도의 판매자 결제 요청·구매자 결제 단계는 없다. 나눔은 무상이므로 결제가 없다.</blockquote>
+<div class="tbl-wrap"><table>
+<thead><tr><th>번호</th><th>분류</th><th>요구사항명</th><th>요구사항 상세</th><th>우선순위</th></tr></thead>
+<tbody><tr><td>F52</td><td>결제</td><td>입찰 시 결제</td><td>구매자가 경매에 입찰하면 입찰가 전액을 PG로 결제하며, 결제가 성공해야 입찰이 성립한다.</td><td>필수</td></tr>
+<tr><td>F53</td><td>결제</td><td>즉시구매 시 결제</td><td>구매자가 즉시구매를 하면 즉시구매가 전액을 PG로 결제하며, 결제가 성공해야 즉시구매가 확정된다.</td><td>필수</td></tr>
+<tr><td>F54</td><td>결제</td><td>상위 입찰 시 환불</td><td>더 높은 입찰이 성립하면 직전 최고 입찰자의 입찰금을 자동으로 환불한다.</td><td>필수</td></tr>
+<tr><td>F55</td><td>결제</td><td>결제 수단 선택</td><td>구매자는 카드, 간편결제 등 PG사가 제공하는 결제 수단을 선택할 수 있다.</td><td>필수</td></tr>
+<tr><td>F56</td><td>결제</td><td>결제 승인 처리</td><td>입찰·즉시구매 결제는 PG 승인 절차를 거친다. 승인 시점에 경매 상태와 입찰가를 재검증하며, 그 사이 더 높은 입찰이 있었거나 마감되었으면 결제를 즉시 환불하고 입찰은 성립하지 않는다.</td><td>필수</td></tr>
+<tr><td>F57</td><td>결제</td><td>결제 실패 처리</td><td>결제 승인이 실패하면 입찰은 성립하지 않으며 입찰금은 청구되지 않는다. 구매자는 다시 입찰을 시도할 수 있다.</td><td>필수</td></tr>
+<tr><td>F58</td><td>결제</td><td>에스크로 보관</td><td>낙찰자·즉시구매자의 결제금은 거래 완료까지 플랫폼이 에스크로로 보관한다(<code>HELD</code>).</td><td>필수</td></tr>
+<tr><td>F59</td><td>결제</td><td>판매자 정산</td><td>거래 완료가 확정되면 에스크로에 보관된 입찰금을 판매자에게 정산(송금)한다(<code>SETTLED</code>). 거래당 정산은 1회만 허용한다.</td><td>필수</td></tr>
+<tr><td>F60</td><td>결제</td><td>거래 취소 시 환불</td><td>거래가 취소되면 에스크로에 보관된 입찰금을 구매자에게 전액 환불한다(<code>REFUNDED</code>).</td><td>필수</td></tr>
+<tr><td>F61</td><td>결제</td><td>결제 금액 검증</td><td>입찰 결제 금액은 입찰가와 일치해야 한다.</td><td>필수</td></tr>
+<tr><td>F62</td><td>결제</td><td>결제 내역 조회</td><td>사용자는 마이페이지에서 자신의 입찰 결제·환불·정산 내역을 조회할 수 있다.</td><td>추가</td></tr>
+<tr><td>F63</td><td>결제</td><td>관리자 결제 내역 조회</td><td>관리자는 보관·환불·정산 상태의 결제 내역을 조회할 수 있다.</td><td>추가</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-7-거래-취소-기능">3.7 거래 취소 기능</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>번호</th><th>분류</th><th>요구사항명</th><th>요구사항 상세</th><th>우선순위</th></tr></thead>
+<tbody><tr><td>F64</td><td>거래취소</td><td>거래 취소 요청</td><td>구매자 또는 판매자는 채팅방에서 거래 취소를 요청할 수 있다.</td><td>필수</td></tr>
+<tr><td>F65</td><td>거래취소</td><td>거래 취소 사유 입력</td><td>거래 취소 시 단순 변심, 연락 두절, 물품 문제, 기타 사유를 입력할 수 있다.</td><td>필수</td></tr>
+<tr><td>F66</td><td>거래취소</td><td>거래 취소 처리</td><td>거래 취소가 확정되면 거래 상태를 <code>CANCELED</code>로 변경하고, 에스크로에 보관된 입찰금을 구매자에게 환불한다.</td><td>필수</td></tr>
+<tr><td>F67</td><td>거래취소</td><td>게시글 상태 변경</td><td>거래 취소 시 게시글 상태는 <code>CANCELED</code>로 변경된다.</td><td>필수</td></tr>
+<tr><td>F68</td><td>거래취소</td><td>경매 상태 변경</td><td>경매 거래가 취소되면 경매 상태는 <code>CANCELED</code>로 변경된다.</td><td>필수</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-8-실시간-채팅-기능">3.8 실시간 채팅 기능</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>번호</th><th>분류</th><th>요구사항명</th><th>요구사항 상세</th><th>우선순위</th></tr></thead>
+<tbody><tr><td>F69</td><td>채팅</td><td>채팅방 자동 생성</td><td>나눔 신청자 선택, 경매 낙찰자 확정, 즉시구매 확정 시 채팅방이 자동 생성된다.</td><td>필수</td></tr>
+<tr><td>F70</td><td>채팅</td><td>채팅방 목록 조회</td><td>사용자는 자신이 참여 중인 채팅방 목록을 조회할 수 있다.</td><td>필수</td></tr>
+<tr><td>F71</td><td>채팅</td><td>채팅방 상세 조회</td><td>사용자는 채팅방에 입장하여 이전 메시지 목록을 조회할 수 있다.</td><td>필수</td></tr>
+<tr><td>F72</td><td>채팅</td><td>실시간 메시지 전송</td><td>사용자는 WebSocket을 통해 실시간으로 메시지를 전송할 수 있다.</td><td>필수</td></tr>
+<tr><td>F73</td><td>채팅</td><td>실시간 메시지 수신</td><td>채팅방 참여자는 상대방이 보낸 메시지를 새로고침 없이 수신할 수 있다.</td><td>필수</td></tr>
+<tr><td>F74</td><td>채팅</td><td>메시지 저장</td><td>전송된 메시지는 DB에 저장된다.</td><td>필수</td></tr>
+<tr><td>F75</td><td>채팅</td><td>채팅 참여자 제한</td><td>채팅방 참여자가 아닌 사용자는 메시지를 조회하거나 전송할 수 없다.</td><td>필수</td></tr>
+<tr><td>F76</td><td>채팅</td><td>채팅방 상태 관리</td><td>채팅방은 <code>ACTIVE</code>, <code>COMPLETED</code>, <code>CANCELED</code>, <code>BLOCKED</code> 상태를 가진다.</td><td>필수</td></tr>
+<tr><td>F77</td><td>채팅</td><td>시스템 메시지 발송</td><td>거래 확정, 낙찰, 거래 완료, 판매자 정산, 거래 취소 등 주요 이벤트 발생 시 시스템 메시지를 자동 전송한다.</td><td>필수</td></tr>
+<tr><td>F78</td><td>채팅</td><td>마지막 메시지 표시</td><td>채팅방 목록에는 마지막 메시지 내용과 시간이 표시된다.</td><td>필수</td></tr>
+<tr><td>F79</td><td>채팅</td><td>메시지 읽음 처리</td><td>채팅방 참여자별 마지막으로 읽은 메시지를 기록하여 읽음 여부를 관리한다.</td><td>필수</td></tr>
+<tr><td>F80</td><td>채팅</td><td>읽지 않은 메시지 수</td><td>채팅방 목록에서 사용자별 읽지 않은 메시지 수를 표시한다.</td><td>필수</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-9-거래-완료-온도-감사-메시지-기능">3.9 거래 완료 / 온도 / 감사 메시지 기능</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>번호</th><th>분류</th><th>요구사항명</th><th>요구사항 상세</th><th>우선순위</th></tr></thead>
+<tbody><tr><td>F81</td><td>거래</td><td>거래 진행</td><td>거래 상대가 확정되면 채팅방에서 장소와 시간을 협의할 수 있다.</td><td>필수</td></tr>
+<tr><td>F82</td><td>거래</td><td>거래 완료 요청</td><td>경매 거래의 구매자는 물품 수령 후 채팅방에서 "거래 완료(구매 확정)" 버튼을 눌러 거래 완료를 확정한다.</td><td>필수</td></tr>
+<tr><td>F83</td><td>거래</td><td>에스크로 정산</td><td>경매 거래 완료가 확정되면 에스크로에 보관된 입찰금이 판매자에게 정산된다.</td><td>필수</td></tr>
+<tr><td>F84</td><td>거래</td><td>거래 완료 확정</td><td>거래 완료 시 거래 상태를 <code>COMPLETED</code>로 변경한다.</td><td>필수</td></tr>
+<tr><td>F85</td><td>거래</td><td>나눔 완료 확정</td><td>나눔 거래는 나눔자가 완료 버튼을 누르면 거래 상태를 <code>COMPLETED</code>로 변경한다.</td><td>필수</td></tr>
+<tr><td>F86</td><td>거래</td><td>게시글 완료 처리</td><td>거래 완료 시 게시글 상태는 <code>COMPLETED</code>로 변경된다.</td><td>필수</td></tr>
+<tr><td>F87</td><td>거래</td><td>경매 완료 처리</td><td>경매 거래 완료 시 경매 상태는 <code>SOLD</code>로 변경된다.</td><td>필수</td></tr>
+<tr><td>F88</td><td>거래</td><td>온도 증가</td><td>거래 완료 시 거래 참여자의 온도가 증가한다.</td><td>필수</td></tr>
+<tr><td>F89</td><td>거래</td><td>온도 이력 저장</td><td>온도 증가 내역은 이력 테이블에 저장된다.</td><td>추가</td></tr>
+<tr><td>F90</td><td>거래</td><td>감사 메시지 작성</td><td>거래 완료 후 거래 참여자는 상대방에게 감사 메시지를 작성할 수 있다.</td><td>필수</td></tr>
+<tr><td>F91</td><td>거래</td><td>감사 메시지 조회</td><td>사용자는 마이페이지에서 자신이 받은 감사 메시지를 조회할 수 있다.</td><td>추가</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-10-알림-기능">3.10 알림 기능</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>번호</th><th>분류</th><th>요구사항명</th><th>요구사항 상세</th><th>우선순위</th></tr></thead>
+<tbody><tr><td>F92</td><td>알림</td><td>알림 자동 발송</td><td>다음 이벤트 발생 시 대상 사용자에게 알림이 자동 발송된다: 나눔 신청자 선택, 경매 입찰 밀림(환불), 낙찰 확정, 즉시구매 확정, 거래 완료, 판매자 정산, 거래 취소, 채팅 새 메시지, 신고 처리 결과.</td><td>필수</td></tr>
+<tr><td>F93</td><td>알림</td><td>알림 목록 조회</td><td>사용자는 자신의 알림 목록을 최신순으로 조회할 수 있다.</td><td>필수</td></tr>
+<tr><td>F94</td><td>알림</td><td>알림 읽음 처리</td><td>사용자는 개별 알림을 읽음 처리하거나 전체 읽음 처리할 수 있다.</td><td>필수</td></tr>
+<tr><td>F95</td><td>알림</td><td>안 읽은 알림 수</td><td>사용자는 안 읽은 알림 수를 확인할 수 있다.</td><td>필수</td></tr>
+<tr><td>F96</td><td>알림</td><td>알림 클릭 이동</td><td>알림을 클릭하면 관련 게시글, 채팅방, 거래 상세 등으로 이동한다.</td><td>필수</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-11-신고-기능">3.11 신고 기능</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>번호</th><th>분류</th><th>요구사항명</th><th>요구사항 상세</th><th>우선순위</th></tr></thead>
+<tbody><tr><td>F97</td><td>신고</td><td>게시글 신고</td><td>사용자는 부적절한 게시글을 신고할 수 있다.</td><td>필수</td></tr>
+<tr><td>F98</td><td>신고</td><td>사용자 신고</td><td>사용자는 거래 상대방을 신고할 수 있다.</td><td>필수</td></tr>
+<tr><td>F99</td><td>신고</td><td>채팅 신고</td><td>사용자는 채팅방에서 부적절한 메시지 또는 상대방을 신고할 수 있다.</td><td>필수</td></tr>
+<tr><td>F100</td><td>신고</td><td>신고 사유 선택</td><td>신고 시 욕설, 사기 의심, 부적절한 게시글, 거래 불이행, 기타 중 하나를 선택할 수 있다.</td><td>필수</td></tr>
+<tr><td>F101</td><td>신고</td><td>신고 내용 작성</td><td>사용자는 신고 상세 내용을 작성할 수 있다.</td><td>추가</td></tr>
+<tr><td>F102</td><td>신고</td><td>신고 상태 관리</td><td>신고는 <code>PENDING</code>, <code>ACCEPTED</code>, <code>REJECTED</code> 상태를 가진다.</td><td>필수</td></tr>
+<tr><td>F103</td><td>신고</td><td>신고 처리</td><td>관리자는 신고를 확인하고 게시글 숨김, 회원 정지 등의 조치를 할 수 있다.</td><td>필수</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-12-공지사항-기능">3.12 공지사항 기능</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>번호</th><th>분류</th><th>요구사항명</th><th>요구사항 상세</th><th>우선순위</th></tr></thead>
+<tbody><tr><td>F104</td><td>공지사항</td><td>공지사항 목록 조회</td><td>사용자는 공지사항 목록을 조회할 수 있다.</td><td>필수</td></tr>
+<tr><td>F105</td><td>공지사항</td><td>공지사항 상세 조회</td><td>사용자는 공지사항 상세 내용을 조회할 수 있다.</td><td>필수</td></tr>
+<tr><td>F106</td><td>공지사항</td><td>공지사항 등록</td><td>관리자는 공지사항을 등록할 수 있다.</td><td>필수</td></tr>
+<tr><td>F107</td><td>공지사항</td><td>공지사항 수정</td><td>관리자는 등록된 공지사항을 수정할 수 있다.</td><td>필수</td></tr>
+<tr><td>F108</td><td>공지사항</td><td>공지사항 삭제</td><td>관리자는 공지사항을 삭제할 수 있다. 삭제 시 물리 삭제하지 않고 숨김 또는 삭제 상태로 변경한다.</td><td>필수</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-13-관리자-기능">3.13 관리자 기능</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>번호</th><th>분류</th><th>요구사항명</th><th>요구사항 상세</th><th>우선순위</th></tr></thead>
+<tbody><tr><td>F109</td><td>관리자</td><td>관리자 접근 제어</td><td><code>ADMIN</code> 권한을 가진 사용자만 관리자 페이지에 접근할 수 있다.</td><td>필수</td></tr>
+<tr><td>F110</td><td>관리자</td><td>관리자 대시보드</td><td>관리자는 회원 수, 게시글 수, 진행 중 경매 수, 신고 대기 수, 결제 내역 요약을 조회할 수 있다.</td><td>추가</td></tr>
+<tr><td>F111</td><td>관리자</td><td>회원 목록 조회</td><td>관리자는 전체 회원 목록을 조회할 수 있다.</td><td>필수</td></tr>
+<tr><td>F112</td><td>관리자</td><td>회원 정지</td><td>관리자는 문제 사용자의 상태를 <code>SUSPENDED</code>로 변경할 수 있다.</td><td>필수</td></tr>
+<tr><td>F113</td><td>관리자</td><td>회원 정지 해제</td><td>관리자는 정지된 회원의 상태를 <code>ACTIVE</code>로 변경할 수 있다.</td><td>필수</td></tr>
+<tr><td>F114</td><td>관리자</td><td>게시글 목록 조회</td><td>관리자는 전체 게시글 목록을 조회할 수 있다.</td><td>필수</td></tr>
+<tr><td>F115</td><td>관리자</td><td>게시글 숨김 처리</td><td>관리자는 부적절한 게시글을 <code>HIDDEN</code> 상태로 변경할 수 있다.</td><td>필수</td></tr>
+<tr><td>F116</td><td>관리자</td><td>신고 목록 조회</td><td>관리자는 접수된 신고 목록을 조회할 수 있다.</td><td>필수</td></tr>
+<tr><td>F117</td><td>관리자</td><td>신고 상세 조회</td><td>관리자는 신고 내용, 신고자, 신고 대상 정보를 확인할 수 있다.</td><td>필수</td></tr>
+<tr><td>F118</td><td>관리자</td><td>신고 처리</td><td>관리자는 신고를 <code>ACCEPTED</code> 또는 <code>REJECTED</code>로 처리할 수 있다.</td><td>필수</td></tr>
+<tr><td>F119</td><td>관리자</td><td>경매 상태 조회</td><td>관리자는 진행 중, 마감, 유찰, 거래 완료, 취소된 경매를 조회할 수 있다.</td><td>필수</td></tr>
+<tr><td>F120</td><td>관리자</td><td>결제 상태 조회</td><td>관리자는 결제 성공, 실패, 취소 상태를 조회할 수 있다.</td><td>추가</td></tr>
+<tr><td>F121</td><td>관리자</td><td>공지사항 관리</td><td>관리자는 공지사항을 등록, 수정, 삭제할 수 있다.</td><td>필수</td></tr>
+</tbody></table></div>
+<hr>
+<h1 id="4-핵심-비즈니스-규칙">4. 핵심 비즈니스 규칙</h1>
+<h2 id="4-1-나눔-규칙">4.1 나눔 규칙</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>규칙 ID</th><th>내용</th></tr></thead>
+<tbody><tr><td>R01</td><td>하나의 나눔 게시글에는 여러 사용자가 신청할 수 있다.</td></tr>
+<tr><td>R02</td><td>한 사용자는 같은 나눔글에 한 번만 신청할 수 있다.</td></tr>
+<tr><td>R03</td><td>나눔글 작성자는 자신의 글에 신청할 수 없다.</td></tr>
+<tr><td>R04</td><td>나눔 신청자는 신청한 순서대로 대기열에 저장된다.</td></tr>
+<tr><td>R05</td><td>나눔자는 대기열에서 한 명만 선택할 수 있다.</td></tr>
+<tr><td>R06</td><td>신청자가 선택되면 해당 사용자와 나눔자 사이에 채팅방이 생성된다.</td></tr>
+<tr><td>R07</td><td>나눔 완료 후 추가 신청은 불가능하다.</td></tr>
+<tr><td>R08</td><td>나눔 완료 시 거래 참여자의 온도가 증가하고 감사 메시지를 작성할 수 있다.</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="4-2-경매-규칙">4.2 경매 규칙</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>규칙 ID</th><th>내용</th></tr></thead>
+<tbody><tr><td>R09</td><td>경매글은 최소 입찰가, 현재가, 즉시구매가, 마감 시간을 가진다.</td></tr>
+<tr><td>R10</td><td>입찰 금액은 현재 최고가보다 최소 100원 이상 높아야 한다.</td></tr>
+<tr><td>R11</td><td>입찰 금액은 100원 단위여야 한다.</td></tr>
+<tr><td>R12</td><td>판매자는 자신의 경매에 입찰할 수 없다.</td></tr>
+<tr><td>R13</td><td>즉시구매가 발생하면 더 이상 입찰할 수 없다.</td></tr>
+<tr><td>R14</td><td>즉시구매가 발생하면 즉시 구매자를 거래 상대자로 확정한다.</td></tr>
+<tr><td>R15</td><td>마감 시간이 지나면 스케줄러가 자동으로 최고 입찰자를 낙찰자로 확정한다.</td></tr>
+<tr><td>R16</td><td>입찰자가 없으면 유찰 처리한다.</td></tr>
+<tr><td>R17</td><td>즉시구매자 또는 낙찰자가 확정되면 판매자와 구매자 사이에 채팅방이 생성된다.</td></tr>
+<tr><td>R18</td><td>거래 상대가 확정된 이후에는 다른 사용자가 해당 경매에 입찰하거나 즉시구매할 수 없다.</td></tr>
+<tr><td>R19</td><td>즉시구매 또는 낙찰 확정 시 최종 낙찰자를 제외한 모든 입찰의 상태는 <code>LOST</code>로 변경된다.</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="4-3-결제-에스크로-규칙">4.3 결제 / 에스크로 규칙</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>규칙 ID</th><th>내용</th></tr></thead>
+<tbody><tr><td>R20</td><td>경매 입찰 시 입찰가 전액을 결제해야 하며, 결제가 성공해야 입찰이 성립한다. 결제가 실패하면 입찰은 성립하지 않는다.</td></tr>
+<tr><td>R21</td><td>즉시구매 시 즉시구매가 전액을 결제해야 하며, 결제가 성공해야 즉시구매가 확정된다.</td></tr>
+<tr><td>R22</td><td>더 높은 입찰이 성립하면 직전 최고 입찰자의 입찰금은 즉시 자동 환불된다.</td></tr>
+<tr><td>R23</td><td>낙찰자·즉시구매자의 결제금은 거래 완료까지 플랫폼이 에스크로로 보관한다.</td></tr>
+<tr><td>R24</td><td>거래 완료가 확정되면 에스크로 보관금을 판매자에게 정산하며, 거래는 <code>COMPLETED</code>, 게시글은 <code>COMPLETED</code>, 경매는 <code>SOLD</code>가 된다.</td></tr>
+<tr><td>R25</td><td>거래가 취소되면 에스크로에 보관된 입찰금은 구매자에게 전액 환불된다.</td></tr>
+<tr><td>R26</td><td>하나의 입찰에는 하나의 결제 건만 존재하며, 거래당 판매자 정산은 1회만 허용한다.</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="4-4-채팅-규칙">4.4 채팅 규칙</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>규칙 ID</th><th>내용</th></tr></thead>
+<tbody><tr><td>R27</td><td>채팅방은 나눔 신청자 선택, 경매 낙찰자 확정, 즉시구매 확정 시 생성된다.</td></tr>
+<tr><td>R28</td><td>채팅방 참여자만 메시지를 조회하거나 전송할 수 있다.</td></tr>
+<tr><td>R29</td><td>메시지는 실시간으로 전송되며 DB에 저장된다.</td></tr>
+<tr><td>R30</td><td>거래 확정, 낙찰, 거래 완료, 판매자 정산, 거래 취소 같은 주요 이벤트는 시스템 메시지로 기록된다.</td></tr>
+<tr><td>R31</td><td>거래 완료 또는 취소된 채팅방은 추가 메시지 전송을 제한할 수 있다.</td></tr>
+<tr><td>R32</td><td>시스템 메시지는 <code>sender_id</code>가 NULL이며 <code>message_type</code>이 <code>SYSTEM</code>이다.</td></tr>
+</tbody></table></div>
+<hr>
+<h1 id="5-상태값-정의">5. 상태값 정의</h1>
+<h2 id="5-1-member-status">5.1 Member Status</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>상태</th><th>설명</th></tr></thead>
+<tbody><tr><td>ACTIVE</td><td>정상 회원</td></tr>
+<tr><td>SUSPENDED</td><td>관리자에 의해 정지된 회원</td></tr>
+<tr><td>WITHDRAWN</td><td>탈퇴한 회원</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-2-post-status">5.2 Post Status</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>상태</th><th>설명</th></tr></thead>
+<tbody><tr><td>OPEN</td><td>거래 가능</td></tr>
+<tr><td>RESERVED</td><td>거래 상대 확정</td></tr>
+<tr><td>IN_TRADE</td><td>채팅을 통한 거래 진행 중</td></tr>
+<tr><td>COMPLETED</td><td>거래 완료</td></tr>
+<tr><td>CANCELED</td><td>거래 취소</td></tr>
+<tr><td>HIDDEN</td><td>관리자에 의해 숨김 처리</td></tr>
+<tr><td>DELETED</td><td>작성자에 의해 삭제 처리</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-3-auction-status">5.3 Auction Status</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>상태</th><th>설명</th></tr></thead>
+<tbody><tr><td>OPEN</td><td>입찰 가능</td></tr>
+<tr><td>RESERVED</td><td>낙찰자 또는 즉시구매자 확정</td></tr>
+<tr><td>IN_TRADE</td><td>채팅 거래 진행 중</td></tr>
+<tr><td>SOLD</td><td>판매 완료</td></tr>
+<tr><td>FAILED</td><td>유찰</td></tr>
+<tr><td>CANCELED</td><td>거래 취소</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-4-donation-candidate-status">5.4 Donation Candidate Status</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>상태</th><th>설명</th></tr></thead>
+<tbody><tr><td>WAITING</td><td>신청 후 대기 중</td></tr>
+<tr><td>SELECTED</td><td>나눔자로부터 선택됨</td></tr>
+<tr><td>REJECTED</td><td>다른 신청자가 선택되어 탈락함</td></tr>
+<tr><td>CANCELED</td><td>신청자가 신청을 취소함</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-5-bid-status">5.5 Bid Status</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>상태</th><th>설명</th></tr></thead>
+<tbody><tr><td>WINNING</td><td>현재 최고 입찰</td></tr>
+<tr><td>OUTBID</td><td>다른 입찰에 의해 밀린 상태</td></tr>
+<tr><td>WON</td><td>최종 낙찰</td></tr>
+<tr><td>LOST</td><td>낙찰 실패 (낙찰자 확정 시 최종 낙찰자 외 모든 입찰)</td></tr>
+<tr><td>CANCELED</td><td>취소된 입찰</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-6-trade-status">5.6 Trade Status</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>상태</th><th>설명</th></tr></thead>
+<tbody><tr><td>CREATED</td><td>거래 생성</td></tr>
+<tr><td>IN_TRADE</td><td>채팅 거래 진행 중</td></tr>
+<tr><td>COMPLETED</td><td>거래 완료</td></tr>
+<tr><td>CANCELED</td><td>거래 취소</td></tr>
+</tbody></table></div>
+<blockquote>입찰 시점에 결제가 이뤄지므로 별도의 <code>PAYMENT_READY</code> 상태는 두지 않는다.</blockquote>
+<hr>
+<h2 id="5-7-payment-status">5.7 Payment Status</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>상태</th><th>설명</th></tr></thead>
+<tbody><tr><td>HELD</td><td>입찰금이 결제되어 에스크로로 보관 중</td></tr>
+<tr><td>REFUNDED</td><td>상위 입찰 또는 거래 취소로 입찰금이 환불됨</td></tr>
+<tr><td>SETTLED</td><td>거래 완료로 입찰금이 판매자에게 정산됨</td></tr>
+</tbody></table></div>
+<blockquote>결제(Payment)는 거래 단위가 아니라 <strong>입찰(Bid) 단위</strong>로 생성된다. 입찰 1건 = 결제 1건.</blockquote>
+<hr>
+<h2 id="5-8-chat-room-status">5.8 Chat Room Status</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>상태</th><th>설명</th></tr></thead>
+<tbody><tr><td>ACTIVE</td><td>채팅 가능</td></tr>
+<tr><td>COMPLETED</td><td>거래 완료로 종료됨</td></tr>
+<tr><td>CANCELED</td><td>거래 취소로 종료됨</td></tr>
+<tr><td>BLOCKED</td><td>신고 또는 관리자 조치로 제한됨</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-9-message-type">5.9 Message Type</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>타입</th><th>설명</th></tr></thead>
+<tbody><tr><td>TEXT</td><td>일반 텍스트 메시지</td></tr>
+<tr><td>IMAGE</td><td>이미지 메시지</td></tr>
+<tr><td>SYSTEM</td><td>시스템 자동 발송 메시지 (sender_id = NULL)</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-10-report-status">5.10 Report Status</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>상태</th><th>설명</th></tr></thead>
+<tbody><tr><td>PENDING</td><td>신고 접수</td></tr>
+<tr><td>ACCEPTED</td><td>신고 승인</td></tr>
+<tr><td>REJECTED</td><td>신고 반려</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-11-notification-type">5.11 Notification Type</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>타입</th><th>설명</th></tr></thead>
+<tbody><tr><td>DONATION_SELECTED</td><td>나눔 신청자로 선택됨</td></tr>
+<tr><td>BID_OUTBID</td><td>입찰이 밀려 입찰금이 환불됨</td></tr>
+<tr><td>AUCTION_WON</td><td>경매 낙찰</td></tr>
+<tr><td>BUY_NOW_CONFIRMED</td><td>즉시구매 확정</td></tr>
+<tr><td>PAYMENT_COMPLETED</td><td>거래 완료 (구매자)</td></tr>
+<tr><td>SETTLEMENT_COMPLETED</td><td>입찰금 정산 완료 (판매자)</td></tr>
+<tr><td>TRADE_CANCELED</td><td>거래 취소</td></tr>
+<tr><td>CHAT_NEW_MESSAGE</td><td>채팅 새 메시지</td></tr>
+<tr><td>REPORT_PROCESSED</td><td>신고 처리 결과</td></tr>
+</tbody></table></div>
+<hr>
+<h1 id="6-api-설계-초안">6. API 설계 초안</h1>
+<h2 id="6-1-회원-인증">6.1 회원 / 인증</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Method</th><th>URL</th><th>설명</th></tr></thead>
+<tbody><tr><td>POST</td><td><code>/api/members</code></td><td>회원가입</td></tr>
+<tr><td>POST</td><td><code>/api/auth/login</code></td><td>로그인</td></tr>
+<tr><td>POST</td><td><code>/api/auth/logout</code></td><td>로그아웃</td></tr>
+<tr><td>GET</td><td><code>/api/members/me</code></td><td>내 정보 조회</td></tr>
+<tr><td>PATCH</td><td><code>/api/members/me</code></td><td>내 정보 수정</td></tr>
+<tr><td>DELETE</td><td><code>/api/members/me</code></td><td>회원 탈퇴</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="6-2-게시글">6.2 게시글</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Method</th><th>URL</th><th>설명</th></tr></thead>
+<tbody><tr><td>GET</td><td><code>/api/posts</code></td><td>게시글 목록 조회</td></tr>
+<tr><td>GET</td><td><code>/api/posts/{postId}</code></td><td>게시글 상세 조회</td></tr>
+<tr><td>POST</td><td><code>/api/posts</code></td><td>게시글 등록</td></tr>
+<tr><td>PUT</td><td><code>/api/posts/{postId}</code></td><td>게시글 수정</td></tr>
+<tr><td>DELETE</td><td><code>/api/posts/{postId}</code></td><td>게시글 삭제</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="6-3-찜하기">6.3 찜하기</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Method</th><th>URL</th><th>설명</th></tr></thead>
+<tbody><tr><td>POST</td><td><code>/api/posts/{postId}/favorites</code></td><td>찜하기</td></tr>
+<tr><td>DELETE</td><td><code>/api/posts/{postId}/favorites</code></td><td>찜 취소</td></tr>
+<tr><td>GET</td><td><code>/api/members/me/favorites</code></td><td>내 찜 목록 조회</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="6-4-나눔">6.4 나눔</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Method</th><th>URL</th><th>설명</th></tr></thead>
+<tbody><tr><td>POST</td><td><code>/api/posts/{postId}/share-applications</code></td><td>나눔 신청</td></tr>
+<tr><td>GET</td><td><code>/api/posts/{postId}/share-applications</code></td><td>신청자 대기열 조회</td></tr>
+<tr><td>POST</td><td><code>/api/posts/{postId}/share-applications/{applicationId}/select</code></td><td>신청자 선택</td></tr>
+<tr><td>PATCH</td><td><code>/api/posts/{postId}/share/complete</code></td><td>나눔 완료 처리</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="6-5-경매">6.5 경매</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Method</th><th>URL</th><th>설명</th></tr></thead>
+<tbody><tr><td>POST</td><td><code>/api/auctions/{auctionId}/bids</code></td><td>입찰 요청 (PG 결제창 정보 반환)</td></tr>
+<tr><td>POST</td><td><code>/api/auctions/{auctionId}/bids/confirm</code></td><td>입찰 결제 PG 승인 → 입찰 확정·에스크로 보관</td></tr>
+<tr><td>POST</td><td><code>/api/auctions/{auctionId}/buy-now</code></td><td>즉시구매 요청 (PG 결제창 정보 반환)</td></tr>
+<tr><td>POST</td><td><code>/api/auctions/{auctionId}/buy-now/confirm</code></td><td>즉시구매 결제 PG 승인 → 즉시구매 확정</td></tr>
+<tr><td>GET</td><td><code>/api/auctions/{auctionId}/bids</code></td><td>입찰 내역 조회</td></tr>
+</tbody></table></div>
+<p>입찰·즉시구매는 입찰가 결제가 동반된다. 요청 API는 PG 결제창 정보를 반환하고, <code>confirm</code> API에서 PG 승인이 완료되어야 입찰이 성립한다. PG 승인이 실패하면 입찰은 성립하지 않는다.</p>
+<p>경매 마감과 유찰 처리는 공개 API로 제공하지 않고 서버 스케줄러 내부에서 수행한다. 운영 중 수동 처리가 필요하면 관리자 전용 API로 별도 설계한다.</p>
+<hr>
+<h2 id="6-6-거래">6.6 거래</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Method</th><th>URL</th><th>설명</th></tr></thead>
+<tbody><tr><td>GET</td><td><code>/api/trades/{tradeId}</code></td><td>거래 상세 조회</td></tr>
+<tr><td>PATCH</td><td><code>/api/trades/{tradeId}/complete</code></td><td>거래 완료 처리 (경매: 구매자 구매 확정 → 판매자 정산 / 나눔: 나눔자 완료)</td></tr>
+<tr><td>PATCH</td><td><code>/api/trades/{tradeId}/cancel</code></td><td>거래 취소 처리 (에스크로 보관금 환불)</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="6-7-결제-에스크로">6.7 결제 / 에스크로</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Method</th><th>URL</th><th>설명</th></tr></thead>
+<tbody><tr><td>GET</td><td><code>/api/payments/{paymentId}</code></td><td>결제 상세 조회 (payer/payee 만)</td></tr>
+<tr><td>GET</td><td><code>/api/payments/me</code></td><td>내 입찰 결제·환불·정산 내역 조회</td></tr>
+</tbody></table></div>
+<p>입찰·즉시구매 결제의 PG 승인은 경매 API(<code>POST /api/auctions/{auctionId}/bids/confirm</code>, <code>.../buy-now/confirm</code> — §6.5)에서 처리된다.</p>
+<p>환불(상위 입찰·거래 취소)과 정산(거래 완료)은 별도 사용자 API 없이 시스템이 자동 수행한다.</p>
+<hr>
+<h2 id="6-8-채팅">6.8 채팅</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Method</th><th>URL</th><th>설명</th></tr></thead>
+<tbody><tr><td>GET</td><td><code>/api/chat-rooms</code></td><td>채팅방 목록 조회</td></tr>
+<tr><td>GET</td><td><code>/api/chat-rooms/{chatRoomId}</code></td><td>채팅방 상세 조회</td></tr>
+<tr><td>GET</td><td><code>/api/chat-rooms/{chatRoomId}/messages</code></td><td>이전 메시지 조회</td></tr>
+<tr><td>POST</td><td><code>/api/chat-rooms/{chatRoomId}/messages</code></td><td>메시지 저장용 REST API</td></tr>
+<tr><td>PATCH</td><td><code>/api/chat-rooms/{chatRoomId}/read</code></td><td>읽음 처리 (last_read_message_id 갱신)</td></tr>
+<tr><td>WS</td><td><code>/ws-stomp</code></td><td>STOMP WebSocket 연결</td></tr>
+<tr><td>PUB</td><td><code>/pub/chat/{chatRoomId}</code></td><td>메시지 발행</td></tr>
+<tr><td>SUB</td><td><code>/topic/chat/{chatRoomId}</code></td><td>메시지 구독</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="6-9-알림">6.9 알림</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Method</th><th>URL</th><th>설명</th></tr></thead>
+<tbody><tr><td>GET</td><td><code>/api/notifications</code></td><td>내 알림 목록 조회</td></tr>
+<tr><td>GET</td><td><code>/api/notifications/unread-count</code></td><td>안 읽은 알림 수 조회</td></tr>
+<tr><td>PATCH</td><td><code>/api/notifications/{notificationId}/read</code></td><td>개별 알림 읽음 처리</td></tr>
+<tr><td>PATCH</td><td><code>/api/notifications/read-all</code></td><td>전체 알림 읽음 처리</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="6-10-신고">6.10 신고</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Method</th><th>URL</th><th>설명</th></tr></thead>
+<tbody><tr><td>POST</td><td><code>/api/reports</code></td><td>신고 등록</td></tr>
+<tr><td>GET</td><td><code>/api/admin/reports</code></td><td>관리자 신고 목록 조회</td></tr>
+<tr><td>GET</td><td><code>/api/admin/reports/{reportId}</code></td><td>관리자 신고 상세 조회</td></tr>
+<tr><td>PATCH</td><td><code>/api/admin/reports/{reportId}</code></td><td>신고 처리</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="6-11-공지사항">6.11 공지사항</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Method</th><th>URL</th><th>설명</th></tr></thead>
+<tbody><tr><td>GET</td><td><code>/api/notices</code></td><td>공지사항 목록 조회</td></tr>
+<tr><td>GET</td><td><code>/api/notices/{noticeId}</code></td><td>공지사항 상세 조회</td></tr>
+<tr><td>POST</td><td><code>/api/admin/notices</code></td><td>공지사항 등록</td></tr>
+<tr><td>PUT</td><td><code>/api/admin/notices/{noticeId}</code></td><td>공지사항 수정</td></tr>
+<tr><td>DELETE</td><td><code>/api/admin/notices/{noticeId}</code></td><td>공지사항 삭제</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="6-12-관리자">6.12 관리자</h2>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Method</th><th>URL</th><th>설명</th></tr></thead>
+<tbody><tr><td>GET</td><td><code>/api/admin/dashboard</code></td><td>관리자 대시보드</td></tr>
+<tr><td>GET</td><td><code>/api/admin/members</code></td><td>회원 목록 조회</td></tr>
+<tr><td>PATCH</td><td><code>/api/admin/members/{memberId}/suspend</code></td><td>회원 정지</td></tr>
+<tr><td>PATCH</td><td><code>/api/admin/members/{memberId}/restore</code></td><td>회원 정지 해제</td></tr>
+<tr><td>GET</td><td><code>/api/admin/posts</code></td><td>게시글 목록 조회</td></tr>
+<tr><td>PATCH</td><td><code>/api/admin/posts/{postId}/hide</code></td><td>게시글 숨김</td></tr>
+<tr><td>GET</td><td><code>/api/admin/auctions</code></td><td>경매 상태 조회</td></tr>
+<tr><td>GET</td><td><code>/api/admin/payments</code></td><td>결제 내역 조회</td></tr>
+</tbody></table></div>
+<hr>
+<h1 id="7-mvp-범위">7. MVP 범위</h1>
+<div class="code-block"><pre><code>회원가입 / 로그인 / 로그아웃
+게시글 목록 / 상세 / 등록 / 수정 / 삭제
+찜하기 / 찜 취소 / 내 찜 목록
+나눔 신청 / 신청자 대기열 조회 / 신청자 선택
+나눔 채팅방 생성
+경매 입찰 / 즉시구매 / 경매 마감 자동 처리 / 유찰
+낙찰자 확정 / 미낙찰 입찰 LOST 처리
+경매 채팅방 생성
+실시간 채팅 / 읽음 처리 / 안 읽은 메시지 수
+채팅방에서 거래 장소/시간 협의
+입찰 시 결제 / 즉시구매 시 결제 (에스크로 보관)
+상위 입찰 시 직전 입찰자 환불
+구매자 거래 완료(구매 확정) → 판매자 정산
+거래 완료
+거래 취소
+온도 증가
+감사 메시지
+알림 발송 / 조회 / 읽음 처리
+신고하기
+공지사항 조회
+관리자 회원 관리
+관리자 게시글 관리
+관리자 신고 관리
+관리자 경매 상태 조회
+관리자 결제 내역 조회</code></pre></div>
+<hr>
+<h1 id="8-핵심-구현-흐름">8. 핵심 구현 흐름</h1>
+<h2 id="경매-흐름">경매 흐름</h2>
+<div class="code-block"><pre><code>구매자 입찰 → 입찰가 PG 결제 → 에스크로 보관 (Payment: HELD)
+→ 상위 입찰 발생 시 직전 입찰자 환불 (Payment: REFUNDED)
+→ 경매 낙찰 또는 즉시구매로 구매자 확정 (낙찰자 외 입찰 LOST, Trade: IN_TRADE)
+→ 채팅방 생성
+→ 채팅으로 장소/시간 협의
+→ 실제 만남 거래
+→ 구매자가 "거래 완료(구매 확정)" 클릭
+→ 에스크로 보관금 판매자 정산 (Payment: SETTLED)
+→ 거래 완료 (Trade: COMPLETED, Auction: SOLD, Post: COMPLETED)
+→ 온도 증가 / 감사 메시지</code></pre></div>
+<h2 id="나눔-흐름">나눔 흐름</h2>
+<div class="code-block"><pre><code>나눔 신청
+→ 나눔자 신청자 선택 (선택자 SELECTED, 나머지 REJECTED)
+→ 채팅방 생성 (Trade: IN_TRADE)
+→ 채팅으로 장소/시간 협의
+→ 실제 물품 전달
+→ 나눔자가 "나눔 완료" 클릭
+→ 거래 완료 (Trade: COMPLETED, Post: COMPLETED)
+→ 온도 증가 / 감사 메시지</code></pre></div>
+
+    </div>
+  </div>
+</div>
+</body>
+</html>

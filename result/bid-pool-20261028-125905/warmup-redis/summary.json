@@ -1,0 +1,71 @@
+{
+  "name" : "warmup-redis",
+  "auctionId" : 2,
+  "startedAt" : "2026-10-28T03:59:15.434786100Z",
+  "vus" : 30,
+  "offeredLoadSeconds" : 4,
+  "completionMs" : 4154,
+  "bid" : {
+    "count" : 777,
+    "p95Ms" : 181.6254,
+    "maxMs" : 239.9688,
+    "p99Ms" : 191.1363,
+    "p50Ms" : 165.1137,
+    "statuses" : {
+      "409:AUCTION_BID_BUSY" : 653,
+      "200:OK" : 73,
+      "400:BID_PRICE_INVALID" : 51
+    }
+  },
+  "list" : {
+    "count" : 68,
+    "p95Ms" : 17.6195,
+    "maxMs" : 32.1305,
+    "p99Ms" : 32.1305,
+    "p50Ms" : 12.3307,
+    "statuses" : {
+      "200:OK" : 68
+    }
+  },
+  "bidSuccess" : {
+    "count" : 73,
+    "p95Ms" : 144.161,
+    "maxMs" : 239.9688,
+    "p99Ms" : 239.9688,
+    "p50Ms" : 52.2445,
+    "statuses" : {
+      "200:OK" : 73
+    }
+  },
+  "bidRejected" : {
+    "count" : 704,
+    "p95Ms" : 181.6254,
+    "maxMs" : 205.443,
+    "p99Ms" : 186.4055,
+    "p50Ms" : 165.5053,
+    "statuses" : {
+      "409:AUCTION_BID_BUSY" : 653,
+      "400:BID_PRICE_INVALID" : 51
+    }
+  },
+  "bidsPerSecondIncludingRejections" : 187.04862782859894,
+  "peakActive" : 10,
+  "peakPending" : 5,
+  "poolSamples" : 167,
+  "saturatedSamples" : 8,
+  "firstPoolSaturation" : {
+    "at" : "2026-10-28T03:59:15.457192600Z",
+    "elapsedMs" : 38,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 3
+  },
+  "firstDatabaseInspectionAt" : "2026-10-28T03:59:15.532234500Z",
+  "maxAuctionLockWaiters" : 0,
+  "mysqlSnapshots" : 9,
+  "serverErrors" : 0,
+  "transportErrors" : 0,
+  "observerErrors" : 0
+}

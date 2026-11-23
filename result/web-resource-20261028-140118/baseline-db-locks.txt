@@ -1,0 +1,155 @@
+ENGINE_TRANSACTION_ID	THREAD_ID	OBJECT_NAME	INDEX_NAME	LOCK_TYPE	LOCK_MODE	LOCK_STATUS	LOCK_DATA
+82417	66	auction	PRIMARY	RECORD	X,REC_NOT_GAP	WAITING	1
+82433	58	auction	PRIMARY	RECORD	X,REC_NOT_GAP	WAITING	1
+82453	60	auction	PRIMARY	RECORD	X,REC_NOT_GAP	WAITING	1
+82469	65	auction	PRIMARY	RECORD	X,REC_NOT_GAP	WAITING	1
+82483	67	auction	PRIMARY	RECORD	X,REC_NOT_GAP	WAITING	1
+82502	57	auction	PRIMARY	RECORD	X,REC_NOT_GAP	WAITING	1
+82516	56	auction	PRIMARY	RECORD	X,REC_NOT_GAP	WAITING	1
+82536	59	auction	PRIMARY	RECORD	X,REC_NOT_GAP	WAITING	1
+trx_mysql_thread_id	trx_state	trx_started	trx_query
+12	LOCK WAIT	2026-10-28 05:05:47	SELECT
+			auction_id,
+			post_id,
+			start_price,
+			current_price,
+			buy_now_price,
+			bid_unit,
+			start_at,
+			end_at,
+			closed_at,
+			status,
+			winning_bid_id,
+			bid_count,
+			created_at,
+			updated_at
+		FROM auction
+		WHERE auction_id = 1
+		FOR UPDATE
+9	LOCK WAIT	2026-10-28 05:05:47	SELECT
+			auction_id,
+			post_id,
+			start_price,
+			current_price,
+			buy_now_price,
+			bid_unit,
+			start_at,
+			end_at,
+			closed_at,
+			status,
+			winning_bid_id,
+			bid_count,
+			created_at,
+			updated_at
+		FROM auction
+		WHERE auction_id = 1
+		FOR UPDATE
+10	LOCK WAIT	2026-10-28 05:05:47	SELECT
+			auction_id,
+			post_id,
+			start_price,
+			current_price,
+			buy_now_price,
+			bid_unit,
+			start_at,
+			end_at,
+			closed_at,
+			status,
+			winning_bid_id,
+			bid_count,
+			created_at,
+			updated_at
+		FROM auction
+		WHERE auction_id = 1
+		FOR UPDATE
+17	LOCK WAIT	2026-10-28 05:05:47	SELECT
+			auction_id,
+			post_id,
+			start_price,
+			current_price,
+			buy_now_price,
+			bid_unit,
+			start_at,
+			end_at,
+			closed_at,
+			status,
+			winning_bid_id,
+			bid_count,
+			created_at,
+			updated_at
+		FROM auction
+		WHERE auction_id = 1
+		FOR UPDATE
+15	LOCK WAIT	2026-10-28 05:05:47	SELECT
+			auction_id,
+			post_id,
+			start_price,
+			current_price,
+			buy_now_price,
+			bid_unit,
+			start_at,
+			end_at,
+			closed_at,
+			status,
+			winning_bid_id,
+			bid_count,
+			created_at,
+			updated_at
+		FROM auction
+		WHERE auction_id = 1
+		FOR UPDATE
+13	LOCK WAIT	2026-10-28 05:05:47	SELECT
+			auction_id,
+			post_id,
+			start_price,
+			current_price,
+			buy_now_price,
+			bid_unit,
+			start_at,
+			end_at,
+			closed_at,
+			status,
+			winning_bid_id,
+			bid_count,
+			created_at,
+			updated_at
+		FROM auction
+		WHERE auction_id = 1
+		FOR UPDATE
+11	LOCK WAIT	2026-10-28 05:05:47	SELECT
+			auction_id,
+			post_id,
+			start_price,
+			current_price,
+			buy_now_price,
+			bid_unit,
+			start_at,
+			end_at,
+			closed_at,
+			status,
+			winning_bid_id,
+			bid_count,
+			created_at,
+			updated_at
+		FROM auction
+		WHERE auction_id = 1
+		FOR UPDATE
+16	LOCK WAIT	2026-10-28 05:05:47	SELECT
+			auction_id,
+			post_id,
+			start_price,
+			current_price,
+			buy_now_price,
+			bid_unit,
+			start_at,
+			end_at,
+			closed_at,
+			status,
+			winning_bid_id,
+			bid_count,
+			created_at,
+			updated_at
+		FROM auction
+		WHERE auction_id = 1
+		FOR UPDATE
+18	RUNNING	2026-10-28 05:05:47	NULL

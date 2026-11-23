@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>경매 입찰 동시성 개선 · Redis 분산 락</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --surface: #171a21;
+    --surface-2: #1e222b;
+    --border: #2a2f3a;
+    --text: #e7e9ee;
+    --text-dim: #a4abb8;
+    --accent: #d98a3d;        /* warm caramel */
+    --accent-soft: #f0b27a;
+    --good: #5bbd72;
+    --bad: #e2685f;
+    --mono: "SF Mono", "JetBrains Mono", "Consolas", "D2Coding", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* ── Hero ── */
+  header.hero {
+    background:
+      radial-gradient(1200px 400px at 80% -10%, rgba(217,138,61,0.18), transparent 60%),
+      linear-gradient(180deg, #14171e 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 88px 0 64px;
+  }
+  .eyebrow {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    background: rgba(217,138,61,0.10);
+    border: 1px solid rgba(217,138,61,0.30);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 24px;
+  }
+  header.hero h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.25;
+    margin: 0 0 18px;
+    letter-spacing: -0.02em;
+  }
+  header.hero p.sub {
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 720px;
+    margin: 0 0 36px;
+  }
+
+  /* ── KPI strip ── */
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  .kpi {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .kpi .label { font-size: 13px; color: var(--text-dim); margin-bottom: 6px; }
+  .kpi .val {
+    font-size: 28px; font-weight: 700; letter-spacing: -0.01em;
+    font-family: var(--mono);
+  }
+  .kpi .val .arrow { color: var(--accent); font-weight: 400; margin: 0 6px; }
+  .kpi .delta { font-size: 13px; color: var(--good); margin-top: 4px; }
+
+  /* ── Sections ── */
+  section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-size: 26px;
+    letter-spacing: -0.01em;
+    margin: 0 0 8px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  h2 .num {
+    font-family: var(--mono);
+    font-size: 15px;
+    color: var(--accent);
+    border: 1px solid rgba(217,138,61,0.35);
+    border-radius: 8px;
+    padding: 2px 9px;
+    flex: none;
+  }
+  h3 { font-size: 18px; margin: 32px 0 12px; color: var(--accent-soft); }
+  p { margin: 0 0 16px; color: var(--text); }
+  .lead { color: var(--text-dim); margin-bottom: 28px; }
+
+  /* ── Tables ── */
+  .table-scroll { overflow-x: auto; margin: 18px 0; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  thead th {
+    background: var(--surface-2);
+    text-align: left;
+    padding: 12px 16px;
+    font-weight: 600;
+    color: var(--accent-soft);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  tbody td { padding: 11px 16px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: rgba(255,255,255,0.02); }
+  td.num, th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+  .good { color: var(--good); font-weight: 600; }
+  .bad { color: var(--bad); font-weight: 600; }
+  code, .mono { font-family: var(--mono); font-size: 0.9em; }
+  :not(pre) > code {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    color: var(--accent-soft);
+  }
+
+  /* ── Flow diagram ── */
+  .flow {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin: 18px 0;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  .flow .node {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 13px;
+    white-space: nowrap;
+  }
+  .flow .node.hl { border-color: var(--accent); color: var(--accent-soft); box-shadow: 0 0 0 1px rgba(217,138,61,0.25); }
+  .flow .arr { color: var(--accent); font-weight: 700; }
+
+  /* ── Callout ── */
+  .callout {
+    background: linear-gradient(135deg, rgba(217,138,61,0.10), rgba(217,138,61,0.02));
+    border: 1px solid rgba(217,138,61,0.30);
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 22px 0;
+  }
+  .callout strong { color: var(--accent-soft); }
+
+  /* ── Before/After grid ── */
+  .ba {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0;
+  }
+  .ba .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .ba .card.before { border-top: 3px solid var(--bad); }
+  .ba .card.after  { border-top: 3px solid var(--good); }
+  .ba .card h4 { margin: 0 0 12px; font-size: 15px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .ba .before h4 { color: var(--bad); }
+  .ba .after h4 { color: var(--good); }
+  .ba ul { margin: 0; padding-left: 18px; color: var(--text-dim); }
+  .ba li { margin-bottom: 6px; }
+
+  /* ── Footer ── */
+  footer {
+    padding: 48px 0 64px;
+    color: var(--text-dim);
+    font-size: 14px;
+    text-align: center;
+  }
+  .quote {
+    font-size: 19px;
+    line-height: 1.7;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin: 0 0 28px;
+    position: relative;
+  }
+  .quote::before {
+    content: "“";
+    font-size: 60px;
+    color: var(--accent);
+    position: absolute;
+    top: -6px; left: 16px;
+    opacity: 0.35;
+  }
+
+  @media (max-width: 640px) {
+    .ba { grid-template-columns: 1fr; }
+    section { padding: 40px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Performance Engineering · 나눔터</span>
+    <h1>경매 입찰 동시성 개선<br>Redis 분산 락으로 DB 병목 완화</h1>
+    <p class="sub">
+      인기 경매에 입찰이 몰리는 상황을 k6로 재현하고, MySQL 락 대기와 커넥션 점유를 직접 측정해 병목을 특정했다.
+      <code>auctionId</code> 기준 Redis 분산 락을 DB 앞단에 배치해 DB 진입 요청을 제어했다.
+    </p>
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">p95 응답시간 (200 VU)</div>
+        <div class="val">8.33s <span class="arrow">→</span> 275ms</div>
+        <div class="delta">약 30배 단축</div>
+      </div>
+      <div class="kpi">
+        <div class="label">처리량 (200 VU)</div>
+        <div class="val">37 <span class="arrow">→</span> 369 <span style="font-size:15px;color:var(--text-dim)">req/s</span></div>
+        <div class="delta">약 10배 증가</div>
+      </div>
+      <div class="kpi">
+        <div class="label">p95 응답시간 (50 VU)</div>
+        <div class="val">7.45s <span class="arrow">→</span> 175ms</div>
+        <div class="delta">대폭 감소</div>
+      </div>
+      <div class="kpi">
+        <div class="label">서버 에러율</div>
+        <div class="val">0%</div>
+        <div class="delta">개선 전후 유지</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="situation">
+    <h2><span class="num">01</span> 프로젝트 상황</h2>
+    <p class="lead">나눔터는 나눔·경매 기반 중고거래 플랫폼이다. 경매에서는 여러 사용자가 같은 물건에 입찰할 수 있고, 현재가와 최고 입찰자는 항상 정확해야 한다.</p>
+    <p>입찰은 데이터 정합성이 중요하기 때문에 기존 구조에서는 MySQL의 <code>SELECT ... FOR UPDATE</code>로 같은 경매 row를 잠그고 순차 처리했다. 정합성은 지킬 수 있었지만, 인기 경매에 요청이 몰리면 <strong>DB row lock 대기가 길어지는</strong> 문제가 있었다.</p>
+  </section>
+
+  <section id="problem">
+    <h2><span class="num">02</span> 문제 정의</h2>
+    <p class="lead">동일 경매에 입찰이 집중되자 입찰 API뿐 아니라 게시글 목록·경매 목록 같은 조회 API까지 느려졌다.</p>
+    <p>처음에는 입찰 API만 느린 것처럼 보였지만, 실제로는 입찰 요청들이 <strong>DB 커넥션을 잡은 채 row lock을 기다리며</strong> 같은 커넥션 풀을 쓰는 다른 API까지 영향을 주고 있었다.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>문제</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>DB row lock 경합</td><td>같은 auction row에 여러 요청이 동시에 <code>FOR UPDATE</code> 시도</td></tr>
+          <tr><td>DB 커넥션 점유</td><td>락을 기다리는 요청도 DB 커넥션을 잡은 채 대기</td></tr>
+          <tr><td>조회 API 지연</td><td>입찰 요청이 커넥션 풀을 점유하면서 목록 조회도 대기</td></tr>
+          <tr><td>전체 응답성 저하</td><td>특정 경매 하나의 부하가 서비스 전체 지연으로 전파</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="before">
+    <h2><span class="num">03</span> 개선 전 구조</h2>
+    <p class="lead">개선 전에는 모든 입찰 요청이 바로 DB로 진입했다.</p>
+    <div class="flow">
+      <span class="node">사용자 요청</span><span class="arr">→</span>
+      <span class="node">Spring 서버</span><span class="arr">→</span>
+      <span class="node">DB 커넥션 획득</span><span class="arr">→</span>
+      <span class="node hl">MySQL row lock 시도</span><span class="arr">→</span>
+      <span class="node">입찰 처리</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>요청</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td>요청 A</td><td>DB 커넥션 획득 후 row lock 획득, 입찰 처리</td></tr>
+          <tr><td>요청 B</td><td>DB 커넥션 획득 후 row lock <span class="bad">대기</span></td></tr>
+          <tr><td>요청 C</td><td>DB 커넥션 획득 후 row lock <span class="bad">대기</span></td></tr>
+          <tr><td>요청 D</td><td>DB 커넥션 획득 후 row lock <span class="bad">대기</span></td></tr>
+          <tr><td>목록 조회 요청</td><td>사용할 DB 커넥션이 부족해 함께 <span class="bad">대기</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">입찰 요청들이 <strong>DB 안에서 줄을 서고</strong> 있었고, 줄을 서는 동안에도 DB 커넥션을 점유하고 있었다.</div>
+  </section>
+
+  <section id="loadtest">
+    <h2><span class="num">04</span> 부하 테스트 결과 (개선 전)</h2>
+
+    <h3>50 VU · 2분 — 같은 경매에 계속 입찰</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>지표</th><th class="num">결과</th><th>해석</th></tr></thead>
+        <tbody>
+          <tr><td>서버 에러</td><td class="num good">0건</td><td>서버는 죽지 않음</td></tr>
+          <tr><td>HTTP 실패율</td><td class="num good">0%</td><td>요청 자체는 실패하지 않음</td></tr>
+          <tr><td>체크 성공률</td><td class="num good">100%</td><td>예상 응답 형식 유지</td></tr>
+          <tr><td>p95 응답 시간</td><td class="num bad">7.45초</td><td>목표 기준 2초를 크게 초과</td></tr>
+          <tr><td>p99 응답 시간</td><td class="num bad">8.04초</td><td>느린 요청은 8초 이상 대기</td></tr>
+          <tr><td>전체 요청 수</td><td class="num">3,443건</td><td>약 22.47 req/s</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>200 VU · 2분 — 같은 경매에 계속 입찰</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>지표</th><th class="num">결과</th><th>해석</th></tr></thead>
+        <tbody>
+          <tr><td>서버 에러</td><td class="num good">0건</td><td>서버는 죽지 않음</td></tr>
+          <tr><td>HTTP 실패율</td><td class="num good">0%</td><td>요청 자체는 실패하지 않음</td></tr>
+          <tr><td>체크 성공률</td><td class="num good">100%</td><td>예상 응답 형식 유지</td></tr>
+          <tr><td>p95 응답 시간</td><td class="num bad">8.33초</td><td>목표 기준 2초를 크게 초과</td></tr>
+          <tr><td>p99 응답 시간</td><td class="num bad">11.03초</td><td>가장 느린 축은 11초 이상 대기</td></tr>
+          <tr><td>최대 응답 시간</td><td class="num bad">15.43초</td><td>가장 느린 요청은 15초 이상 대기</td></tr>
+          <tr><td>전체 요청 수</td><td class="num">8,765건</td><td>약 36.84 req/s</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>서버 에러는 없었지만 <strong>안정성은 유지되고 응답 속도는 실패한</strong> 상태였다. 부하를 200 VU로 늘려도 처리량은 크게 늘지 않고 응답 대기만 길어졌다.</p>
+  </section>
+
+  <section id="bottleneck">
+    <h2><span class="num">05</span> 병목 확인</h2>
+    <p class="lead">"느리다"는 사실만으로는 어디가 느린지 알 수 없어, k6 실행 중 MySQL 상태를 함께 확인했다.</p>
+
+    <h3>performance_schema.data_locks</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>object_name</th><th>index</th><th>lock_type</th><th>lock_mode</th><th>status</th><th class="num">lock_data</th></tr></thead>
+        <tbody>
+          <tr><td><code>auction</code></td><td>PRIMARY</td><td>RECORD</td><td>X,REC_NOT_GAP</td><td class="bad">WAITING</td><td class="num">3</td></tr>
+          <tr><td><code>auction</code></td><td>PRIMARY</td><td>RECORD</td><td>X,REC_NOT_GAP</td><td class="bad">WAITING</td><td class="num">3</td></tr>
+          <tr><td><code>auction</code></td><td>PRIMARY</td><td>RECORD</td><td>X,REC_NOT_GAP</td><td class="bad">WAITING</td><td class="num">3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><code>auction_id = 3</code> row에 여러 요청이 동시에 배타 락을 얻으려 기다리고 있다는 뜻이다. 병목은 추측이 아니라 <strong>MySQL에서 직접 확인된 row lock 대기</strong>였다.</p>
+
+    <h3>SHOW FULL PROCESSLIST</h3>
+    <p>여러 애플리케이션 커넥션이 <code>SELECT ... FROM auction WHERE auction_id = 3 FOR UPDATE</code> 상태에 머물러 있었다. 입찰 요청들이 <strong>DB 커넥션을 점유한 채 같은 row lock을 기다리고 있다는 증거</strong>다.</p>
+  </section>
+
+  <section id="conclusion">
+    <h2><span class="num">06</span> 병목 결론</h2>
+    <div class="flow" style="line-height:2.2">
+      <span class="node">입찰 몰림</span><span class="arr">→</span>
+      <span class="node">DB 커넥션 획득</span><span class="arr">→</span>
+      <span class="node hl">동일 row FOR UPDATE</span><span class="arr">→</span>
+      <span class="node">1건만 처리·나머지 대기</span><span class="arr">→</span>
+      <span class="node">커넥션 점유 지속</span><span class="arr">→</span>
+      <span class="node bad" style="color:var(--bad)">목록 조회까지 지연</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>병목</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>DB row lock 경합</td><td>동일 경매 row에 입찰 요청이 집중</td></tr>
+          <tr><td>커넥션 풀 점유</td><td>락 대기 요청이 DB 커넥션을 잡고 있어 다른 API까지 영향</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="direction">
+    <h2><span class="num">07</span> 해결 방향</h2>
+    <p>입찰은 같은 경매에 대해 순서대로 처리되어야 하므로 완전 병렬화는 불가능하다. 핵심 질문은 <strong>"줄을 어디에 세울 것인가"</strong>였다.</p>
+    <div class="callout">
+      기존에는 요청들이 <strong>DB 안에서</strong> 줄을 서 커넥션을 점유했다.<br>
+      개선 후에는 <strong>Redis 락을 DB 앞단에</strong> 두어, DB에 들어가기 전에 먼저 줄을 서도록 바꿨다.
+    </div>
+  </section>
+
+  <section id="after">
+    <h2><span class="num">08</span> 개선 후 구조</h2>
+    <div class="flow">
+      <span class="node">사용자 요청</span><span class="arr">→</span>
+      <span class="node">Spring 서버</span><span class="arr">→</span>
+      <span class="node hl">Redis 락 획득 시도</span><span class="arr">→</span>
+      <span class="node">획득 요청만 DB 진입</span><span class="arr">→</span>
+      <span class="node">MySQL row lock</span><span class="arr">→</span>
+      <span class="node">입찰 처리</span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>요청</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td>요청 A</td><td><span class="good">Redis 락 획득</span>, DB 진입, 입찰 처리</td></tr>
+          <tr><td>요청 B</td><td>Redis 락 획득 실패, <strong>DB 진입하지 않음</strong></td></tr>
+          <tr><td>요청 C</td><td>Redis 락 획득 실패, <strong>DB 진입하지 않음</strong></td></tr>
+          <tr><td>요청 D</td><td>Redis 락 획득 실패, <strong>DB 진입하지 않음</strong></td></tr>
+          <tr><td>목록 조회 요청</td><td><span class="good">DB 커넥션 사용 가능성 ↑</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">Redis 락의 목적은 입찰의 병렬 처리가 아니다(어차피 순차 처리 필요). <strong>DB 안에서 발생하던 락 대기와 커넥션 점유를 DB 밖으로 옮기는 것</strong>이 목적이다.</div>
+  </section>
+
+  <section id="why-redis">
+    <h2><span class="num">09</span> 대안 비교 — 왜 Redis 분산 락인가</h2>
+    <p class="lead">DB 경합 제어 방법은 여러 가지가 있었다. 각 대안을 경매 도메인 특성에 비춰 검토하고 Redis 락을 선택했다.</p>
+
+    <h3>① 낙관적 락 (Optimistic Lock) — 제외</h3>
+    <p>낙관적 락은 <strong>충돌이 드물다는 전제</strong> 위에서 효율적이다. 하지만 경매는 특성상 <strong>마감 직전 동일 <code>auction</code> row에 입찰이 집중</strong>되므로 이 전제가 맞지 않다고 판단했다. 충돌이 잦으면 <strong>버전 충돌 → 재시도 폭증</strong>이 발생하고, 그만큼 사용자 입찰 실패 경험도 늘어난다. 즉 가장 경합이 심한 구간에서 가장 약해지는 방식이라 제외했다.</p>
+
+    <h3>② 큐 기반 직렬화 (Message Queue) — 오버엔지니어링</h3>
+    <p>큐로 입찰을 직렬화하면 경합 제어에는 효과적이지만, <strong>입찰 처리 모델이 "동기 응답"에서 "비동기 접수 → 결과 통지"로 바뀐다.</strong> 사용자는 입찰 버튼을 누른 시점에 성공/실패를 바로 알 수 없고, <code>접수됨 → 추후 성공/실패 알림</code> 흐름이 필요해져 UX와 화면 상태 관리가 복잡해진다.</p>
+    <p>게다가 <strong>경매는 선착순을 보장할 필요가 없다</strong>(중요한 건 최고가). 굳이 순서를 보존하는 대기열을 유지할 이유가 없어, 현재 규모에서는 오버엔지니어링이라고 판단했다.</p>
+
+    <h3>③ Redis 분산 락 — 선택</h3>
+    <p>따라서 <strong>현재의 동기 입찰 UX를 그대로 유지하면서</strong> DB 경합만 줄이는 방법으로 Redis 락을 선택했다. Redis 락은 경매별 <strong>DB 진입 제어(게이트)</strong> 용도로만 쓰고, 최종 데이터 정합성은 기존 DB 트랜잭션과 <code>SELECT ... FOR UPDATE</code>가 계속 보장한다.</p>
+
+    <h3>④ 로컬 락 — "서버 1대면 충분하지 않나?"에 대한 답</h3>
+    <p>가장 많이 받는 반론이다. <strong>서버가 1대로 고정이라면 로컬 락(<code>auctionId</code>별 <code>ReentrantLock</code>)으로도 기능적으로 충분하다.</strong> 네트워크 홉이 없어 더 빠르고 Redis 장애 의존성도 없다 — 이 점은 인정한다. 그럼에도 분산 락을 택한 이유는 다음과 같다.</p>
+    <ul style="color:var(--text-dim); padding-left:20px;">
+      <li><strong>로컬 락은 JVM 1개 안에서만 유효하다.</strong> 스케일 아웃(서버 2대↑)하는 순간 인스턴스마다 따로 잠가 동일 경매 상호배제가 깨진다.</li>
+      <li><strong>무중단(롤링) 배포 중에는 1대 운영이어도 구·신 버전 인스턴스가 잠깐 동시에 뜬다.</strong> 그 순간에도 로컬 락은 통하지 않는다 — 즉 배포할 때마다 구멍이 생긴다.</li>
+      <li><strong>로컬 락은 "지금 푼 병목"을 확장 시 그대로 되돌린다.</strong> N대로 늘면 게이트가 인스턴스별로 쪼개져 무력화되고, 모든 입찰이 다시 DB로 몰려 병목이 재발한다. Redis 락은 1대→N대 전환에도 코드 변경이 없다.</li>
+      <li><strong>이미 프로젝트에 Redis가 도입돼 있어</strong> 인프라 추가 비용 없이 분산 락을 적용할 수 있었다.</li>
+    </ul>
+    <div class="callout">
+      경매는 <strong>정합성 민감 도메인</strong>이고 서버 1대는 영구 전제가 아니다.
+      "지금은 1대니까 로컬 락"은 확장·배포 시 반드시 터지는 기술 부채라고 판단해, 처음부터 <strong>분산 가정</strong>으로 설계했다.
+      단, 락은 어디까지나 부하 게이트일 뿐 — <strong>최종 정합성은 로컬이든 Redis든 무관하게 DB <code>FOR UPDATE</code>가 보장</strong>한다.
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>방식</th><th>경매 적합성</th><th>UX 영향</th><th>판단</th></tr></thead>
+        <tbody>
+          <tr><td>낙관적 락</td><td class="bad">마감 직전 충돌 집중 → 전제 불일치</td><td class="bad">재시도 폭증·입찰 실패 증가</td><td class="bad">제외</td></tr>
+          <tr><td>큐 직렬화</td><td>경합 제어엔 효과적</td><td class="bad">동기→비동기 전환, 상태 관리 복잡</td><td class="bad">오버엔지니어링</td></tr>
+          <tr><td>로컬 락</td><td class="bad">스케일아웃·롤링 배포 시 상호배제 깨짐</td><td class="good">동기 UX 유지(1대 한정)</td><td class="bad">확장성 부채</td></tr>
+          <tr><td><strong>Redis 분산 락</strong></td><td class="good">진입 제어로 경합 완화·분산 환경 안전</td><td class="good">동기 입찰 UX 유지</td><td class="good">선택</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      세 방식 모두 "동시성 제어"라는 목표는 같지만, <strong>경매 도메인 특성(마감 직전 집중·선착순 불필요)과 기존 UX 유지</strong>라는 제약을 기준으로 비교해 Redis 락을 선택했다.
+    </div>
+  </section>
+
+  <section id="design">
+    <h2><span class="num">10</span> Redis 락 설계</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>설계 항목</th><th>선택</th></tr></thead>
+        <tbody>
+          <tr><td>락 기준</td><td><code>auctionId</code></td></tr>
+          <tr><td>락 키</td><td><code>auction:{auctionId}</code></td></tr>
+          <tr><td>실패 정책</td><td>짧게 대기 후 빠르게 실패 (fail-fast)</td></tr>
+          <tr><td>실패 응답</td><td><code>409 Conflict</code></td></tr>
+          <tr><td>DB <code>FOR UPDATE</code></td><td>유지</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><code>FOR UPDATE</code>를 제거하지 않은 이유는 <strong>Redis 락을 정합성의 유일한 보증 수단으로 쓰지 않기 위해서</strong>다. Redis 락은 DB 앞에서 부하를 줄이는 역할, 최종 정합성은 기존 DB 트랜잭션과 <code>FOR UPDATE</code>가 계속 보장한다. Redis 락에 문제가 생겨도 DB가 정합성을 한 번 더 보장한다.</p>
+  </section>
+
+  <section id="why">
+    <h2><span class="num">11</span> 왜 Redis 락이 성능을 개선하는가</h2>
+    <p>Redis 락은 해야 할 일을 없애는 기술이 아니다. 성능이 좋아지는 이유는 <strong>기다리는 요청들이 DB 커넥션을 잡지 않게 만들기 때문</strong>이다. 락을 얻은 요청만 DB에 들어가고, 나머지는 DB에 들어가기 전에 빠르게 실패한다.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>효과</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>DB row lock 대기 감소</td><td>DB 안에서 줄 서는 요청 수 감소</td></tr>
+          <tr><td>DB 커넥션 점유 감소</td><td>락 대기 요청이 커넥션을 잡지 않음</td></tr>
+          <tr><td>조회 API 영향 완화</td><td>목록 조회가 사용할 커넥션 확보</td></tr>
+          <tr><td>tail latency 개선</td><td>오래 기다리는 요청이 줄어 p95/p99 개선</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="hikari">
+    <h2><span class="num">12</span> HikariCP 풀 분리와의 관계</h2>
+    <p>처음에는 읽기/쓰기 HikariCP 커넥션 풀 분리도 고려했다. 하지만 1차 원인은 입찰 요청들이 DB에 들어와 <strong>커넥션을 잡은 채 row lock을 기다리는 것</strong>이었으므로, 우선순위는 Redis 락으로 DB 진입 자체를 줄이는 것이었다.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>개선안</th><th>역할</th><th>우선순위</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Redis 락</strong></td><td>동일 경매 입찰 요청의 DB 진입 제어</td><td><span class="good">1순위</span></td></tr>
+          <tr><td>HikariCP 풀 분리</td><td>읽기 요청용 커넥션 보호</td><td>2순위</td></tr>
+          <tr><td>목록 캐시</td><td>조회 API의 DB 의존도 감소</td><td>추가 개선</td></tr>
+          <tr><td>read replica</td><td>읽기/쓰기 DB 분리</td><td>운영 규모 확장 시</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="effect">
+    <h2><span class="num">13</span> 개선 전후 비교</h2>
+
+    <div class="ba">
+      <div class="card before">
+        <h4>Before</h4>
+        <ul>
+          <li>입찰 대기 위치 = MySQL row lock 앞</li>
+          <li>락 대기 중 DB 커넥션 점유 <strong>있음</strong></li>
+          <li>목록 조회 영향 <strong>큼</strong></li>
+          <li>DB 보호 약함</li>
+          <li>정합성: DB <code>FOR UPDATE</code></li>
+        </ul>
+      </div>
+      <div class="card after">
+        <h4>After</h4>
+        <ul>
+          <li>입찰 대기 위치 = Redis 락 앞</li>
+          <li>락 대기 중 DB 커넥션 점유 <strong>줄어듦</strong></li>
+          <li>목록 조회 영향 <strong>완화</strong></li>
+          <li>DB 보호 강화</li>
+          <li>정합성: Redis 락 + DB <code>FOR UPDATE</code></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>성능 재측정 — p95 응답시간</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>조건</th><th class="num">개선 전 p95</th><th class="num">개선 후 p95</th><th>해석</th></tr></thead>
+        <tbody>
+          <tr><td>50 VU · 2분</td><td class="num bad">7.45초</td><td class="num good">174.88ms</td><td>응답 지연 대폭 감소</td></tr>
+          <tr><td>200 VU · 2분</td><td class="num bad">8.33초</td><td class="num good">275.12ms</td><td>높은 부하에서도 안정</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>성능 재측정 — 처리량</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>조건</th><th class="num">개선 전</th><th class="num">개선 후</th><th>해석</th></tr></thead>
+        <tbody>
+          <tr><td>50 VU · 2분</td><td class="num bad">약 22 req/s</td><td class="num good">약 227 req/s</td><td>약 10배 증가</td></tr>
+          <tr><td>200 VU · 2분</td><td class="num bad">약 37 req/s</td><td class="num good">약 369 req/s</td><td>약 10배 증가</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>개선 후에는 부하가 커져도 p95가 <strong>수백 ms 수준</strong>으로 유지되었고, 처리량도 함께 증가했다.</p>
+    <div class="callout">
+      <strong>처리량 해석 주의 —</strong> 여기서 처리량은 "초당 <em>성공한 입찰 수</em>"가 아니라 "초당 <em>완료된 요청 수</em>"다.
+      같은 경매 입찰은 여전히 직렬 처리되므로 성공 입찰 자체가 10배가 된 것은 아니다.
+      늘어난 처리량은 <strong>① fail-fast로 락을 못 얻은 요청이 ms 단위 409로 즉시 종료</strong>되고,
+      <strong>② 대기 요청이 커넥션을 점유하지 않아 커넥션 풀 고갈이 풀린</strong> 두 효과가 합쳐진 결과다.
+      응답시간↓ 과 처리량↑ 은 <code>처리량 = 동시 처리 수 / 평균 처리시간</code>(Little's Law)으로 묶인 같은 현상의 양면이다.
+    </div>
+  </section>
+
+  <section id="tradeoff">
+    <h2><span class="num">14</span> 트레이드오프</h2>
+    <p>Redis 락을 fail-fast로 적용하면 일부 입찰 요청은 빠르게 실패할 수 있다. 모든 요청을 끝까지 기다리게 하는 대신, 바쁜 상황에서는 빠르게 "잠시 후 다시 시도" 응답을 준다.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>항목</th><th>장점</th><th>단점</th></tr></thead>
+        <tbody>
+          <tr><td>빠른 실패</td><td class="good">p95/p99 감소, DB 보호</td><td>일부 사용자는 재시도 필요</td></tr>
+          <tr><td>DB <code>FOR UPDATE</code> 유지</td><td class="good">데이터 정합성 안전</td><td>DB 락 자체는 완전 제거 안 됨</td></tr>
+          <tr><td>Redis 사용</td><td class="good">DB 부하 완화</td><td>Redis 장애 대응 고려 필요</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>경매에서는 최종적으로 최고가 1명만 이기면 된다. 모든 입찰을 오래 기다리게 하기보다, 바쁜 상황에서 빠르게 실패시키고 재입찰을 유도하는 것이 <strong>전체 서비스 안정성에 더 유리</strong>하다고 판단했다.</p>
+  </section>
+
+  <section id="business">
+    <h2><span class="num">15</span> 비즈니스 관점의 설계 판단 — 마감 연장(soft-close)</h2>
+    <p class="lead">fail-fast 락의 단점을 기술로만 막지 않고, 경매 도메인의 본질을 이용해 비즈니스 로직으로 해결했다.</p>
+
+    <p>Redis fail-fast 락에는 <strong>공정성 우려</strong>가 있다. 마감 직전에 두 사용자가 거의 동시에 입찰하면, 락을 얻은 한 명만 성공하고 나머지는 <code>409</code>로 실패한다. 평상시라면 "잠시 후 다시 시도"로 충분하지만, <strong>마감이 임박한 막판에는 재시도할 시간 자체가 없어</strong> 더 높은 가격을 낼 의향이 있는 사용자가 억울하게 기회를 놓칠 수 있다.</p>
+
+    <div class="callout">
+      여기서 핵심 질문은 <strong>"경매에서 정말 중요한 것이 무엇인가"</strong>였다.<br>
+      경매의 본질은 <strong>선착순(누가 먼저 눌렀는가)이 아니라 최고가(누가 더 높은 가격을 냈는가)</strong>다.
+      따라서 막판 락 경합으로 인한 일시적 실패는 <em>틀린 결과</em>가 아니라 <em>재입찰로 회복되어야 할 상황</em>일 뿐이다.
+    </div>
+
+    <p>그래서 락 대기시간을 늘리거나 락을 제거하는 식의 <strong>기술적 우회 대신</strong>, 경매 마감 로직 자체를 바꿨다.</p>
+
+    <h3>해결: 마감 임박 시 더 높은 입찰이 들어오면 마감을 1분 연장</h3>
+    <div class="flow" style="line-height:2.2">
+      <span class="node">마감 1분 이내</span><span class="arr">+</span>
+      <span class="node hl">기존 최고가보다 높은 입찰</span><span class="arr">→</span>
+      <span class="node">마감 시각 +1분 연장</span><span class="arr">→</span>
+      <span class="node good" style="color:var(--good)">재입찰 기회 보장</span>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>관점</th><th>fail-fast 단독</th><th>fail-fast + 마감 연장</th></tr></thead>
+        <tbody>
+          <tr><td>막판 동시 입찰</td><td class="bad">락 못 얻은 사용자 입찰 기회 상실</td><td class="good">시간이 연장돼 재입찰 가능</td></tr>
+          <tr><td>최종 낙찰가</td><td>일찍 잠긴 가격에서 마감될 수 있음</td><td class="good">경합으로 최고가가 끝까지 형성됨</td></tr>
+          <tr><td>스나이핑(막판 저격)</td><td>막판 1초 입찰이 유리</td><td class="good">연장으로 막판 저격 이득 무력화</td></tr>
+          <tr><td>해결 수단</td><td>락 튜닝(기술)</td><td class="good">도메인 규칙(비즈니스)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>이렇게 하면 <strong>fail-fast가 만든 "막판 억울한 실패"라는 부작용을, 경매 마감 규칙이라는 비즈니스 로직으로 상쇄</strong>할 수 있었다. 동시에 더 높은 가격을 부르려는 사용자에게 항상 한 번 더의 기회를 주므로, 플랫폼 입장에서도 최종 낙찰가가 더 높게 형성된다.</p>
+
+    <div class="callout">
+      <strong>어필 포인트 —</strong> 동시성 문제를 락·커넥션 풀 같은 기술로만 풀려 하지 않고,
+      <strong>경매라는 도메인의 본질(선착순이 아닌 최고가 우선)을 이해해</strong> 비즈니스 규칙으로 트레이드오프를 해소했다.
+      기술적 해결과 도메인 이해를 함께 가져가는 설계 판단.
+    </div>
+  </section>
+
+  <section id="learned">
+    <h2><span class="num">16</span> 배운 점</h2>
+    <ul style="color:var(--text-dim); padding-left:20px;">
+      <li>성능 문제는 API가 빠른지/느린지만 봐선 안 된다. k6 결과 + MySQL 락 대기 + PROCESSLIST를 함께 봐야 <strong>병목 위치를 정확히 특정</strong>할 수 있었다.</li>
+      <li>Redis 락은 병렬 처리 장치가 아니라, <strong>DB 안에서 줄 서던 요청을 DB 밖에서 제어</strong>해 커넥션·row lock 병목을 줄이는 장치다.</li>
+      <li>부하 테스트 → 병목 분석 → 개선 설계 → 재측정까지 하나의 흐름으로 성능 개선을 진행할 수 있었다.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="quote">
+      동일 경매 입찰 요청이 DB row lock 앞에서 커넥션을 점유하며 대기해 전체 API 지연으로 전파되는 병목을 확인했고,
+      Redis 락을 DB 앞단에 배치해 DB 진입 요청을 제어함으로써 p95 응답시간과 처리량을 개선했습니다.
+    </div>
+    나눔터 · 경매 입찰 동시성 개선 · 최태선
+  </div>
+</footer>
+
+</body>
+</html>

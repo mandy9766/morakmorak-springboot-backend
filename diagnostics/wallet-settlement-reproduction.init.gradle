@@ -1,0 +1,43 @@
+allprojects {
+    plugins.withId('java') {
+        tasks.register('walletDeadlockServer', JavaExec) {
+            description = 'Standalone local legacy wallet reproduction HTTP server'
+            group = 'application'
+            dependsOn tasks.named('testClasses')
+            classpath = sourceSets.test.runtimeClasspath
+            mainClass = 'com.ssafy.nanum.wallet.diagnostic.WalletDeadlockServer'
+            javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+            jvmArgs '-Dfile.encoding=UTF-8'
+            maxHeapSize = '512m'
+        }
+        tasks.register('walletSettlementServerTest', Test) {
+            description = 'Call the separately running reproduction server with two concurrent settlements'
+            group = 'verification'
+            testClassesDirs = sourceSets.test.output.classesDirs
+            classpath = sourceSets.test.runtimeClasspath
+            javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+            useJUnitPlatform()
+            filter { includeTestsMatching 'com.ssafy.nanum.wallet.diagnostic.WalletSettlementServerTest' }
+            outputs.upToDateWhen { false }
+            reports.junitXml.outputLocation = layout.buildDirectory.dir('test-results/walletSettlementServerTest')
+            reports.html.outputLocation = layout.buildDirectory.dir('reports/tests/walletSettlementServerTest')
+            testLogging { events 'failed'; exceptionFormat 'short' }
+            jvmArgs '-Dfile.encoding=UTF-8'
+        }
+        tasks.register('walletSettlementReproduction', Test) {
+            description = 'Reconstructed legacy settlement; deliberately fails on a real MySQL deadlock'
+            group = 'verification'
+            testClassesDirs = sourceSets.test.output.classesDirs
+            classpath = sourceSets.test.runtimeClasspath
+            javaLauncher = javaToolchains.launcherFor { languageVersion = JavaLanguageVersion.of(17) }
+            useJUnitPlatform()
+            filter { includeTestsMatching 'com.ssafy.nanum.wallet.diagnostic.WalletSettlementDeadlockReproductionTest' }
+            outputs.upToDateWhen { false }
+            reports.junitXml.outputLocation = layout.buildDirectory.dir('test-results/walletSettlementReproduction')
+            reports.html.outputLocation = layout.buildDirectory.dir('reports/tests/walletSettlementReproduction')
+            testLogging { showStandardStreams = true; events 'failed'; exceptionFormat 'full' }
+            jvmArgs '-Dfile.encoding=UTF-8'
+            maxHeapSize = '512m'
+        }
+    }
+}

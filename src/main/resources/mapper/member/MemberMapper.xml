@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.member.repository.MemberMapper">
+
+	<resultMap id="MemberResultMap" type="com.ssafy.nanum.member.domain.Member">
+		<id property="memberId" column="member_id"/>
+		<result property="email" column="email"/>
+		<result property="password" column="password"/>
+		<result property="nickname" column="nickname"/>
+		<result property="profileImageUrl" column="profile_image_url"/>
+		<result property="paymentCustomerKey" column="payment_customer_key"/>
+		<result property="temperature" column="temperature"/>
+		<result property="role" column="role"/>
+		<result property="status" column="status"/>
+		<result property="lastLoginAt" column="last_login_at"/>
+		<result property="withdrawnAt" column="withdrawn_at"/>
+		<result property="createdAt" column="created_at"/>
+		<result property="updatedAt" column="updated_at"/>
+	</resultMap>
+
+	<sql id="MemberColumns">
+		member_id,
+		email,
+		password,
+		nickname,
+		profile_image_url,
+		payment_customer_key,
+		temperature,
+		role,
+		status,
+		last_login_at,
+		withdrawn_at,
+		created_at,
+		updated_at
+	</sql>
+
+	<insert id="insert" parameterType="com.ssafy.nanum.member.domain.Member"
+			useGeneratedKeys="true" keyProperty="memberId">
+		INSERT INTO member (
+			email,
+			password,
+			nickname,
+			profile_image_url,
+			temperature,
+			role,
+			status
+		) VALUES (
+			#{email},
+			#{password},
+			#{nickname},
+			#{profileImageUrl},
+			#{temperature},
+			#{role},
+			#{status}
+		)
+	</insert>
+
+	<select id="findByEmail" parameterType="string" resultMap="MemberResultMap">
+		SELECT
+		<include refid="MemberColumns"/>
+		FROM member
+		WHERE email = #{email}
+	</select>
+
+	<select id="findById" parameterType="long" resultMap="MemberResultMap">
+		SELECT
+		<include refid="MemberColumns"/>
+		FROM member
+		WHERE member_id = #{memberId}
+	</select>
+
+	<select id="findPaymentCustomerKey" parameterType="long" resultType="string">
+		SELECT payment_customer_key
+		FROM member
+		WHERE member_id = #{memberId}
+	</select>
+
+	<select id="listByIds" resultMap="MemberResultMap">
+		SELECT
+		<include refid="MemberColumns"/>
+		FROM member
+		WHERE member_id IN
+		<foreach collection="ids" item="id" open="(" separator="," close=")">
+			#{id}
+		</foreach>
+	</select>
+
+	<select id="existsByEmail" parameterType="string" resultType="boolean">
+		SELECT EXISTS (
+			SELECT 1
+			FROM member
+			WHERE email = #{email}
+		)
+	</select>
+
+	<select id="existsByNickname" parameterType="string" resultType="boolean">
+		SELECT EXISTS (
+			SELECT 1
+			FROM member
+			WHERE nickname = #{nickname}
+		)
+	</select>
+
+	<update id="updateProfile">
+		UPDATE member
+		SET nickname = #{nickname},
+			profile_image_url = #{profileImageUrl}
+		WHERE member_id = #{memberId}
+	</update>
+
+	<update id="updateStatus">
+		UPDATE member
+		SET status = #{status},
+			withdrawn_at = CASE
+				WHEN #{status} = 'WITHDRAWN' THEN CURRENT_TIMESTAMP
+				ELSE withdrawn_at
+			END
+		WHERE member_id = #{memberId}
+	</update>
+
+	<update id="updateLastLoginAt">
+		UPDATE member
+		SET last_login_at = CURRENT_TIMESTAMP
+		WHERE member_id = #{memberId}
+	</update>
+
+	<update id="updatePaymentCustomerKeyIfAbsent">
+		UPDATE member
+		SET payment_customer_key = #{paymentCustomerKey}
+		WHERE member_id = #{memberId}
+			AND payment_customer_key IS NULL
+	</update>
+
+	<update id="increaseTemperature">
+		UPDATE member
+		SET temperature = temperature + #{delta}
+		WHERE member_id = #{memberId}
+	</update>
+
+</mapper>

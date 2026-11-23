@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.ssafy.nanum.auction.benchmark.AuctionWebResourceDiagnosticTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-10-28T05:27:13.554Z" hostname="DESKTOP-MR7IIH9" time="511.708">
+  <properties/>
+  <testcase name="serveForBrowserAndServerResourceInspection()" classname="com.ssafy.nanum.auction.benchmark.AuctionWebResourceDiagnosticTest" time="481.189"/>
+  <system-out><![CDATA[14:27:13.938 [Test worker] INFO org.testcontainers.images.PullPolicy -- Image pull policy will be performed by: DefaultPullPolicy()
+14:27:13.944 [Test worker] INFO org.testcontainers.utility.ImageNameSubstitutor -- Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')
+14:27:13.960 [Test worker] INFO org.testcontainers.DockerClientFactory -- Testcontainers version: 2.0.5
+14:27:14.236 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Loaded org.testcontainers.dockerclient.NpipeSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first
+14:27:14.679 [Test worker] INFO org.testcontainers.dockerclient.DockerClientProviderStrategy -- Found Docker environment with local Npipe socket (npipe:////./pipe/docker_engine)
+14:27:14.681 [Test worker] INFO org.testcontainers.DockerClientFactory -- Docker host IP address is localhost
+14:27:14.698 [Test worker] INFO org.testcontainers.DockerClientFactory -- Connected to docker: 
+  Server Version: 29.9.1
+  API Version: 1.56
+  Operating System: Docker Desktop
+  Total Memory: 31842 MB
+  Labels: 
+    com.docker.desktop.address=npipe://\\.\pipe\docker_cli
+14:27:14.995 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Creating container for image: testcontainers/ryuk:0.14.0
+14:27:15.079 [Test worker] INFO org.testcontainers.utility.RegistryAuthLocator -- Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/
+14:27:15.232 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 is starting: 40cfaf643d1a648f88af574ceceee5a675ed39aca90d95bd956e82f1a37b41d8
+14:27:15.534 [Test worker] INFO tc.testcontainers/ryuk:0.14.0 -- Container testcontainers/ryuk:0.14.0 started in PT0.5392407S
+14:27:15.540 [Test worker] INFO org.testcontainers.utility.RyukResourceReaper -- Ryuk started - will monitor and terminate Testcontainers containers on JVM exit
+14:27:15.540 [Test worker] INFO org.testcontainers.DockerClientFactory -- Checking the system...
+14:27:15.541 [Test worker] INFO org.testcontainers.DockerClientFactory -- ✔︎ Docker server version should be at least 1.6.0
+14:27:15.543 [Test worker] INFO tc.mysql:8.4 -- Creating container for image: mysql:8.4
+14:27:15.651 [Test worker] INFO tc.mysql:8.4 -- Container mysql:8.4 is starting: e77041d9e552045c39fb262d3ac21187084c282741cd13176122cd255392d16b
+14:27:15.847 [Test worker] INFO tc.mysql:8.4 -- Waiting for database connection to become available at jdbc:mysql://localhost:63263/web_diagnostic using query 'SELECT 1'
+14:27:23.153 [Test worker] INFO tc.mysql:8.4 -- Container mysql:8.4 started in PT7.6101506S
+14:27:23.153 [Test worker] INFO tc.mysql:8.4 -- Container is started (JDBC URL: jdbc:mysql://localhost:63263/web_diagnostic)
+14:27:23.154 [Test worker] INFO tc.redis:7.4.11 -- Creating container for image: redis:7.4.11
+14:27:23.225 [Test worker] INFO tc.redis:7.4.11 -- Container redis:7.4.11 is starting: 9de4aefdfcf2e721c45efebe846228da00fb8ea34276e4e99e7692a6af99496f
+14:27:23.510 [Test worker] INFO tc.redis:7.4.11 -- Container redis:7.4.11 started in PT0.3556226S
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-10-28T14:27:32.824+09:00  WARN 14592 --- [nanum] [    Test worker] o.f.c.internal.database.base.Database    : Using MySQL 8.4 which is newer than the version Flyway has been verified with. The latest verified version of MySQL is 8.1.
+2026-10-28T14:27:39.771+09:00  WARN 14592 --- [nanum] [    Test worker] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: ce2bf17e-e255-4d22-9a9f-538b86b46d20
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-10-28T14:27:44.058+09:00  WARN 14592 --- [nanum] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+2026-10-28T14:27:44.058+09:00  WARN 14592 --- [nanum] [    Test worker] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+WEB_RESOURCE idle-before C:\Users\SSAFY\Desktop\morka\morak\nanum\result\web-resource-20261028-142745
+WEB_RESOURCE baseline-load C:\Users\SSAFY\Desktop\morka\morak\nanum\result\web-resource-20261028-142745
+WEB_RESOURCE idle-between C:\Users\SSAFY\Desktop\morka\morak\nanum\result\web-resource-20261028-142745
+WEB_RESOURCE redis-load C:\Users\SSAFY\Desktop\morka\morak\nanum\result\web-resource-20261028-142745
+WEB_RESOURCE idle-after C:\Users\SSAFY\Desktop\morka\morak\nanum\result\web-resource-20261028-142745
+2026-10-28T14:35:45.264+09:00  WARN 14592 --- [nanum] [    Test worker] o.j.j.e.d.AbstractExtensionContext       : Type implements CloseableResource but not AutoCloseable: org.testcontainers.junit.jupiter.TestcontainersExtension$StoreAdapter
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

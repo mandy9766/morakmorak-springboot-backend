@@ -1,0 +1,2 @@
+/inspiring_carver OOMKilled=false RestartCount=0 MemoryLimitBytes=0 NanoCpus=0
+/cranky_lumiere OOMKilled=false RestartCount=0 MemoryLimitBytes=0 NanoCpus=0

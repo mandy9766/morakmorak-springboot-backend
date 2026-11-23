@@ -1,0 +1,117 @@
+[ {
+  "name" : "run1-mysql",
+  "auctionId" : 3,
+  "startedAt" : "2026-10-28T03:26:46.297155200Z",
+  "vus" : 200,
+  "offeredLoadSeconds" : 10,
+  "completionMs" : 13880,
+  "bid" : {
+    "p95Ms" : 3741.0714,
+    "count" : 1219,
+    "statuses" : {
+      "400:BID_PRICE_INVALID" : 627,
+      "200:OK" : 592
+    },
+    "p50Ms" : 1878.3822,
+    "p99Ms" : 3856.9598,
+    "maxMs" : 3893.636
+  },
+  "list" : {
+    "p95Ms" : 1724.2463,
+    "count" : 20,
+    "statuses" : {
+      "200:OK" : 20
+    },
+    "p50Ms" : 901.2687,
+    "p99Ms" : 2091.1698,
+    "maxMs" : 2091.1698
+  },
+  "bidSuccess" : {
+    "p95Ms" : 3765.2224,
+    "count" : 592,
+    "statuses" : {
+      "200:OK" : 592
+    },
+    "p50Ms" : 1971.6179,
+    "p99Ms" : 3872.4387,
+    "maxMs" : 3893.636
+  },
+  "bidRejected" : {
+    "p95Ms" : 2917.7099,
+    "count" : 627,
+    "statuses" : {
+      "400:BID_PRICE_INVALID" : 627
+    },
+    "p50Ms" : 1577.2402,
+    "p99Ms" : 3291.6532,
+    "maxMs" : 3377.0794
+  },
+  "bidsPerSecondIncludingRejections" : 87.82420749279538,
+  "peakActive" : 10,
+  "peakPending" : 192,
+  "poolSamples" : 556,
+  "saturatedSamples" : 542,
+  "maxAuctionLockWaiters" : 9,
+  "mysqlSnapshots" : 28,
+  "serverErrors" : 0,
+  "transportErrors" : 0,
+  "observerErrors" : 0
+}, {
+  "name" : "run1-redis",
+  "auctionId" : 4,
+  "startedAt" : "2026-10-28T03:27:00.256479900Z",
+  "vus" : 200,
+  "offeredLoadSeconds" : 10,
+  "completionMs" : 10202,
+  "bid" : {
+    "p95Ms" : 263.9116,
+    "count" : 9788,
+    "statuses" : {
+      "409:AUCTION_BID_BUSY" : 9686,
+      "200:OK" : 102
+    },
+    "p50Ms" : 203.3128,
+    "p99Ms" : 283.4065,
+    "maxMs" : 392.4803
+  },
+  "list" : {
+    "p95Ms" : 122.4716,
+    "count" : 127,
+    "statuses" : {
+      "200:OK" : 127
+    },
+    "p50Ms" : 50.0767,
+    "p99Ms" : 132.789,
+    "maxMs" : 143.0053
+  },
+  "bidSuccess" : {
+    "p95Ms" : 253.3569,
+    "count" : 102,
+    "statuses" : {
+      "200:OK" : 102
+    },
+    "p50Ms" : 147.8556,
+    "p99Ms" : 296.4699,
+    "maxMs" : 304.2954
+  },
+  "bidRejected" : {
+    "p95Ms" : 263.9268,
+    "count" : 9686,
+    "statuses" : {
+      "409:AUCTION_BID_BUSY" : 9686
+    },
+    "p50Ms" : 203.513,
+    "p99Ms" : 283.3729,
+    "maxMs" : 392.4803
+  },
+  "bidsPerSecondIncludingRejections" : 959.4197216232111,
+  "peakActive" : 10,
+  "peakPending" : 154,
+  "poolSamples" : 409,
+  "saturatedSamples" : 374,
+  "maxAuctionLockWaiters" : 0,
+  "mysqlSnapshots" : 21,
+  "serverErrors" : 0,
+  "transportErrors" : 0,
+  "observerErrors" : 0
+} ]

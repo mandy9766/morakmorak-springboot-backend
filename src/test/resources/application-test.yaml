@@ -1,0 +1,24 @@
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:tc:mysql:8.4:///nanum_test?TC_TMPFS=/var/lib/mysql:rw}
+    username: ${TEST_DB_USERNAME:nanum}
+    password: ${TEST_DB_PASSWORD:}
+    driver-class-name: org.testcontainers.jdbc.ContainerDatabaseDriver
+  flyway:
+    enabled: true
+
+jwt:
+  secret: ${JWT_SECRET:test-jwt-secret-test-jwt-secret-test-jwt-secret}
+  access-validity: ${JWT_ACCESS_VALIDITY:PT30M}
+  refresh-validity: ${JWT_REFRESH_VALIDITY:P14D}
+
+app:
+  storage:
+    type: local
+    local-base-dir: ${TEST_STORAGE_LOCAL_BASE_DIR:./build/test-uploads}
+    public-base-url: ${TEST_STORAGE_PUBLIC_BASE_URL:http://localhost:8081/static/uploads}
+  pg:
+    provider: mock
+    secret-key: ${TEST_PG_SECRET_KEY:}
+    client-key: ${TEST_PG_CLIENT_KEY:test_client_key}
+    base-url: ${TEST_PG_BASE_URL:https://api.tosspayments.com}

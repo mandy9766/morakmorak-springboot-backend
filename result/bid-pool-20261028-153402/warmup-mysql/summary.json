@@ -1,0 +1,68 @@
+{
+  "name" : "warmup-mysql",
+  "auctionId" : 1,
+  "startedAt" : "2026-10-28T06:34:07.566834Z",
+  "vus" : 30,
+  "offeredLoadSeconds" : 4,
+  "completionMs" : 4798,
+  "readerVus" : 0,
+  "bid" : {
+    "maxMs" : 1456.3958,
+    "p95Ms" : 1385.6875,
+    "count" : 154,
+    "statuses" : {
+      "200:OK" : 106,
+      "400:BID_PRICE_INVALID" : 48
+    },
+    "p50Ms" : 923.2466,
+    "p99Ms" : 1447.9757
+  },
+  "list" : {
+    "maxMs" : 0.0,
+    "p95Ms" : 0.0,
+    "count" : 0,
+    "statuses" : { },
+    "p50Ms" : 0.0,
+    "p99Ms" : 0.0
+  },
+  "bidSuccess" : {
+    "maxMs" : 1331.069,
+    "p95Ms" : 1008.3434,
+    "count" : 106,
+    "statuses" : {
+      "200:OK" : 106
+    },
+    "p50Ms" : 916.106,
+    "p99Ms" : 1088.7778
+  },
+  "bidRejected" : {
+    "maxMs" : 1456.3958,
+    "p95Ms" : 1444.1553,
+    "count" : 48,
+    "statuses" : {
+      "400:BID_PRICE_INVALID" : 48
+    },
+    "p50Ms" : 1088.582,
+    "p99Ms" : 1456.3958
+  },
+  "bidsPerSecondIncludingRejections" : 32.09670696123385,
+  "peakActive" : 10,
+  "peakPending" : 20,
+  "poolSamples" : 193,
+  "saturatedSamples" : 150,
+  "firstPoolSaturation" : {
+    "at" : "2026-10-28T06:34:07.974482100Z",
+    "elapsedMs" : 425,
+    "active" : 10,
+    "idle" : 0,
+    "total" : 10,
+    "max" : 10,
+    "pending" : 20
+  },
+  "firstDatabaseInspectionAt" : "2026-10-28T06:34:08.167076300Z",
+  "maxAuctionLockWaiters" : 9,
+  "mysqlSnapshots" : 9,
+  "serverErrors" : 0,
+  "transportErrors" : 0,
+  "observerErrors" : 0
+}

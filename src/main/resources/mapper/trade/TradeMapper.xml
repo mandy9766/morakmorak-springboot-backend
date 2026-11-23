@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+	PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+	"https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.nanum.trade.infrastructure.TradeMapper">
+
+	<resultMap id="TradeResultMap" type="com.ssafy.nanum.trade.domain.Trade">
+		<id property="tradeId" column="trade_id"/>
+		<result property="postId" column="post_id"/>
+		<result property="auctionId" column="auction_id"/>
+		<result property="donationCandidateId" column="donation_candidate_id"/>
+		<result property="providerId" column="provider_id"/>
+		<result property="receiverId" column="receiver_id"/>
+		<result property="tradeType" column="trade_type"/>
+		<result property="status" column="status"/>
+		<result property="finalPrice" column="final_price"/>
+		<result property="canceledReason" column="canceled_reason"/>
+		<result property="canceledDetail" column="canceled_detail"/>
+		<result property="createdAt" column="created_at"/>
+		<result property="updatedAt" column="updated_at"/>
+		<result property="completedAt" column="completed_at"/>
+		<result property="canceledAt" column="canceled_at"/>
+	</resultMap>
+
+	<insert id="insert" parameterType="com.ssafy.nanum.trade.domain.Trade"
+			useGeneratedKeys="true" keyProperty="tradeId">
+		INSERT INTO trade (
+			post_id,
+			auction_id,
+			donation_candidate_id,
+			provider_id,
+			receiver_id,
+			trade_type,
+			status,
+			final_price
+		) VALUES (
+			#{postId},
+			#{auctionId},
+			#{donationCandidateId},
+			#{providerId},
+			#{receiverId},
+			#{tradeType},
+			#{status},
+			#{finalPrice}
+		)
+	</insert>
+
+	<!-- 거래 완료/취소 직렬화 — post 의 진행 중(CREATED/IN_TRADE) 거래를 잠근다 (DDD §9.3) -->
+	<select id="findActiveByPostIdForUpdate" resultMap="TradeResultMap">
+		SELECT
+			trade_id, post_id, auction_id, donation_candidate_id,
+			provider_id, receiver_id, trade_type, status, final_price,
+			canceled_reason, canceled_detail,
+			created_at, updated_at, completed_at, canceled_at
+		FROM trade
+		WHERE post_id = #{postId}
+		  AND status IN ('CREATED', 'IN_TRADE')
+		ORDER BY trade_id DESC
+		LIMIT 1
+		FOR UPDATE
+	</select>
+
+	<select id="findByIdForUpdate" resultMap="TradeResultMap">
+		SELECT
+			trade_id, post_id, auction_id, donation_candidate_id,
+			provider_id, receiver_id, trade_type, status, final_price,
+			canceled_reason, canceled_detail,
+			created_at, updated_at, completed_at, canceled_at
+		FROM trade
+		WHERE trade_id = #{tradeId}
+		FOR UPDATE
+	</select>
+
+	<update id="updateStatus" parameterType="com.ssafy.nanum.trade.domain.Trade">
+		UPDATE trade
+		SET status = #{status},
+			final_price = #{finalPrice},
+			completed_at = #{completedAt},
+			updated_at = CURRENT_TIMESTAMP
+		WHERE trade_id = #{tradeId}
+	</update>
+
+	<update id="updateCancellation" parameterType="com.ssafy.nanum.trade.domain.Trade">
+		UPDATE trade
+		SET status = #{status},
+			canceled_reason = #{canceledReason},
+			canceled_detail = #{canceledDetail},
+			canceled_at = #{canceledAt},
+			updated_at = CURRENT_TIMESTAMP
+		WHERE trade_id = #{tradeId}
+	</update>
+
+</mapper>

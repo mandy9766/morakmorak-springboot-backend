@@ -1,0 +1,21 @@
+{
+  "resultDirectory": "result/bid-pool-20261028-153402",
+  "bidVus": 200,
+  "readerVus": 0,
+  "offeredLoadSeconds": 60,
+  "requestCount": 3640,
+  "requestKinds": [
+    {
+      "kind": "bid",
+      "count": 3640
+    }
+  ],
+  "peakPending": 190,
+  "samplesWithPending190": 2036,
+  "samplesWithPendingAbove190": 0,
+  "poolSamples": 2567,
+  "maxAuctionLockWaiters": 9,
+  "noServerErrors": true,
+  "noTransportErrors": true,
+  "observerOutsideApplicationPool": true
+}

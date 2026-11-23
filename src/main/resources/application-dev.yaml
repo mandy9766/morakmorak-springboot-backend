@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: ${DEV_DB_URL:jdbc:mysql://localhost:3307/nanum?serverTimezone=Asia/Seoul&characterEncoding=UTF-8}
+    username: ${DEV_DB_USERNAME:nanum}
+    password: ${DEV_DB_PASSWORD:nanum1234}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+app:
+  storage:
+    type: local
+    local-base-dir: ${DEV_STORAGE_LOCAL_BASE_DIR:./uploads}
+    public-base-url: ${DEV_STORAGE_PUBLIC_BASE_URL:http://localhost:8081/static/uploads}
+  pg:
+    provider: ${APP_PG_PROVIDER:mock}
+    secret-key: ${APP_PG_SECRET_KEY:}
+    client-key: ${APP_PG_CLIENT_KEY:}
+    base-url: ${APP_PG_BASE_URL:https://api.tosspayments.com}
